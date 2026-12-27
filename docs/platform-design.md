@@ -21,7 +21,21 @@ The platform need not be visually quiet everywhere. Its entrance, Atlas and cura
 
 ### Home — the entrance hall
 
-Create a memorable introduction to Unfold. A strong visual centerpiece, meaningful typography and selected exhibitions invite the visitor to begin exploring. The purpose is to establish the institution's identity and make the collection accessible, rather than pitch a conventional learning subscription. A code-driven original visual can help establish the brand.
+Create a memorable introduction to Unfold: the homepage should be an experience before it becomes a directory. The preferred concept is **The Living Sculpture**, followed by **The Exhibition Wall**.
+
+#### The Living Sculpture
+
+An original, code-driven computational sculpture is the signature artwork of the entrance. Imagine carefully composed geometric forms, light, materials and space, transforming between a network of connected nodes, a tree, memory blocks, processor-inspired structures and a neural network. These are possible forms, not a required animation sequence. Each transformation can reference a different domain of computation. Make the movement purposeful, with deliberate timing and strong composition rather than a generic rotating object or decorative particle field. Keep it lightweight and readable.
+
+Pair the artwork with a bold editorial headline, such as **Unfold the invisible**, a brief description of the digital museum of computer science, and a clear invitation to explore the Atlas. The first impression should provoke curiosity without unnecessary marketing copy. The sculpture may respond to interaction or link to relevant concepts when that improves discovery.
+
+An alternative expression is an imagined computational machine containing different abstract layers and subsystems. Explore this if it creates a stronger original identity; there is no requirement to build both concepts.
+
+#### The Exhibition Wall
+
+Below the entrance, present selected lessons as individually designed artworks in a gallery. Compose featured exhibits with expressive scale, intentional asymmetry, original covers and restrained motion. Avoid an interchangeable grid of identical course cards; make lesson titles and navigation easy to recognize.
+
+A natural homepage flow is entrance sculpture → featured exhibitions → curated Journeys → Atlas discovery → access to the Library. This is a suggested reading order, not a fixed layout. The homepage could evolve with new collections: future entrance artworks might reflect their themes without changing the museum's identity. Do not build a dedicated artwork-management system just for this possibility.
 
 ### Atlas — the permanent exhibition
 
