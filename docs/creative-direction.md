@@ -1,0 +1,60 @@
+# Creative direction — cinematic computation
+
+Unfold should look like a collection of original, expertly directed short visual films that the audience can enter and manipulate. The scenes are made with code. They need not be photorealistic, expensive or technically extravagant.
+
+"Cinematic 3D" does not mean a dark website with a rotating cube, neon particles, random floating cards, stock illustrations or an animated background behind an article. The graphics themselves explain the concept.
+
+## What makes a scene cinematic
+
+- **Composition:** design each shot around a clear subject. Establish foreground, background, scale, negative space and a deliberate point of attention.
+- **Art direction:** choose a coherent scene-specific palette, materials, shapes, environment and lighting. Matte, glass, metal, luminous surfaces or simple linework can all communicate different ideas. Avoid default materials and gratuitous effects.
+- **Camera:** use intentional establishing shots, close-ups, tracking, orbiting, orthographic views, cross-sections and exploded views. Move the camera to reveal a relationship or change perspective, not just to add motion. Hold on important moments long enough to read them.
+- **Motion:** choreography has anticipation, emphasis, pacing and a resolution. Objects move because an operation takes place. Changes in position, color, shape or scale should carry consistent meaning within that lesson.
+- **Transitions:** preserve visual continuity where possible. A scene might zoom from a computer into its processor, split a model into layers, transform an array into a tree or follow an information packet into a new subsystem.
+- **Typography:** restrained, readable and integrated into the scene. When a term appears, connect it clearly to the object or action. Keep labels short and prevent overlap, especially on phones.
+- **Sound:** optional, not needed to understand the scene. If introduced, use original or appropriately licensed sound design; avoid relying on music or narration alone.
+
+Aim for the clarity of a technical diagram combined with the intentional framing of a film. A small scene with extraordinary timing and composition is better than a huge scene full of meaningless motion.
+
+## Build a visual argument
+
+A useful creative pattern is problem → mechanism → consequence → trade-off, but this is not a mandatory template. Historical stories, comparisons, spatial journeys, visual proofs and experiments may need different structures.
+
+Example: database indexing.
+
+1. Establish a landscape of records; highlight a query and let a linear search visibly inspect its data.
+2. Reveal a separate tree index, with a composition that makes the index distinct from the physical records.
+3. Track the query as it navigates relevant nodes. Show the difference in visited pages or comparisons using the same modeled dataset.
+4. Let the learner alter a search value or insert a record. Reveal why maintenance has a cost.
+5. Connect visual objects to the explanation of index nodes, leaf entries and record lookup.
+
+The scenes convey the argument even without a paragraph of text. Metrics come from the actual illustrative model, not invented dramatic numbers.
+
+## Different lessons, different films
+
+| Lesson | Possible visual approach |
+| --- | --- |
+| History | Editorial timeline, silhouettes of original stylized machines, changing scales and eras. |
+| CPU | Mechanical architecture, precisely separated layers and pulses through functional units. |
+| Memory | Spatial grids and addressable blocks, transparent inspection and lifetime transitions. |
+| Sorting | Crisp abstract objects, side-by-side choreography, direct visual comparisons. |
+| Recursion | Nested spaces or stacked frames, a camera entering calls and returning through results. |
+| Networking | Travelling signals, branching routes, changing scopes and protocol envelopes. |
+| Git | Spatial commit graph, branch divergence, merge comparisons and time navigation. |
+| Transformers | Structured matrix and vector transformations, attention relationships and readable dimensional explanations. |
+
+These are creative suggestions, not presets. Build an original look for each lesson. Use 2D whenever it communicates better than 3D; a beautiful animated diagram can be just as cinematic.
+
+## Shared style, independent artwork
+
+Reuse tools such as animation helpers, selection, camera focus, playback, text labels, responsive framing and render configuration. Do not force lessons into identical cube assets, color palettes, shot lengths, lighting rigs or storyboards.
+
+The shared platform should be quiet and consistent, with excellent typography, clean navigation and restrained controls. Let the lesson take over the creative space. Complex chrome must not compete with the explanation.
+
+## Practical authoring
+
+Before implementing a major lesson, briefly imagine its central question, visual metaphor, two or three memorable reveals and a meaningful experiment. This can be a short note inside the lesson folder or simply a clear implementation plan. Do not require elaborate storyboards or approval rounds.
+
+Prototype a real shot early. Look at it at normal desktop and phone sizes; refine framing, readability, timing and visual hierarchy. Make important facts inspectable and avoid implying that a metaphor is physically literal.
+
+Favor code-generated geometry and procedural materials. Use external assets only if they add educational value and their use is authorized. Exportable scenes are a useful long-term feature, not a requirement for every lesson.

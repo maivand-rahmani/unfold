@@ -1,0 +1,16 @@
+# Working on Unfold
+
+Read [the vision](docs/vision.md), [creative direction](docs/creative-direction.md), [architecture](docs/architecture.md), [collection](docs/collection.md) and [roadmap](docs/roadmap.md) before beginning substantial development.
+
+The objective is to build a delightful product quickly, not to maximize architectural purity or paperwork.
+
+- Prioritize working implementations and genuinely beautiful educational experiences.
+- Keep lessons self-contained. Share infrastructure, not artistic identity.
+- Use the documentation as direction, not a rigid specification. Choose reasonable implementation details independently and adapt the suggested architecture where a simpler alternative works.
+- Start with a working lesson and platform slice. Extract common components when real reuse appears; do not build a speculative engine first.
+- Keep explanations and visual behavior technically accurate. Verify important logic with appropriate tests and inspect the implemented experience. Avoid repetitive audits, exhaustive review loops and artificial acceptance gates.
+- Use original visual compositions and code-driven graphics. References are inspiration, not assets or interfaces to copy.
+- Prefer small, coherent commits after meaningful work. Update documentation when decisions change; avoid duplicating progress notes and elaborate process tracking.
+- Stay focused on the initial product. Do not introduce optional services, accounts, a CMS or a studio unless the product genuinely requires them.
+
+Agents may work independently on different lesson folders. Coordinate shared changes and keep the public lesson contract stable. There is no requirement to use a prescribed number of agents, files, tests, scenes or programming languages.

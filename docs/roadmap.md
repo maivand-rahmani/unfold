@@ -1,0 +1,41 @@
+# Development roadmap
+
+Build Unfold through working experiences. This is a recommended sequence, not a list of hard gates. Work may overlap, and agents are free to adjust details when a better implementation emerges.
+
+## 1. Establish the visual product
+
+Create the Next.js application and a light platform shell: Home, Atlas, Journeys, Library, Search and a lesson route. Introduce the core typography, controls and responsive layout, using the [vision](vision.md) as direction.
+
+Create a simple lesson metadata contract and registry. Start with actual lesson content, not a speculative catalog framework.
+
+## 2. Create the first complete experience
+
+Start with **Database Indexing** as a flagship suggestion: it has a clear problem, strong spatial imagery, an interesting interactive experiment and technical depth.
+
+Build Watch, Explore and Understand in its own folder. Focus on cinematic camera direction, meaningful movement, readable labels, useful interaction and a working computational model. Prototype the most memorable scene early rather than spending all the time on the shell.
+
+Build the shared controls and visual helpers that this lesson genuinely needs.
+
+## 3. Prove creative flexibility
+
+Build one or two contrasting experiences: Inside a CPU for spatial systems and Sorting Algorithms for precise animated comparisons. These should look genuinely different from indexing. Extract only the things that clearly deserve reuse.
+
+Adjust the lesson contract based on actual authoring experience. Add meaningful catalog navigation and initial links between the concepts.
+
+## 4. Expand the first collection
+
+Create the remaining lessons in [Collection 01](collection.md). Independent folders make parallel authoring possible if desired. Prioritize a memorable visual explanation, a useful experiment and a trustworthy technical article for each topic, rather than identical lesson length or identical scenes.
+
+As content arrives, enrich Atlas, curated Journeys, Library filtering and Search from the same metadata.
+
+## 5. Polish and release
+
+Integrate the experiences, improve friction in navigation/playback, check basic browser and phone behavior, correct important technical issues and refine the strongest visual moments. Deploy when the collection is ready for its intended audience; `unfold.maivand.dev` is a proposed destination.
+
+Run practical checks alongside implementation: verify that important examples and simulations behave as intended, that an agent can register a new lesson easily, and that readers can actually use the experience. Do not introduce a mandatory series of review or testing cycles.
+
+## Later, when useful
+
+Video export, a richer visual SDK, improved authoring tools, more collections and cross-lesson experiences can develop naturally. Do not let these delay the initial product.
+
+The primary measure of progress is a growing collection of beautiful, usable, technically understandable lessons, not the number of framework abstractions or planning documents.
