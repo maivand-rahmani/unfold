@@ -66,7 +66,15 @@ Each lesson exposes a small, typed metadata contract: stable ID or slug, title, 
 
 Use metadata to build Library, Atlas relationships, curated Journeys and Search. Keep content close to its lesson; store cross-lesson relationships and journey definitions in the simplest central or generated form that works. Begin with explicit registration if that is easier than automatic discovery.
 
+Keep lesson IDs and relationships language-independent. The same catalog can drive the Atlas (universe, domain, concept, lesson), two Library presentations, Journeys and metadata search. Richer article indexing can come later without changing the catalog's purpose.
+
 Load heavy lesson code only when needed. A metadata-only listing should not load every lesson's 3D runtime.
+
+## Internationalization and local preferences
+
+English is the initial content language; Russian, Persian and Turkish are planned. Choose a lightweight localization approach during implementation. Where practical keep translatable UI, metadata, articles, captions, labels and narration separate from geometry and computational models so localization does not require recreating scenes. Support Unicode and right-to-left text for Persian, allow text expansion and mixed technical notation, and preserve meaningful fallback behavior when a translation is missing. Do not require every independent scene to use one localization API or every lesson to ship all languages at once.
+
+Local preferences, visited lesson IDs, recent history and bookmarks may be stored on the device using a small shared interface if needed. Keep this optional and independent of lesson runtime; no authentication or database is necessary for initial exploration history.
 
 ## Shared foundation without overengineering
 
@@ -90,4 +98,4 @@ Use focused checks of computational behavior and interactions, and inspect impor
 
 ## Future opportunities
 
-Deterministic frame rendering and the reuse of models/scenes could support YouTube videos, vertical clips and still images with format-specific camera framing. Preserve clear control over scene timelines where naturally useful. Dedicated exporting, authoring tooling, sophisticated knowledge graphs, local progress and advanced simulations are potential extensions, not prerequisites.
+Deterministic frame rendering and the reuse of models/scenes could support YouTube videos, vertical clips and still images with format-specific camera framing. Preserve clear control over scene timelines where naturally useful. Dedicated exporting, authoring tooling, sophisticated knowledge graphs, cross-device progress and advanced simulations are potential extensions, not prerequisites.

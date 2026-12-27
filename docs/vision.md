@@ -37,9 +37,9 @@ For example, database indexing begins with the cost of finding one record, intro
 | Surface | Purpose |
 | --- | --- |
 | Home | Introduce Unfold through a memorable visual experience and selected lessons. |
-| Atlas | Discover computer science as connected domains and ideas. Start with a readable, interactive concept map; expand it as the collection grows. |
+| Atlas | Discover computer science as connected domains and ideas. An interactive scientific landscape of domains, concepts and exhibitions; expand it as the collection grows. |
 | Journeys | Curated narratives connecting existing lessons around a larger question. Learners can follow a sequence without being locked into it. |
-| Library | Browse every lesson, with useful topics, filters and discovery. |
+| Library | Browse original lesson covers in a Gallery or use a compact Index with filters. |
 | Search | Reach concepts and lessons directly; a global control or dedicated results view is sufficient. |
 | Lesson | The focused Watch / Explore / Understand experience and related concepts. |
 
@@ -49,11 +49,15 @@ Suggested domains: history, hardware and foundations, operating systems, algorit
 
 ## Product philosophy
 
-Start from the problem before introducing the invention that solves it. Show meaningful state changes and trade-offs rather than merely definitions. Encourage curiosity by linking concepts.
+Every concept deserves the best medium through which it can be understood. Lesson length, format and depth can vary substantially. Start from the problem before introducing the invention that solves it. Show meaningful state changes and trade-offs rather than merely definitions. Encourage curiosity by linking concepts.
 
 Unfold is the museum; each lesson is an independently authored exhibition. The shared website design covers the discovery platform (Home, Atlas, Journeys, Library, Search and its navigation), not the experience inside a lesson. A lesson may use its own interface, typography, palette, composition, controls, navigation, narrative and interaction patterns, including replacing the platform chrome with a custom full-screen experience. Use shared components if they are useful, not because they are required. The platform needs only enough integration to discover/open the lesson and provide an understandable way back. Technical accuracy, meaningful learning and basic usability still matter.
 
-Do not turn this into a traditional LMS. Accounts, achievements, subscriptions, authoring studios, elaborate progress dashboards and a backend are not necessary for the initial collection. Simple local preferences or progress are fine if useful.
+Do not turn this into a traditional LMS. Accounts, achievements, subscriptions, authoring studios, elaborate progress dashboards and a backend are not necessary for the initial collection. Simple local preferences, recent lessons, bookmarks and optional completion status are useful when they help the visitor return. The Atlas can reflect exploration history without claiming mastery from a visit.
+
+## Languages
+
+Unfold is intended for an international audience. English is the starting language; Russian, Persian and Turkish are additional target languages. Plan for multilingual platform UI, lesson metadata, articles, scene labels and captions where relevant. Translate lessons progressively rather than making four complete translations a release gate. Support Persian's right-to-left script in applicable UI and lesson content. The choice of creative presentation remains with each lesson.
 
 ## References
 

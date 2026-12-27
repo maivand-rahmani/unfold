@@ -30,6 +30,8 @@ Real examples and accurate limitations matter. Historical lessons can emphasize 
 
 Other combinations are welcome, e.g. The Life of a Web Request connecting networking, databases and distributed systems. Journeys reference existing lessons and can provide brief linking context; they do not duplicate lesson content.
 
-## Future collection
+## Future collections
+
+Collection 01 is the agreed launch set of 15 lessons. Future collection themes, sequencing and names are deliberately undecided. Collections may become editorial exhibitions, but do not constrain individual lesson releases or require a fixed publishing schedule.
 
 Expand naturally into compilers, language runtimes, concurrency, complexity, graph algorithms, storage, transactions, networking protocols, security fundamentals, architecture/design patterns, distributed consensus, AI training and agents. Grow the Atlas as real connections become useful.

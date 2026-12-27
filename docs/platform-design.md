@@ -39,19 +39,29 @@ A natural homepage flow is entrance sculpture → featured exhibitions → curat
 
 ### Atlas — the permanent exhibition
 
-Reveal computer science as a landscape of interconnected domains and concepts. The Atlas can be a spatial map, an editorial diagram or another expressive, intuitive representation. Let visitors investigate relationships and discover lessons. Start with a useful map of the available collection; it can grow alongside the content. Do not require a heavyweight universal graph engine.
+Reveal computer science as an interactive scientific landscape. Each major domain can be a distinctive territory, with its own geometric motif, spatial relationships and connections to neighboring subjects. Avoid a generic, unreadable force-directed web of hundreds of nodes. The experience may use a spatial map, an editorial diagram, a 2D landscape or 3D where useful.
+
+A useful discovery flow is universe → domain → concept → exhibition. Visitors can focus on a territory, inspect a concept, see prerequisites, related ideas and practical applications where known, then enter its lesson. Keep navigation between levels clear and make meaningful links discoverable without demanding a specific scene or camera behavior. Begin with a beautiful, readable map of the available collection; let it expand as actual content grows. A heavyweight universal graph engine is unnecessary.
 
 ### Journeys — curated exhibitions
 
-Treat journeys as editorial experiences organized around compelling questions rather than courses with generic progress dashboards. Give each journey a distinct cover, evocative title, clear sequence of lessons and enough context to invite exploration. The shared platform provides a coherent frame for these collections.
+Treat journeys as editorial experiences organized around compelling questions rather than courses with generic progress dashboards. Give each journey a distinct cover, evocative title, clear sequence of lessons and enough context to invite exploration. The shared platform provides a coherent frame for these curated sequences. Each journey can have an expressive cover, editorial introduction and visual pathway connecting its exhibitions. Visitors can follow the sequence or enter any lesson independently; do not lock chapters behind progress or mandatory quizzes.
 
 ### Library — the archive
 
-Take inspiration from the presentation philosophy of Stripe Press: make each lesson feel like an individually designed publication or exhibit. Use original, distinctive artwork; balance gallery-like browsing with practical filters, titles, categories and direct access. Do not reproduce an existing bookshelf or interface; find a visual metaphor unique to computation and Unfold.
+Take inspiration from the presentation philosophy of Stripe Press: make each lesson feel like an individually designed publication or exhibit. Use original, distinctive artwork; balance gallery-like browsing with practical filters, titles, categories and direct access. Each lesson should have its own original cover or representative scene, like a designed publication or exhibition poster. Prefer two complementary ways to browse: an expressive Gallery and a compact Index with useful filters and metadata. They are two views of the same lesson collection, not separate content systems. Do not reproduce an existing bookshelf or interface; find a visual metaphor unique to computation and Unfold.
 
 ### Search and navigation — orientation
 
-Provide a coherent navigation identity across the website. Search should be quick, legible and useful, with direct access to lessons, concepts and journeys. A visitor should be able to explore artistically presented collections or find a topic immediately. Keep paths back from exhibitions clear; avoid forcing full website chrome into independently designed lessons.
+Provide a coherent navigation identity across the website. Search should be quick, legible and useful, with direct access to lessons, concepts and journeys. A visitor should be able to explore artistically presented collections or find a topic immediately. Start with search over titles, summaries, tags and concepts; richer results can surface related lessons, Journeys and relevant passages as content indexing becomes useful. Keep paths back from exhibitions clear; avoid forcing full website chrome into independently designed lessons.
+
+## Brand identity
+
+Aim for a recognizable typographic wordmark and an original geometric symbol that suggests unfolding, revealing layers or opening an abstraction. The symbol could transform in motion and work at favicon scale. Explore it alongside the living sculpture rather than commissioning a complicated logo system up front. Exact wordmark, typefaces, colors and symbols are creative decisions, not finalized assets.
+
+## A personal museum
+
+As a lightweight optional enhancement, the Atlas can reflect the visitor's exploration: indicate visited concepts and let readers return to recent lessons or bookmarks. Keep discovered/visited distinct from true mastery, and allow completion to be marked explicitly when useful. Initial history can live on the device; there is no need for accounts, XP, streaks or a dedicated dashboard. The museum remains fully explorable without tracking progress.
 
 ## References to study
 
