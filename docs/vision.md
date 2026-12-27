@@ -10,7 +10,7 @@ Its defining quality is that the visual experience is central to learning, rathe
 - Positioning: a visual, interactive encyclopedia of computer science.
 - Working tagline: **See how computation works.**
 - Audience: curious people, computer science students and developers who want more intuitive mental models.
-- Platform identity: a coherent editorial discovery experience; its detailed visual direction is open for exploration.
+- Platform identity: a contemporary digital museum of computer science, with expressive editorial design and distinct spaces for discovery. See [platform design direction](platform-design.md).
 - Lesson identity: independent, cinematic and expressive where appropriate, with complete creative freedom in presentation.
 - Proposed address: `unfold.maivand.dev`, using the owner's existing domain. Branding and deployment remain separate decisions.
 

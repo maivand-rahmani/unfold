@@ -11,7 +11,8 @@ Working domain: `unfold.maivand.dev` (proposed; no deployment or DNS change yet)
 ## Start here
 
 - [Product vision](docs/vision.md) — what we are building and the learning experience.
-- [Creative direction](docs/creative-direction.md) — how cinematic visual explanations should actually look and feel.
+- [Platform design direction](docs/platform-design.md) — the digital museum identity, navigation and discovery pages.
+- [Lesson creative direction](docs/creative-direction.md) — cinematic visual explanations and independent lesson art direction.
 - [Architecture](docs/architecture.md) — hybrid FSD for the platform and independent lesson modules.
 - [First collection](docs/collection.md) — the initial 15 lessons and curated journeys.
 - [Development roadmap](docs/roadmap.md) — a practical starting sequence, not a gate-heavy process.

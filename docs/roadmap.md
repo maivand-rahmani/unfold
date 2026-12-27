@@ -4,7 +4,7 @@ Build Unfold through working experiences. This is a recommended sequence, not a 
 
 ## 1. Establish the visual product
 
-Create the Next.js application with the lightweight hybrid FSD structure described in [architecture](architecture.md), and a light platform shell: Home, Atlas, Journeys, Library, Search and a lesson route. Introduce the core typography, controls and responsive layout, using the [vision](vision.md) as direction.
+Create the Next.js application with the lightweight hybrid FSD structure described in [architecture](architecture.md), and a light platform shell: Home, Atlas, Journeys, Library, Search and a lesson route. Introduce the core typography, controls and responsive layout, using the [vision](vision.md) and [platform design direction](platform-design.md) as guides. Make the first platform slice feel like the entrance to a digital museum rather than a standard learning dashboard.
 
 Create a simple lesson metadata contract and registry. Start with only the platform layers actually needed; keep lesson implementations together in their own modules. Start with actual lesson content, not a speculative catalog framework.
 

@@ -49,7 +49,7 @@ These are creative suggestions, not presets. Build an original look for each les
 
 ## Two independent design systems
 
-The **platform** (Home, Atlas, Journeys, Library, Search and website navigation) has its own coherent design direction. This is separate from lessons; its final visual language will be decided through platform-specific creative exploration.
+The **platform** (Home, Atlas, Journeys, Library, Search and website navigation) has its own coherent design direction. This is separate from lessons; see [platform design direction](platform-design.md) for the digital museum identity. Typography, palette and specific layouts remain open to creative exploration.
 
 The **lesson** owns the whole environment after it is opened. Its author has creative freedom over page structure, user interface, typography, palette, lighting, controls, navigation, storytelling, motion, interaction, scene design and choice of rendering medium. It can hide the normal website chrome, adopt an entirely different theme, or combine Watch, Explore and Understand into a single seamless experience. Do not require common visual tokens, a shared lesson template, identical playback controls, a specific cinematic technique or a uniform presentation of learning modes.
 
