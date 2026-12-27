@@ -5,7 +5,8 @@ Read [the vision](docs/vision.md), [creative direction](docs/creative-direction.
 The objective is to build a delightful product quickly, not to maximize architectural purity or paperwork.
 
 - Prioritize working implementations and genuinely beautiful educational experiences.
-- Keep lessons self-contained. Share infrastructure, not artistic identity.
+- Use lightweight hybrid Feature-Sliced Design (FSD) for the platform. Keep each lesson in its own self-contained module; do not scatter lesson-specific code across FSD layers. Share infrastructure, not artistic identity.
+- Keep dependency directions understandable and lesson entry points stable. Use segments, public APIs and shared abstractions where they help; avoid architectural ceremony, mandatory barrel files and strict lint gates.
 - Use the documentation as direction, not a rigid specification. Choose reasonable implementation details independently and adapt the suggested architecture where a simpler alternative works.
 - Start with a working lesson and platform slice. Extract common components when real reuse appears; do not build a speculative engine first.
 - Keep explanations and visual behavior technically accurate. Verify important logic with appropriate tests and inspect the implemented experience. Avoid repetitive audits, exhaustive review loops and artificial acceptance gates.

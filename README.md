@@ -12,7 +12,7 @@ Working domain: `unfold.maivand.dev` (proposed; no deployment or DNS change yet)
 
 - [Product vision](docs/vision.md) — what we are building and the learning experience.
 - [Creative direction](docs/creative-direction.md) — how cinematic visual explanations should actually look and feel.
-- [Architecture](docs/architecture.md) — a lightweight, extensible foundation for independent lessons.
+- [Architecture](docs/architecture.md) — hybrid FSD for the platform and independent lesson modules.
 - [First collection](docs/collection.md) — the initial 15 lessons and curated journeys.
 - [Development roadmap](docs/roadmap.md) — a practical starting sequence, not a gate-heavy process.
 - [Agent guidance](AGENTS.md) — how to work on the project.

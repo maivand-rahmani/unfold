@@ -5,6 +5,7 @@ Keep the initial codebase small, modular and easy to extend. The most important 
 ## Suggested technical base
 
 - Next.js App Router, React and TypeScript for the web application and routing.
+- Hybrid Feature-Sliced Design (FSD) for the platform, with self-contained lesson modules alongside it.
 - Three.js with React Three Fiber for most 3D scenes; plain Three.js, Canvas, SVG and HTML are welcome when better suited.
 - CSS/Tailwind or an equivalent lightweight styling approach for the platform.
 - Markdown/MDX or typed content components for technical explanations.
@@ -12,14 +13,28 @@ Keep the initial codebase small, modular and easy to extend. The most important 
 
 These are a starting point, not locked dependencies. Select versions and libraries when implementing.
 
-## Illustrative structure
+## Hybrid FSD: platform layers and independent lessons
+
+Use FSD to make the application predictable for developers and agents, while preserving freedom inside each lesson. This is intentionally a hybrid rather than a strict implementation of every FSD convention.
 
 ```text
 src/
-  app/                      # Home, Atlas, Journeys, Library, lessons, search
+  app/                      # Next.js routes, app composition, providers
+  views/                    # Home, Atlas, Journeys, Library, lesson viewer
+  widgets/                  # Larger platform blocks: navigation, lesson player
+  features/                 # Reusable user actions: search, playback, inspection
+  entities/                 # Lesson, concept, journey contracts and domain logic
+  shared/
+    ui/                     # Platform controls, typography, design primitives
+    lib/                    # Small reusable utilities
+    visual/                 # Rendering, camera, label and scene helpers
+    animation/              # Timeline and motion utilities
+    config/
+  content/                  # Metadata catalog, relationships, journey definitions
   lessons/
     cpu/
-      index.ts              # Metadata, entry points
+      index.ts              # Public lesson entry points
+      metadata.ts           # Lightweight catalog metadata
       watch.tsx             # Directed explanation
       explore.tsx           # Interactive view
       understand.mdx        # Technical explanation
@@ -29,15 +44,21 @@ src/
       assets/
     database-indexing/
       ...
-  content/                  # Lesson registry, domains, relationships, journeys
-  shared/
-    ui/                     # Platform layout, controls, typography
-    visual/                 # Small reusable scene/camera/motion helpers
-    playback/               # Shared timeline/player controls
-    interaction/            # Reusable selection and inspection affordances
 ```
 
-This tree is a sketch. A small lesson might need just an entry module, a scene and an article. A large lesson might have its own scene graph, models, helpers and code examples. Organize by responsibility where helpful; do not create empty folders or layers to obey the example.
+The example is not a mandatory file template. Use `views` as the page-composition layer to distinguish it from Next.js route directories. Create a layer, slice or segment when there is a concrete need. Small lessons can consist of a handful of files; larger ones can organize their own models, scenes and helpers however makes sense.
+
+### Practical boundaries
+
+- Platform composition flows from app/routes through views and widgets toward features, entities and shared utilities. Lower-level modules should not import higher-level platform composition.
+- Each lesson is an independent composition module, able to consume features, entities and shared utilities where appropriate. Platform composition loads lessons through their public entry points; lessons should not depend on other lessons or the platform's navigation.
+- Put common behavior in the appropriate FSD layer once genuine reuse appears; keep cinematic art direction, scene choreography, examples, models and custom interactions inside the originating lesson.
+- Keep the catalog metadata lightweight and separate from heavy lesson entry points. App/views can assemble the catalog and pass it to widgets as needed. Lessons should not depend on the catalog to register themselves; avoid cycles.
+- Prefer clear names and stable interfaces over mandatory barrel files, rigid slice segments, architecture policing tools or large refactors solely to conform to FSD.
+
+For example, the platform's playback controls may be a feature with reusable UI in shared and a larger player widget composing them. The database-indexing timeline, camera framing, custom node artwork and index simulation remain inside that lesson. Other lessons can reuse the controls without looking or behaving identically.
+
+FSD is a tool for navigating and evolving the codebase, not another gate in the development process.
 
 ## One catalog
 
