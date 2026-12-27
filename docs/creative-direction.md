@@ -1,4 +1,6 @@
-# Creative direction — cinematic computation
+# Lesson creative direction — cinematic computation
+
+This document concerns the educational experiences inside lessons, not the visual design system of the discovery website. Its techniques are creative inspiration, not rules that every lesson must follow.
 
 Unfold should look like a collection of original, expertly directed short visual films that the audience can enter and manipulate. The scenes are made with code. They need not be photorealistic, expensive or technically extravagant.
 
@@ -45,11 +47,13 @@ The scenes convey the argument even without a paragraph of text. Metrics come fr
 
 These are creative suggestions, not presets. Build an original look for each lesson. Use 2D whenever it communicates better than 3D; a beautiful animated diagram can be just as cinematic.
 
-## Shared style, independent artwork
+## Two independent design systems
 
-Reuse tools such as animation helpers, selection, camera focus, playback, text labels, responsive framing and render configuration. Do not force lessons into identical cube assets, color palettes, shot lengths, lighting rigs or storyboards.
+The **platform** (Home, Atlas, Journeys, Library, Search and website navigation) has its own coherent design direction. This is separate from lessons; its final visual language will be decided through platform-specific creative exploration.
 
-The shared platform should be quiet and consistent, with excellent typography, clean navigation and restrained controls. Let the lesson take over the creative space. Complex chrome must not compete with the explanation.
+The **lesson** owns the whole environment after it is opened. Its author has creative freedom over page structure, user interface, typography, palette, lighting, controls, navigation, storytelling, motion, interaction, scene design and choice of rendering medium. It can hide the normal website chrome, adopt an entirely different theme, or combine Watch, Explore and Understand into a single seamless experience. Do not require common visual tokens, a shared lesson template, identical playback controls, a specific cinematic technique or a uniform presentation of learning modes.
+
+Reuse animation helpers, camera focus, playback logic, labels, responsive framing and other shared tools if they accelerate the work. They are optional building blocks, not prescribed artwork or interfaces. The minimal platform integration is lesson discovery, opening and a clear way to return. Favor technical clarity and a usable experience, but do not constrain an author's artistic choices.
 
 ## Practical authoring
 

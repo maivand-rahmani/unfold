@@ -10,12 +10,13 @@ Its defining quality is that the visual experience is central to learning, rathe
 - Positioning: a visual, interactive encyclopedia of computer science.
 - Working tagline: **See how computation works.**
 - Audience: curious people, computer science students and developers who want more intuitive mental models.
-- Direction: cinematic minimalism, visual curiosity, technical substance and independent artistic identities.
+- Platform identity: a coherent editorial discovery experience; its detailed visual direction is open for exploration.
+- Lesson identity: independent, cinematic and expressive where appropriate, with complete creative freedom in presentation.
 - Proposed address: `unfold.maivand.dev`, using the owner's existing domain. Branding and deployment remain separate decisions.
 
 ## Learning experience
 
-Every lesson offers three connected perspectives. They can be tabs, context-aware transitions or sections of a continuous experience; the exact presentation should be discovered through implementation.
+Watch, Explore and Understand describe the learning opportunities of a lesson, not three mandatory screens or a fixed UI. A lesson author can combine, arrange, or present them in whatever way serves the concept. A continuous experience, a full-screen interactive world, a custom article, or a more conventional player are all valid.
 
 ### Watch
 
@@ -50,7 +51,7 @@ Suggested domains: history, hardware and foundations, operating systems, algorit
 
 Start from the problem before introducing the invention that solves it. Show meaningful state changes and trade-offs rather than merely definitions. Encourage curiosity by linking concepts.
 
-Every lesson should feel like a different exhibition in the same museum. The navigation, playback affordances, typography and general quality belong to Unfold; colors, composition, metaphors, camera direction and scene design can belong to the lesson.
+Unfold is the museum; each lesson is an independently authored exhibition. The shared website design covers the discovery platform (Home, Atlas, Journeys, Library, Search and its navigation), not the experience inside a lesson. A lesson may use its own interface, typography, palette, composition, controls, navigation, narrative and interaction patterns, including replacing the platform chrome with a custom full-screen experience. Use shared components if they are useful, not because they are required. The platform needs only enough integration to discover/open the lesson and provide an understandable way back. Technical accuracy, meaningful learning and basic usability still matter.
 
 Do not turn this into a traditional LMS. Accounts, achievements, subscriptions, authoring studios, elaborate progress dashboards and a backend are not necessary for the initial collection. Simple local preferences or progress are fine if useful.
 

@@ -6,6 +6,7 @@ The objective is to build a delightful product quickly, not to maximize architec
 
 - Prioritize working implementations and genuinely beautiful educational experiences.
 - Use lightweight hybrid Feature-Sliced Design (FSD) for the platform. Keep each lesson in its own self-contained module; do not scatter lesson-specific code across FSD layers. Share infrastructure, not artistic identity.
+- Treat platform design and lesson design as separate systems. The platform design direction applies to Home, Atlas, Journeys, Library, Search and shared navigation only. A lesson can own its entire experience: layout, typography, colors, theme, controls, navigation, rendering medium, interaction model and transitions. Shared components are optional, not a visual constraint. Preserve a clear route back to Unfold and keep the experience usable and accurate.
 - Keep dependency directions understandable and lesson entry points stable. Use segments, public APIs and shared abstractions where they help; avoid architectural ceremony, mandatory barrel files and strict lint gates.
 - Use the documentation as direction, not a rigid specification. Choose reasonable implementation details independently and adapt the suggested architecture where a simpler alternative works.
 - Start with a working lesson and platform slice. Extract common components when real reuse appears; do not build a speculative engine first.

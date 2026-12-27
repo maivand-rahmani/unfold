@@ -56,13 +56,13 @@ The example is not a mandatory file template. Use `views` as the page-compositio
 - Keep the catalog metadata lightweight and separate from heavy lesson entry points. App/views can assemble the catalog and pass it to widgets as needed. Lessons should not depend on the catalog to register themselves; avoid cycles.
 - Prefer clear names and stable interfaces over mandatory barrel files, rigid slice segments, architecture policing tools or large refactors solely to conform to FSD.
 
-For example, the platform's playback controls may be a feature with reusable UI in shared and a larger player widget composing them. The database-indexing timeline, camera framing, custom node artwork and index simulation remain inside that lesson. Other lessons can reuse the controls without looking or behaving identically.
+For example, the platform's playback controls may be a feature with reusable UI in shared and a larger player widget composing them. The database-indexing timeline, camera framing, custom node artwork and index simulation remain inside that lesson. Other lessons can reuse the controls without looking or behaving identically. They may also replace those controls completely. Lesson routes must allow an independent full-screen or custom layout, without forcing any global website navigation, platform theme, lettering or standard lesson player onto the experience. Scope lesson styles and state to avoid affecting the discovery platform or other lessons.
 
 FSD is a tool for navigating and evolving the codebase, not another gate in the development process.
 
 ## One catalog
 
-Each lesson exposes a small, typed metadata contract: stable ID or slug, title, summary, domain, optional tags, related concepts, difficulty and thumbnail/cover reference. Expose the lesson's Watch, Explore and Understand content through stable entry points.
+Each lesson exposes a small, typed metadata contract: stable ID or slug, title, summary, domain, optional tags, related concepts, difficulty and thumbnail/cover reference. Expose a stable lesson entry point and any optional mode entry points the lesson chooses. Watch, Explore and Understand describe the learning experience, not a technical requirement to render three uniform views; a lesson can compose them itself.
 
 Use metadata to build Library, Atlas relationships, curated Journeys and Search. Keep content close to its lesson; store cross-lesson relationships and journey definitions in the simplest central or generated form that works. Begin with explicit registration if that is easier than automatic discovery.
 
@@ -72,7 +72,7 @@ Load heavy lesson code only when needed. A metadata-only listing should not load
 
 Build the shell and a small set of useful helpers: accessible controls, scene layout and canvas sizing, playback and timeline state, camera framing, selection/highlighting, labels, loading/error handling and responsive behavior.
 
-A lesson can use custom render logic, a custom camera or a different graphics medium without asking the shared SDK to support every possible case. Extract reusable functionality after encountering real duplication. Do not build an elaborate custom engine, generic event system, plugin marketplace or authoring tool before the lessons exist.
+A lesson can use custom render logic, a custom camera, a different graphics medium or an entirely custom interface without asking the shared SDK to support every possible case. Extract reusable functionality after encountering real duplication. Do not build an elaborate custom engine, generic event system, plugin marketplace or authoring tool before the lessons exist.
 
 ## Computational behavior
 
