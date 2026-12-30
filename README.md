@@ -19,3 +19,10 @@ Working domain: `unfold.maivand.dev` (proposed; no deployment or DNS change yet)
 - [Agent guidance](AGENTS.md) — how to work on the project.
 
 This repository contains planning documentation only. No application, dependencies, deployment or lesson implementation has been created.
+
+## Author
+
+Built by **[Maivand Rahmani](https://maivand.dev)**.
+
+- Portfolio: [maivand.dev](https://maivand.dev)
+- GitHub: [@maivand-rahmani](https://github.com/maivand-rahmani)
