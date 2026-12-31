@@ -18,7 +18,20 @@ Working domain: `unfold.maivand.dev` (proposed; no deployment or DNS change yet)
 - [Development roadmap](docs/roadmap.md) — a practical starting sequence, not a gate-heavy process.
 - [Agent guidance](AGENTS.md) — how to work on the project.
 
-This repository contains planning documentation only. No application, dependencies, deployment or lesson implementation has been created.
+## Develop locally
+
+Use Node.js 24 and npm.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the development server on port 3000. Home, Atlas, Journeys, Library, and Search share one catalog. Database Indexing is the first exhibition, with Watch, Explore, and Understand modes.
+
+Run `npm test` to check the computational model and `npm run build` for a production build. For desktop and mobile browser checks, install Playwright Chromium with `npx playwright install chromium`, then run `npm run test:e2e` after the build. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to use an installed Chromium binary.
+
+The application uses local content and requires no service credentials.
 
 ## Author
 

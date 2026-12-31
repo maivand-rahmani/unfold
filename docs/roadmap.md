@@ -4,11 +4,15 @@ Build Unfold through working experiences. This is a recommended sequence, not a 
 
 ## 1. Establish the visual product
 
+Implemented. The App Router serves the museum and a common catalog powers the discovery routes.
+
 Create the Next.js application with the lightweight hybrid FSD structure described in [architecture](architecture.md), and a light platform shell: Home, Atlas, Journeys, Library, Search and a lesson route. Introduce the core typography, controls and responsive layout, using the [vision](vision.md) and [platform design direction](platform-design.md) as guides. Make the first platform slice feel like the entrance to a digital museum rather than a standard learning dashboard.
 
 Create a simple lesson metadata contract and registry. Start in English while keeping strings and models reasonably separable for Russian, Persian and Turkish; do not delay the first lessons waiting for every translation. Start with only the platform layers actually needed; keep lesson implementations together in their own modules. Start with actual lesson content, not a speculative catalog framework.
 
 ## 2. Create the first complete experience
+
+Implemented. Database Indexing compares an unsorted table scan with a B+ tree lookup, with adjustable queries, table sizes, and insertion in Explore.
 
 Start with **Database Indexing** as a flagship suggestion: it has a clear problem, strong spatial imagery, an interesting interactive experiment and technical depth.
 
