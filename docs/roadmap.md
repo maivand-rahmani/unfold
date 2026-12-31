@@ -10,7 +10,7 @@ Work can overlap. Use the phases below to choose a coherent piece of work and pu
 
 The initial `codex/unfold-first-pass` prototype established App Router routes, a common catalog, lazy lesson entries, three linked Journeys and access to all 15 topics. Database Indexing compares scans and tree lookups, including page reads, adjustable queries, table sizes and insertion. CPU and Sorting have working instructional models. The prototype reported passing production builds, model tests and desktop/mobile Chromium checks.
 
-Since then the entrance has its first directed pass: 63 pieces move between a memory grid, a tree and a network, each form leading into an exhibition, and five works on the Exhibition Wall have their own covers.
+Since then the entrance has its first directed pass: 63 pieces move between a memory grid, a tree and a network, each form leading into an exhibition, and five works on the Exhibition Wall have their own covers. Database Indexing has a first flagship pass: a nine-shot film, path prediction, real page splits and sourced explanation.
 
 Preserve useful work. The domain filters, the remaining repeated cover motifs and shared cell-based exhibition view are starting points. The spatial Atlas, the other ten covers and independent exhibitions remain open design work. Treat this as a record of the prototype branch, not a claim about what is installed on every branch.
 

@@ -32,14 +32,16 @@ test("the museum connects Atlas, indexed search, gallery, journeys, and the flag
   ).toBeVisible();
   await page.getByRole("link", { name: /Database Indexing/ }).click();
   await page.getByRole("button", { name: "The cost" }).click();
-  await expect(page.getByRole("status")).toContainText("8 scan pages");
+  await expect(page.getByRole("status")).toContainText("12 page reads");
   await page.getByRole("button", { name: "Explore", exact: true }).click();
   await page.getByLabel("Query key").fill("7");
-  await expect(page.getByRole("status")).toContainText("Key absent");
-  await page.getByRole("button", { name: "Insert key 7" }).click();
-  await expect(page.getByRole("status")).toContainText("Match found");
+  await page.getByRole("button", { name: "Show path" }).click();
+  await expect(page.getByText("Key absent")).toBeVisible();
+  await page.getByRole("button", { name: "Insert", exact: true }).click();
+  await page.getByRole("button", { name: "Show path" }).click();
+  await expect(page.getByText("Match found")).toBeVisible();
   await page.getByRole("button", { name: "Understand" }).click();
-  await expect(page.getByText("CREATE INDEX", { exact: false })).toBeVisible();
+  await expect(page.getByText("CREATE UNIQUE INDEX", { exact: false })).toBeVisible();
   await page.getByRole("link", { name: "Unfold Library" }).click();
   await expect(
     page.getByRole("heading", { name: "Library", exact: true }),
@@ -106,4 +108,24 @@ test("reduced motion keeps a still sculpture with no playback control", async ({
   await expect(
     page.getByRole("link", { name: "Enter How the Internet Works" }),
   ).toBeVisible();
+});
+
+test("a learner predicts the path and sees why a wrong branch is wrong", async ({
+  page,
+}) => {
+  await page.goto("/lessons/database-indexing");
+  await page.getByRole("button", { name: "Explore", exact: true }).click();
+  await page.getByRole("button", { name: "below 26" }).click();
+  await expect(page.getByRole("status")).toContainText("Not that one");
+  await page.getByRole("button", { name: "34 to 41" }).click();
+  await page.getByRole("button", { name: "38 and up" }).click();
+  await expect(page.getByText("Match found")).toBeVisible();
+});
+
+test("the film plays forward on its own", async ({ page }) => {
+  await page.goto("/lessons/database-indexing");
+  await page.getByRole("button", { name: "Play" }).click();
+  await expect(page.getByRole("heading", { name: "The scan" })).toBeVisible({
+    timeout: 9000,
+  });
 });
