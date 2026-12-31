@@ -1,51 +1,79 @@
-# Development roadmap
+# Unfold development roadmap
 
-Build Unfold through working experiences. This is a recommended sequence, not a list of hard gates. Work may overlap, and agents are free to adjust details when a better implementation emerges.
+Unfold is a digital museum of computer science. Visitors should remember both the experience of entering the museum and a mechanism they can now explain. The platform needs enough engineering depth for many authors to build original exhibitions independently. Its design deserves as much attention as its architecture.
 
-## 1. Establish the visual product
+**Start with the museum entrance and the architecture it needs.** Give the Living Sculpture, editorial composition and transition into a real exhibition a focused implementation pass. Then develop Database Indexing as the first flagship. A working route establishes access. A finished exhibition also needs original art direction, a meaningful experiment and a trustworthy explanation.
 
-Implemented. The App Router serves the museum and a common catalog powers the discovery routes.
+Work can overlap. Use the phases below to choose a coherent piece of work and pursue it in depth. Keep planning and repeated checks short so the time saved goes into building, viewing and refining the experience.
 
-Create the Next.js application with the lightweight hybrid FSD structure described in [architecture](architecture.md), and a light platform shell: Home, Atlas, Journeys, Library, Search and a lesson route. Introduce the core typography, controls and responsive layout, using the [vision](vision.md) and [platform design direction](platform-design.md) as guides. Make the first platform slice feel like the entrance to a digital museum rather than a standard learning dashboard.
+## Where the prototype stands
 
-Create a simple lesson metadata contract and registry. Start in English while keeping strings and models reasonably separable for Russian, Persian and Turkish; do not delay the first lessons waiting for every translation. Start with only the platform layers actually needed; keep lesson implementations together in their own modules. Start with actual lesson content, not a speculative catalog framework.
+The initial `codex/unfold-first-pass` prototype established App Router routes, a common catalog, lazy lesson entries, three linked Journeys and access to all 15 topics. Database Indexing compares scans and tree lookups, including page reads, adjustable queries, table sizes and insertion. CPU and Sorting have working instructional models. The prototype reported passing production builds, model tests and desktop/mobile Chromium checks.
 
-## 2. Create the first complete experience
+Preserve useful work. The three selectable canvas forms, domain filters, repeated cover motifs and shared cell-based exhibition view are starting points. The museum entrance, spatial Atlas, individually art-directed covers and independent exhibitions remain open design work. Treat this as a record of the prototype branch, not a claim about what is installed on every branch.
 
-Implemented. Database Indexing compares an unsorted table scan with a B+ tree lookup, with adjustable queries, table sizes, and insertion in Explore.
+## 1. Build the foundation through a real visitor journey
 
-Start with **Database Indexing** as a flagship suggestion: it has a clear problem, strong spatial imagery, an interesting interactive experiment and technical depth.
+Follow [architecture](architecture.md) and [the product vision](vision.md). Trace the path from Home to an exhibition and back. Keep the platform in lightweight hybrid FSD, with independently loaded modules under `src/lessons/`. Reuse existing routes, models and catalog entries where they help.
 
-Build Watch, Explore and Understand in its own folder. Focus on cinematic camera direction, meaningful movement, readable labels, useful interaction and a working computational model. Prototype the most memorable scene early rather than spending all the time on the shell.
+- Let one catalog supply stable lesson IDs, localized metadata, covers, relationships and Journey references. Browsing the Library should load previews without initializing every simulation.
+- Give each lesson ownership of its layout, controls, rendering, narrative, examples and computational state. A new exhibit should fit in its own folder plus a small registration change. An author should be able to replace the entire interface without editing unrelated lessons.
+- Make the handoff work in both directions. Preserve the visitor's place when returning to the Atlas or Library. Release animation loops, event listeners and GPU resources when leaving an exhibit.
 
-Build the shared controls and visual helpers that this lesson genuinely needs.
+## 2. Establish the museum's visual identity
 
-## 3. Prove creative flexibility
+Use the references in [platform design](platform-design.md) to study how institutions frame collections. Develop an original wordmark, typographic hierarchy, grid, navigation and motion language directly on the entrance and a discovery page. Assess the work with real titles and contrasting exhibit artwork. Give each space its own composition while keeping orientation familiar.
 
-Implemented. Inside a CPU uses an instruction-and-register diagram. Sorting Algorithms uses bars to compare step-by-step sorting traces on the same inputs.
+Look at the rendered pages on desktop and a phone. Check what draws the eye first, whether the artwork has room to breathe, and whether someone can find a subject quickly on a return visit. Refine what you see. Extract the UI patterns that genuinely recur.
 
-Build one or two contrasting experiences: Inside a CPU for spatial systems and Sorting Algorithms for precise animated comparisons. These should look genuinely different from indexing. Extract only the things that clearly deserve reuse.
+## 3. Direct the entrance as a signature work
 
-Adjust the lesson contract based on actual authoring experience. Add meaningful catalog navigation and initial links between the concepts.
+Build **The Living Sculpture** as a code-driven spatial artwork. One possible sequence follows a single set of elements as they form an ordered memory grid, branch into a tree, then become a network. Keep individual elements recognizable through the transformation. Compose the camera, light, materials, movement and pauses so each structure becomes legible. Three.js and React Three Fiber are natural starting points for this work.
 
-## 4. Expand the first collection
+Design the relationship between the sculpture, headline and entry into the Atlas. Continue into **The Exhibition Wall** with deliberately varied scale and original covers. Give touch users a direct path in, and compose a strong still frame for reduced motion or limited graphics support. A visitor can enter an exhibit immediately, even while the artwork loads.
 
-Implemented. All 15 Collection 01 exhibitions are available through the Library, Atlas, and Search. The three curated journeys link to their published chapters.
+## 4. Turn the Atlas into a landscape of knowledge
 
-Create the remaining lessons in [Collection 01](collection.md). Independent folders make parallel authoring possible if desired. Prioritize a memorable visual explanation, a useful experiment and a trustworthy technical article for each topic, rather than identical lesson length or identical scenes.
+Give domains recognizable territories and make the connections explain something. For example, a visitor exploring Trees could follow “used in database indexes” into Database Indexing, see why that link matters, then return to the same part of the map.
 
-As content arrives, enrich the Atlas's territorial discovery, curated Journeys, Library Gallery/Index and Search from the same metadata. Give lessons distinct original covers, and add local exploration history and bookmarks if useful.
+Design the transition from overview to domain to concept to exhibition. Reveal nearby relationships progressively so labels remain legible. Keep direct browsing and keyboard access available. A carefully composed map of the current collection is enough to start.
 
-## 5. Polish and release
+## 5. Give each discovery space a purpose
 
-Collection 01 passes the production build, model tests, and Chromium checks at desktop and mobile sizes. Lesson concepts link to Search, and the flagship shows both B+ tree branches and table page reads. Production hosting and the proposed domain remain separate release decisions.
+- **Library** pairs a Gallery of independently designed covers with a compact Index. Let visitors switch views without losing filters. Use original artwork or a carefully selected frame from the exhibit.
+- **Journeys** connect lessons around a question. Give each one a cover, an introduction and a visible route. Explain why the next stop follows from the last and allow visitors to enter anywhere.
+- **Search** reaches concepts, titles, summaries, tags and Journeys through the same metadata. A search for “memory” should also help someone discover stack and heap. Add article indexing when it becomes useful.
 
-Integrate the experiences, improve friction in navigation/playback, check basic browser and phone behavior, correct important technical issues and refine the strongest visual moments. Deploy when the collection is ready for its intended audience; `unfold.maivand.dev` is a proposed destination.
+## 6. Grow the authoring tools through real scenes
 
-Run practical checks alongside implementation: verify that important examples and simulations behave as intended, that an agent can register a new lesson easily, and that readers can actually use the experience. Do not introduce a mandatory series of review or testing cycles.
+Start this work alongside the flagship. Separate simulation events from cinematic timing when the distinction helps. For example, a page visit can drive a camera move, a counter and a linked explanation. Replaying a shot should reproduce the same state. Explore can run the same model with different inputs.
 
-## Later, when useful
+Offer reusable timing, camera, label, selection and playback helpers where they save work. Keep them optional. A shared frame renderer can serve a small diagram without defining what every exhibition can display. Let a second, visually different lesson reveal which tools belong in shared code.
 
-Video export, a richer visual SDK, improved authoring tools, more collections (themes and names to be decided later), additional translations and cross-lesson experiences can develop naturally. Do not let these delay the initial product.
+## 7. Make Database Indexing the flagship exhibition
 
-The primary measure of progress is a growing collection of beautiful, usable, technically understandable lessons, not the number of framework abstractions or planning documents.
+Use [lesson creative direction](creative-direction.md). Begin with a question a learner can test. How does an index change the work required to find one record?
+
+- **Watch** follows the query through an unsorted table, reveals a separate B+ tree, then follows the path from root to leaf to record. Hold on the decisive moment when a separator rules out a whole branch. Compare page visits on the same data.
+- **Explore** lets the visitor predict a path, change the query, try a missing key or insert a record. Show the resulting path and any modeled maintenance work. Make it possible to inspect why a page was visited.
+- **Understand** connects the observed events to a concrete SQL example, the model's assumptions, storage costs and cases where scanning can make sense. Verify examples and link authoritative sources. Distinguish modeled page visits from measured database latency.
+
+These are learning opportunities. The author can weave them into one continuous experience. A useful test of the result is whether a learner can predict what the next query will do and explain the trade-off.
+
+## 8. Develop Collection 01 exhibition by exhibition
+
+Use [the 15 lesson briefs](collection.md). Prove the architecture's flexibility with contrasting work. Inside a CPU might trace an instruction through a spatial machine. Sorting Algorithms could choreograph two algorithms on identical inputs. History might use an interactive timeline of original artifacts and documented turning points.
+
+Give each exhibit its own central question, visual idea, cover, interaction and depth. Reuse accurate models from the prototype. Let authors work independently once the integration points are clear. Keep a working prototype distinguishable from a finished publication when reporting progress. Future collection names and themes remain open.
+
+## 9. Make the museum usable across devices and languages
+
+Address these concerns throughout development. Begin in English and keep labels, captions, articles and metadata separable for Russian, Persian and Turkish. Check Persian right-to-left layouts alongside left-to-right code. Publish translations progressively.
+
+Adapt graphics quality to the device, pause idle work and preserve accessible explanations. Add local bookmarks, recent lessons and Atlas visit history where helpful. Keep visits distinct from mastery. Hosting and the proposed address `unfold.maivand.dev` remain separate release decisions.
+
+## Working rhythm
+
+Use focused model checks for computational claims and inspect the actual rendered experience for layout, pacing, motion and interaction. Commit coherent improvements. When reporting progress, say what someone can experience today and what remains provisional. A passing build verifies the software compiles. The best evidence for the museum's design is the experience itself.
+
+Video export, a richer visual SDK and dedicated authoring tools can follow demonstrated needs.
