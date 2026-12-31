@@ -2,7 +2,13 @@
 
 Keep the initial codebase small, modular and easy to extend. The most important decision is that each lesson lives in its own self-contained folder. It should be possible for an agent to add or change a lesson without rewriting unrelated features.
 
-## Suggested technical base
+## Current implementation
+
+The app uses Next.js App Router, React, TypeScript, and CSS. `src/content/catalog.ts` holds discovery metadata and curated lesson IDs. `src/app/lessons/[slug]/registry.ts` maps lesson IDs to their entry points. A new exhibit adds catalog metadata and a public entry point from its own `src/lessons/<slug>` directory.
+
+Database Indexing provides its own page, playback controls, visualization, and styles. Other current exhibitions use reusable trace playback from `src/shared/exhibition.tsx` and supply their own computational or editorial frames. Lesson models keep their inputs and outputs independent of the UI.
+
+## Technical options for future development
 
 - Next.js App Router, React and TypeScript for the web application and routing.
 - Hybrid Feature-Sliced Design (FSD) for the platform, with self-contained lesson modules alongside it.

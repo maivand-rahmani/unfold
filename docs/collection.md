@@ -1,6 +1,6 @@
 # Collection 01 — fifteen lessons
 
-The launch collection should demonstrate breadth and distinctive visual approaches. Titles may be refined as lessons are developed. The suggestions below are creative seeds, not scene-by-scene specifications.
+All 15 exhibits are available in the Library. The table describes the guiding idea for each exhibit. The current experiments use small illustrative datasets and models, with scope and simplifications explained in Understand.
 
 | # | Lesson | Domain | Core discovery / interaction |
 | --- | --- | --- | --- |
