@@ -22,6 +22,8 @@ Build the shared controls and visual helpers that this lesson genuinely needs.
 
 ## 3. Prove creative flexibility
 
+Implemented. Inside a CPU uses an instruction-and-register diagram. Sorting Algorithms uses bars to compare step-by-step sorting traces on the same inputs.
+
 Build one or two contrasting experiences: Inside a CPU for spatial systems and Sorting Algorithms for precise animated comparisons. These should look genuinely different from indexing. Extract only the things that clearly deserve reuse.
 
 Adjust the lesson contract based on actual authoring experience. Add meaningful catalog navigation and initial links between the concepts.
