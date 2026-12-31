@@ -38,6 +38,8 @@ As content arrives, enrich the Atlas's territorial discovery, curated Journeys, 
 
 ## 5. Polish and release
 
+Collection 01 passes the production build, model tests, and Chromium checks at desktop and mobile sizes. Lesson concepts link to Search, and the flagship shows both B+ tree branches and table page reads. Production hosting and the proposed domain remain separate release decisions.
+
 Integrate the experiences, improve friction in navigation/playback, check basic browser and phone behavior, correct important technical issues and refine the strongest visual moments. Deploy when the collection is ready for its intended audience; `unfold.maivand.dev` is a proposed destination.
 
 Run practical checks alongside implementation: verify that important examples and simulations behave as intended, that an agent can register a new lesson easily, and that readers can actually use the experience. Do not introduce a mandatory series of review or testing cycles.

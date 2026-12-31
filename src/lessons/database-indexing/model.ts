@@ -7,20 +7,33 @@ function groups<T>(items: T[], width: number): T[][] {
 }
 
 export function records(size: number) {
-  return Array.from({ length: size }, (_, index) => ((index * (size - 1)) % size + 1) * 2);
+  return Array.from(
+    { length: size },
+    (_, index) => (((index * (size - 1)) % size) + 1) * 2,
+  );
 }
 
 export function buildIndex(keys: number[]) {
-  let levels = [groups([...keys].sort((a, b) => a - b), 4).map((keys, index): Page => ({
-    id: `L${index + 1}`, keys, children: [],
-  }))];
+  let levels = [
+    groups(
+      [...keys].sort((a, b) => a - b),
+      4,
+    ).map((keys, index): Page => ({
+      id: `L${index + 1}`,
+      keys,
+      children: [],
+    })),
+  ];
   while (levels[0].length > 1) {
     const level = levels.length;
-    levels = [groups(levels[0], 4).map((children, index) => ({
-      id: `I${level}.${index + 1}`,
-      keys: children.slice(1).map(firstKey),
-      children,
-    })), ...levels];
+    levels = [
+      groups(levels[0], 4).map((children, index) => ({
+        id: `I${level}.${index + 1}`,
+        keys: children.slice(1).map(firstKey),
+        children,
+      })),
+      ...levels,
+    ];
   }
   return levels;
 }
@@ -43,5 +56,9 @@ export function lookupIndex(root: Page, key: number) {
 export function scanTable(keys: number[], key: number) {
   const pages = groups(keys, 4);
   const match = pages.findIndex((page) => page.includes(key));
-  return { pages, reads: match === -1 ? pages.length : match + 1, found: match !== -1 };
+  return {
+    pages,
+    reads: match === -1 ? pages.length : match + 1,
+    found: match !== -1,
+  };
 }

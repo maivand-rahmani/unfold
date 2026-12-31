@@ -8,7 +8,7 @@ The app uses Next.js App Router, React, TypeScript, and CSS. `src/content/catalo
 
 Database Indexing provides its own page, playback controls, visualization, and styles. Other current exhibitions use reusable trace playback from `src/shared/exhibition.tsx` and supply their own computational or editorial frames. Lesson models keep their inputs and outputs independent of the UI.
 
-## Suggested technical base
+## Technical options for future development
 
 - Next.js App Router, React and TypeScript for the web application and routing.
 - Hybrid Feature-Sliced Design (FSD) for the platform, with self-contained lesson modules alongside it.

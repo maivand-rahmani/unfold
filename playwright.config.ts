@@ -9,7 +9,10 @@ export default defineConfig({
   },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
-    { name: "mobile", use: { ...devices["Pixel 7"], defaultBrowserType: "chromium" } },
+    {
+      name: "mobile",
+      use: { ...devices["Pixel 7"], defaultBrowserType: "chromium" },
+    },
   ],
   webServer: {
     command: "npm run start -- --hostname 127.0.0.1 --port 3100",

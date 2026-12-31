@@ -1,6 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildIndex, lookupIndex, records, scanTable } from "../src/lessons/database-indexing/model.ts";
+import {
+  buildIndex,
+  lookupIndex,
+  records,
+  scanTable,
+} from "../src/lessons/database-indexing/model.ts";
 
 test("index and scan agree across every query, including insertion and misses", () => {
   for (const size of [16, 32, 64]) {
@@ -15,5 +20,8 @@ test("index and scan agree across every query, including insertion and misses", 
       }
     }
   }
-  assert.ok(scanTable(records(32), 8).reads > lookupIndex(buildIndex(records(32))[0][0], 8).visited.length + 1);
+  assert.ok(
+    scanTable(records(32), 8).reads >
+      lookupIndex(buildIndex(records(32))[0][0], 8).visited.length + 1,
+  );
 });

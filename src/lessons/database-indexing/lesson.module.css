@@ -1,30 +1,212 @@
-.lesson{background:#121d19;color:#f5eee0;min-height:100vh;--mint:#b9e8a7;--border:#587165}
-.header{padding:18px clamp(18px,5vw,75px);display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--border);font-size:12px;color:#c5d5c9}
-.header a:hover,.article a{color:var(--mint);text-decoration:underline}
-.content{max-width:1460px;margin:auto;padding:35px clamp(18px,5vw,75px) 65px}
-.label{text-transform:uppercase;letter-spacing:.16em;font-size:10px;font-weight:650;color:var(--mint);margin-bottom:10px}
-.content h1{font:clamp(54px,9vw,112px)/.9 var(--serif);letter-spacing:-.032em}
-.subtitle{margin-top:16px;color:#c5d5c9}
-.modes,.parameters,.player,.chapterButtons{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-block:18px}
-.lesson button,.lesson select,.lesson input:not([type=range]){background:#1c2b25;border:1px solid var(--border);padding:8px 13px;color:inherit;min-height:40px}
-.lesson button[aria-pressed=true],.lesson button:hover{background:var(--mint);color:#142219}
-.lesson input[type=number]{width:75px}
-.lesson input[type=range]{accent-color:var(--mint);max-width:100%}
-.parameters label,.player label{display:flex;gap:8px;align-items:center}
-.chapter{margin-bottom:14px;color:#d4dfd5}.chapter strong{color:var(--mint)}
-.scene{display:grid;grid-template-columns:1.55fr 1fr;border:1px solid var(--border)}
-.index,.table{padding:15px;min-width:0;background:repeating-linear-gradient(90deg,transparent 0 34px,#afdeaa0c 34px 35px),repeating-linear-gradient(0deg,transparent 0 34px,#afdeaa0c 34px 35px)}
-.table{border-inline-start:1px solid var(--border)}
-.level,.tablePages{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-block:7px}
-.tablePages{justify-content:start}
-.page,.visited{background:#22352c;border:1px solid #536e60;padding:4px 7px;min-width:40px;line-height:1.3;font:11px/1.35 ui-monospace,monospace;text-align:center;transition:background .3s}
-.page>span,.visited>span{display:block;color:#a6c2ac;font-size:9px}
-.visited{background:var(--mint);color:#142219;border-color:#def4d0}
-.visited>span{color:#294437}
-.match{font-weight:900;text-decoration:underline}
-.metrics{display:flex;gap:10px 24px;flex-wrap:wrap;margin-top:12px;color:#c5d5c9}
-.metrics b{color:var(--mint);font-size:20px}
-.article{max-width:760px;margin-top:30px}
-.article h2{font:38px/1 var(--serif);margin:25px 0 9px}
-.article pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;background:#22352c}
-@media(max-width:740px){.scene{grid-template-columns:1fr}.table{border-inline-start:0;border-top:1px solid var(--border)}.header{font-size:10px}}
+.lesson {
+  background: #121d19;
+  color: #f5eee0;
+  min-height: 100vh;
+  --mint: #b9e8a7;
+  --border: #587165;
+}
+.header {
+  padding: 18px clamp(18px, 5vw, 75px);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  color: #c5d5c9;
+}
+.header a:hover,
+.article a {
+  color: var(--mint);
+  text-decoration: underline;
+}
+.content {
+  max-width: 1460px;
+  margin: auto;
+  padding: 35px clamp(18px, 5vw, 75px) 65px;
+}
+.label {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 10px;
+  font-weight: 650;
+  color: var(--mint);
+  margin-bottom: 10px;
+}
+.content h1 {
+  font: clamp(54px, 9vw, 112px)/0.9 var(--serif);
+  letter-spacing: -0.032em;
+}
+.subtitle {
+  margin-top: 16px;
+  color: #c5d5c9;
+}
+.modes,
+.parameters,
+.player,
+.chapterButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-block: 18px;
+}
+.lesson button,
+.lesson select,
+.lesson input:not([type="range"]) {
+  background: #1c2b25;
+  border: 1px solid var(--border);
+  padding: 8px 13px;
+  color: inherit;
+  min-height: 40px;
+}
+.lesson button[aria-pressed="true"],
+.lesson button:hover {
+  background: var(--mint);
+  color: #142219;
+}
+.lesson input[type="number"] {
+  width: 75px;
+}
+.lesson input[type="range"] {
+  accent-color: var(--mint);
+  max-width: 100%;
+}
+.parameters label,
+.player label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.chapter {
+  margin-bottom: 14px;
+  color: #d4dfd5;
+}
+.chapter strong {
+  color: var(--mint);
+}
+.scene {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  border: 1px solid var(--border);
+}
+.index,
+.table {
+  padding: 15px;
+  min-width: 0;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 34px, #afdeaa0c 34px 35px),
+    repeating-linear-gradient(0deg, transparent 0 34px, #afdeaa0c 34px 35px);
+}
+.table {
+  border-inline-start: 1px solid var(--border);
+}
+.level,
+.tablePages {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-block: 7px;
+}
+.tablePages {
+  justify-content: start;
+}
+.page,
+.visited {
+  background: #22352c;
+  border: 1px solid #536e60;
+  padding: 4px 7px;
+  min-width: 40px;
+  line-height: 1.3;
+  font:
+    11px/1.35 ui-monospace,
+    monospace;
+  text-align: center;
+}
+.page > span,
+.visited > span {
+  display: block;
+  color: #a6c2ac;
+  font-size: 9px;
+}
+.visited {
+  background: var(--mint);
+  color: #142219;
+  border-color: #def4d0;
+}
+.visited > span {
+  color: #294437;
+}
+.match {
+  font-weight: 900;
+  text-decoration: underline;
+}
+.metrics {
+  display: flex;
+  gap: 10px 24px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  color: #c5d5c9;
+}
+.metrics b {
+  color: var(--mint);
+  font-size: 20px;
+}
+.article {
+  max-width: 760px;
+  margin-top: 30px;
+}
+.article h2 {
+  font: 38px/1 var(--serif);
+  margin: 25px 0 9px;
+}
+.article pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 16px;
+  background: #22352c;
+}
+@media (max-width: 740px) {
+  .scene {
+    grid-template-columns: 1fr;
+  }
+  .table {
+    border-inline-start: 0;
+    border-top: 1px solid var(--border);
+  }
+  .header {
+    font-size: 10px;
+  }
+}
+.index {
+  position: relative;
+  isolation: isolate;
+}
+.index .level {
+  position: relative;
+  margin-block: 0;
+  gap: 7px;
+  padding-block: 6px;
+}
+.index .level + .level {
+  margin-top: 11px;
+}
+.branches {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+.scanVisit {
+  animation: mark-page 0.27s both;
+  animation-delay: calc(140ms * var(--read-order));
+}
+@keyframes mark-page {
+  from {
+    background: #22352c;
+    color: #f5eee0;
+    border-color: #536e60;
+  }
+}

@@ -14,8 +14,8 @@ test("three-way comparison detects a true overlap", () => {
 
 test("network activation clamps negatives and softmax respects causal masking", () => {
   assert.deepEqual(predict(2, 1, -2).hidden, [0, 0]);
-  assert.equal(predict(2, 1, -2).probability, .5);
-  assert.ok(predict(2, 1, 2).probability > .9);
+  assert.equal(predict(2, 1, -2).probability, 0.5);
+  assert.ok(predict(2, 1, 2).probability > 0.9);
   const masked = attention([1, 1], true, 1);
   assert.equal(masked.weights[2], 0);
   assert.ok(Math.abs(masked.weights.reduce((a, b) => a + b, 0) - 1) < 1e-12);
@@ -25,8 +25,10 @@ test("network activation clamps negatives and softmax respects causal masking", 
 test("round robin uses the whole burst without running a job past its quantum", () => {
   const end = schedule.frames([2, 4]).at(-1)!;
   assert.equal(end.cells.at(-1)?.label.split("–")[1], "12");
-  assert.ok(end.cells.every(({ label }) => {
-    const [start, finish] = label.split("–").map(Number);
-    return finish > start && finish - start <= 2;
-  }));
+  assert.ok(
+    end.cells.every(({ label }) => {
+      const [start, finish] = label.split("–").map(Number);
+      return finish > start && finish - start <= 2;
+    }),
+  );
 });
