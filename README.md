@@ -27,9 +27,9 @@ npm ci
 npm run dev
 ```
 
-Open the development server on port 3000. Home, Atlas, Journeys, Library, and Search share one catalog. Database Indexing is the first exhibition, with Watch, Explore, and Understand modes.
+Open the development server on port 3000. Home, Atlas, Journeys, Library, and Search share one catalog. Collection 01 includes all 15 exhibitions listed in the [collection guide](docs/collection.md). Each includes a guided Watch mode, an adjustable Explore mode, and a technical Understand section.
 
-Run `npm test` to check the computational model and `npm run build` for a production build. For desktop and mobile browser checks, install Playwright Chromium with `npx playwright install chromium`, then run `npm run test:e2e` after the build. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to use an installed Chromium binary.
+Run `npm test` to check the computational models and `npm run build` for a production build. For desktop and mobile browser checks, install Playwright Chromium with `npx playwright install chromium`, then run `npm run test:e2e` after the build. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to use an installed Chromium binary.
 
 The application uses local content and requires no service credentials.
 

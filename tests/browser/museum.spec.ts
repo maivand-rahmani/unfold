@@ -31,3 +31,22 @@ test("the museum connects Atlas, indexed search, gallery, journeys, and the flag
   await page.getByRole("link", { name: "Unfold Library" }).click();
   await expect(page.getByRole("heading", { name: "Library", exact: true })).toBeVisible();
 });
+
+test("every exhibition opens and supports its own working exploration", async ({ page }) => {
+  await page.goto("/library");
+  const targets = await page.locator("main a[href^='/lessons/']").evaluateAll(links => links.map(link => link.getAttribute("href")!));
+  expect(targets.length).toBe(15);
+  for (const href of targets) {
+    await page.goto(href);
+    await expect(page.locator("main h1")).toBeVisible();
+    await page.getByRole("button", { name: "Explore", exact: true }).click();
+    await expect(page.locator("main select").first()).toBeVisible();
+    if (!href.endsWith("database-indexing")) {
+      const next = page.getByRole("button", { name: "Next", exact: true });
+      if (await next.isEnabled()) await next.click();
+    }
+    await page.getByRole("button", { name: "Understand", exact: true }).click();
+    await expect(page.locator("main article")).toBeVisible();
+    expect(await page.locator("body").evaluate(body => body.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
+  }
+});

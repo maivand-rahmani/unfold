@@ -30,6 +30,8 @@ Adjust the lesson contract based on actual authoring experience. Add meaningful 
 
 ## 4. Expand the first collection
 
+Implemented. All 15 Collection 01 exhibitions are available through the Library, Atlas, and Search. The three curated journeys link to their published chapters.
+
 Create the remaining lessons in [Collection 01](collection.md). Independent folders make parallel authoring possible if desired. Prioritize a memorable visual explanation, a useful experiment and a trustworthy technical article for each topic, rather than identical lesson length or identical scenes.
 
 As content arrives, enrich the Atlas's territorial discovery, curated Journeys, Library Gallery/Index and Search from the same metadata. Give lessons distinct original covers, and add local exploration history and bookmarks if useful.
