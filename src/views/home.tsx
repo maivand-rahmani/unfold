@@ -1,16 +1,23 @@
 import Link from "next/link";
 import { lessons, lessonHref } from "@/content/catalog";
-import { Sculpture } from "@/widgets/sculpture";
+import { LivingSculpture } from "@/widgets/living-sculpture/living-sculpture";
 import { ExhibitCover } from "@/widgets/exhibit-cover";
 
 export function Home() {
-  const featured = ["database-indexing", "cpu", "sorting"].flatMap((slug) => {
+  const featured = [
+    "database-indexing",
+    "cpu",
+    "sorting",
+    "memory",
+    "internet",
+  ].flatMap((slug) => {
     const index = lessons.findIndex((lesson) => lesson.slug === slug);
     return index === -1 ? [] : [{ lesson: lessons[index], index }];
   });
   return (
     <>
-      <section className="entrance">
+      <section className="hall">
+      <div className="entrance">
         <div className="entrance-copy">
           <p className="eyebrow">
             <span className="signal" /> The digital museum of computer science
@@ -33,15 +40,8 @@ export function Home() {
             </Link>
           </div>
         </div>
-        <div className="entrance-art">
-          <Sculpture interactive />
-          <div className="art-caption">
-            <span>
-              <span className="signal" /> The Living Sculpture
-            </span>
-            <span>Computational forms</span>
-          </div>
-        </div>
+        <LivingSculpture />
+      </div>
       </section>
       <section className="exhibitions">
         <div className="section-lead">
@@ -53,11 +53,7 @@ export function Home() {
             View the collection <span aria-hidden="true">↗</span>
           </Link>
         </div>
-        <div
-          className={
-            featured.length === 1 ? "featured featured-single" : "featured"
-          }
-        >
+        <div className="wall">
           {featured.map(({ lesson, index }) => (
             <Link
               className="exhibit"

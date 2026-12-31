@@ -86,3 +86,24 @@ test("linked concepts open the matching search and keyboard changes the sculptur
     page.getByRole("link", { name: /Inside a Transformer/ }),
   ).toBeVisible();
 });
+
+test("the sculpture leads into the exhibition it is showing", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Tree", exact: true }).click();
+  await page.getByRole("link", { name: "Enter Trees" }).click();
+  await expect(page).toHaveURL(/\/lessons\/trees$/);
+});
+
+test("reduced motion keeps a still sculpture with no playback control", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.getByRole("button", { name: "Pause" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Network", exact: true }).click();
+  await expect(
+    page.getByRole("link", { name: "Enter How the Internet Works" }),
+  ).toBeVisible();
+});
