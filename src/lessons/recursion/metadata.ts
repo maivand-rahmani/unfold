@@ -10,5 +10,5 @@ export const metadata: LessonMetadata = {
   concepts: ["Call stack", "Base case", "Termination"],
   color: "#835565",
   wall: "A function calls itself, waits, and unwinds.",
-  atlas: { in: "Structures", x: 1080, y: 500 },
+  atlas: { x: 1080, y: 500 },
 };

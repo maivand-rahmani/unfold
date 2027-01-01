@@ -10,5 +10,5 @@ export const metadata: LessonMetadata = {
   concepts: ["Embeddings", "Attention", "Softmax"],
   color: "#554e88",
   wall: "See which words attend to which, in real numbers.",
-  atlas: { in: "Intelligence", x: 2130, y: 1300 },
+  atlas: { x: 2130, y: 1300 },
 };

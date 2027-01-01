@@ -1,4 +1,5 @@
 /** Search over ideas, exhibitions and journeys, using only catalog metadata. */
+import { ideas as shared } from "../../content/atlas.ts";
 import { journeys, lessons } from "../../content/catalog.ts";
 import { ideasOf } from "../../entities/concept.ts";
 
@@ -44,6 +45,11 @@ export function search(query: string) {
   const reached = new Set(exhibitions.map((lesson) => lesson.slug));
   return {
     ideas: found,
+    // Ideas that join exhibitions, where no single exhibition already names them.
+    connections: shared.filter(
+      (idea) =>
+        matches(idea.name, idea.about) && !found.some(({ name }) => name === idea.name),
+    ),
     exhibitions,
     // A journey is related when its own words match or it passes a match.
     journeys: journeys.filter(

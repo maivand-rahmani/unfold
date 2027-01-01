@@ -10,5 +10,5 @@ export const metadata: LessonMetadata = {
   concepts: ["Commits", "Branches", "Three-way merge"],
   color: "#994537",
   wall: "Branch, diverge, and merge history back together.",
-  atlas: { in: "Across the distance", x: 1390, y: 1050 },
+  atlas: { x: 1390, y: 1050 },
 };

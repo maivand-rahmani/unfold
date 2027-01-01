@@ -10,5 +10,5 @@ export const metadata: LessonMetadata = {
   concepts: ["DNS", "HTTPS", "Packets"],
   color: "#336775",
   wall: "A request, wrapped in layers, crosses the world.",
-  atlas: { in: "Across the distance", x: 1080, y: 1300 },
+  atlas: { x: 1080, y: 1300 },
 };

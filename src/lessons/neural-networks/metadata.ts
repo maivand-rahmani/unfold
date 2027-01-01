@@ -10,5 +10,5 @@ export const metadata: LessonMetadata = {
   concepts: ["Weights", "Activation", "Predictions"],
   color: "#8d4764",
   wall: "Turn a weight and watch the decision move.",
-  atlas: { in: "Intelligence", x: 2120, y: 990 },
+  atlas: { x: 2120, y: 990 },
 };

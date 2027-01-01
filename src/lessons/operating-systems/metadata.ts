@@ -10,5 +10,5 @@ export const metadata: LessonMetadata = {
   concepts: ["Scheduling", "Round robin", "Time quantum"],
   color: "#655744",
   wall: "Three processes take turns on one processor.",
-  atlas: { in: "The machine", x: 640, y: 1130 },
+  atlas: { x: 640, y: 1130 },
 };

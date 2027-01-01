@@ -2,11 +2,11 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, type CSSProperties } from "react";
+import { territories, territoryOf } from "@/content/atlas";
 import { lessons, lessonHref } from "@/content/catalog";
 import { covers, proportions } from "@/widgets/exhibition-wall/covers";
 import styles from "./library.module.css";
 
-const domains = [...new Set(lessons.map((lesson) => lesson.domain))];
 const KEY = "unfold:library";
 
 export function LibraryFromUrl() {
@@ -54,7 +54,9 @@ export function Library({
     ...lesson,
     address: `0x${n.toString(16).toUpperCase().padStart(2, "0")}`,
   }));
-  const held = (lesson: { domain: string }) => !domain || lesson.domain === domain;
+  // A filter is one subject, or a whole territory of the Atlas.
+  const held = (lesson: { domain: string }) =>
+    !domain || lesson.domain === domain || territoryOf(lesson.domain).name === domain;
   const entries = all.filter(held);
 
   return (
@@ -79,15 +81,20 @@ export function Library({
           ))}
         </div>
         <div>
-          <label htmlFor="library-domain">Domain</label>
+          <label htmlFor="library-domain">Subject</label>
           <select
             id="library-domain"
             value={domain}
             onChange={(e) => set(view, e.target.value)}
           >
-            <option value="">All domains</option>
-            {domains.map((item) => (
-              <option key={item}>{item}</option>
+            <option value="">All subjects</option>
+            {territories.map((t) => (
+              <optgroup key={t.name} label={t.name}>
+                <option value={t.name}>All of {t.name}</option>
+                {t.subjects.map((subject) => (
+                  <option key={subject}>{subject}</option>
+                ))}
+              </optgroup>
             ))}
           </select>
         </div>

@@ -10,5 +10,5 @@ export const metadata: LessonMetadata = {
   concepts: ["Bubble sort", "Insertion sort", "Comparisons"],
   color: "#a75530",
   wall: "Each row is one pass. Watch disorder settle.",
-  atlas: { in: "Structures", x: 1410, y: 290 },
+  atlas: { x: 1410, y: 290 },
 };

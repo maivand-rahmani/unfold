@@ -15,7 +15,10 @@ export function Search({ initialQuery }: { initialQuery: string }) {
   const [query, setQuery] = useState(initialQuery);
   const results = search(query);
   const total =
-    results.ideas.length + results.exhibitions.length + results.journeys.length;
+    results.ideas.length +
+    results.connections.length +
+    results.exhibitions.length +
+    results.journeys.length;
   const letters = [...new Set(ideas.map((idea) => idea.name[0].toUpperCase()))];
 
   return (
@@ -53,6 +56,17 @@ export function Search({ initialQuery }: { initialQuery: string }) {
                     On the map
                   </Link>
                 </div>
+              ))}
+            </section>
+          )}
+          {results.connections.length > 0 && (
+            <section>
+              <h2>Shared ideas</h2>
+              {results.connections.map((idea) => (
+                <Link key={idea.name} href={`/atlas?idea=${encodeURIComponent(idea.name)}`}>
+                  <strong>{idea.name}</strong>
+                  <span>{idea.about}</span>
+                </Link>
               ))}
             </section>
           )}

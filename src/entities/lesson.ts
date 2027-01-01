@@ -10,6 +10,6 @@ export type LessonMetadata = {
   color: string;
   /** What a visitor will see happen, written for the wall label. */
   wall: string;
-  /** Territory and position on the Atlas, in map units. */
-  atlas: { in: string; x: number; y: number };
+  /** Position on the Atlas, in map units. The domain decides the territory. */
+  atlas: { x: number; y: number };
 };

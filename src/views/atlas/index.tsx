@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import type { CSSProperties, KeyboardEvent } from "react";
 import { lessons, lessonHref } from "@/content/catalog";
-import { WORLD, isles, links, places, territories } from "@/content/atlas";
+import { WORLD, ideas, isles, links, places, territories, territoryOf } from "@/content/atlas";
 import { covers, proportions } from "@/widgets/exhibition-wall/covers";
 import { coast, road } from "./geometry";
 import { glyphs } from "./glyphs";
@@ -12,8 +12,16 @@ import { Land, Sea } from "./world";
 import styles from "./atlas.module.css";
 
 const lessonOf = (slug: string) => lessons.find((l) => l.slug === slug)!;
-const inkOf = (slug: string) =>
-  territories.find((t) => t.name === places[slug].in)!.ink;
+const regionOf = (slug: string) => territoryOf(lessonOf(slug).domain);
+const inkOf = (slug: string) => regionOf(slug).ink;
+const slugsIn = (name: string) =>
+  Object.keys(places).filter((slug) => regionOf(slug).name === name);
+const sharedBy = (slug: string) => ideas.filter((i) => slug in i.uses);
+/** The territory an idea belongs to, if all its exhibitions are in one. */
+const homeOf = (idea: (typeof ideas)[number]) => {
+  const names = new Set(Object.keys(idea.uses).map((slug) => regionOf(slug).name));
+  return names.size === 1 ? [...names][0] : null;
+};
 const roads = links.map((link) => ({ ...link, ...road(link.from, link.to) }));
 /** Where an exhibition's ideas sit around it, as angles in degrees. */
 const VILLAGES = [200, 270, 340, 25];
@@ -28,7 +36,7 @@ export function AtlasFromUrl() {
 
 /** The box a territory's exhibitions and their ideas occupy. */
 function boundsOf(name: string) {
-  const inside = Object.values(places).filter((p) => p.in === name);
+  const inside = slugsIn(name).map((slug) => places[slug]);
   const xs = inside.map((p) => p.x);
   const ys = inside.map((p) => p.y);
   const w = Math.max(...xs) - Math.min(...xs) + 380;
@@ -45,11 +53,17 @@ export function Atlas({
   idea?: string | null;
   land?: string | null;
 }) {
-  const chosen = at && places[at] ? at : null;
+  // An idea that joins exhibitions is a level of its own, above any one of them.
+  const joint = ideas.find((i) => i.name === askedIdea) ?? null;
+  const chosen = !joint && at && places[at] ? at : null;
   const idea = chosen && askedIdea && lessonOf(chosen).concepts.includes(askedIdea) ? askedIdea : null;
-  const domain = chosen ? places[chosen].in : (territories.find((t) => t.name === askedLand)?.name ?? null);
+  const domain = chosen
+    ? regionOf(chosen).name
+    : joint
+      ? homeOf(joint)
+      : (territories.find((t) => t.name === askedLand)?.name ?? null);
   const { ref, size, camera, fit, set, fly, zoomAt, dragged } = useCamera(
-    chosen ? places[chosen] : null,
+    chosen ? places[chosen] : joint,
   );
   const { x, y, k } = camera;
   const level = k < 0.3 ? "far" : k < 0.95 ? "mid" : "near";
@@ -71,6 +85,25 @@ export function Atlas({
     });
   };
 
+  /** Frames an idea together with every exhibition it joins. */
+  const goIdea = (name: string) => {
+    remember({ idea: name });
+    const target = ideas.find((i) => i.name === name)!;
+    const points = [target, ...Object.keys(target.uses).map((slug) => places[slug])];
+    const xs = points.map((p) => p.x);
+    const ys = points.map((p) => p.y);
+    const room = narrow ? { w: size.w, h: size.h * 0.5 } : { w: size.w - 360, h: size.h };
+    const zoom = Math.max(
+      fit * 0.9,
+      Math.min(0.9, room.w / (Math.max(...xs) - Math.min(...xs) + 260), room.h / (Math.max(...ys) - Math.min(...ys) + 240)),
+    );
+    fly({
+      k: zoom,
+      x: (Math.max(...xs) + Math.min(...xs)) / 2 + (narrow ? 0 : 170 / zoom),
+      y: (Math.max(...ys) + Math.min(...ys)) / 2 + (narrow ? (size.h * 0.2) / zoom : 0),
+    });
+  };
+
   const goLand = (name: string) => {
     remember({ land: name });
     const box = boundsOf(name);
@@ -84,7 +117,9 @@ export function Atlas({
   };
 
   const near = chosen ? links.filter((l) => l.from === chosen || l.to === chosen) : [];
-  const neighbours = new Set(near.flatMap((l) => [l.from, l.to]));
+  const neighbours = new Set(
+    joint ? Object.keys(joint.uses) : near.flatMap((l) => [l.from, l.to]),
+  );
 
   const keys = (event: KeyboardEvent) => {
     if ((event.target as Element).closest("select, aside, nav")) return;
@@ -99,7 +134,9 @@ export function Atlas({
       "-": () => zoomAt(0.8),
       // Up one level: idea, then exhibition, then territory.
       Escape: () =>
-        remember(idea ? { at: chosen! } : chosen ? { land: domain! } : {}),
+        remember(
+          idea ? { at: chosen! } : (chosen || joint) && domain ? { land: domain } : {},
+        ),
     };
     if (!moves[event.key]) return;
     event.preventDefault();
@@ -120,7 +157,7 @@ export function Atlas({
       ref={ref}
       className={styles.atlas}
       data-level={level}
-      data-chosen={Boolean(chosen)}
+      data-chosen={Boolean(chosen || joint)}
       onKeyDown={keys}
       aria-label="Atlas of computer science"
     >
@@ -143,9 +180,21 @@ export function Atlas({
             {roads.map((r) => {
               const lit = r.from === chosen || r.to === chosen;
               return (
-                <path key={`${r.from}-${r.to}`} d={r.d} data-sea={r.sea} data-lit={lit} data-dim={Boolean(chosen) && !lit} />
+                <path key={`${r.from}-${r.to}`} d={r.d} data-sea={r.sea} data-lit={lit} data-dim={Boolean(chosen || joint) && !lit} />
               );
             })}
+          </g>
+          <g className={styles.spokes}>
+            {ideas.flatMap((i) =>
+              Object.keys(i.uses).map((slug) => (
+                <path
+                  key={`${i.name}-${slug}`}
+                  d={`M${i.x} ${i.y}L${places[slug].x} ${places[slug].y}`}
+                  data-lit={i === joint || slug === chosen}
+                  data-dim={Boolean(chosen || joint) && i !== joint && slug !== chosen}
+                />
+              )),
+            )}
           </g>
           {territories.map((t) => (
             <g
@@ -170,7 +219,7 @@ export function Atlas({
             const { title, concepts } = lessonOf(slug);
             return (
               <g key={slug} transform={`translate(${place.x} ${place.y})`} style={{ color: inkOf(slug) }}>
-                {concepts.map((concept, i) => {
+                {concepts.filter((c) => !ideas.some((i) => i.name === c)).map((concept, i) => {
                   const angle = (VILLAGES[i] * Math.PI) / 180;
                   const vx = Math.cos(angle) * 125;
                   const vy = Math.sin(angle) * 105;
@@ -205,7 +254,7 @@ export function Atlas({
                   aria-label={title}
                   aria-pressed={slug === chosen}
                   data-near={neighbours.has(slug)}
-                  data-dim={Boolean(chosen) && slug !== chosen && !neighbours.has(slug)}
+                  data-dim={Boolean(chosen || joint) && slug !== chosen && !neighbours.has(slug)}
                   onClick={() => !dragged.current && go(slug)}
                   onKeyDown={(e) => {
                     if (e.key !== "Enter" && e.key !== " ") return;
@@ -222,6 +271,27 @@ export function Atlas({
               </g>
             );
           })}
+          {ideas.map((i) => (
+            <g
+              key={i.name}
+              className={styles.joint}
+              transform={`translate(${i.x} ${i.y})`}
+              role="button"
+              tabIndex={0}
+              aria-label={`Shared idea: ${i.name}`}
+              aria-pressed={i === joint}
+              data-dim={Boolean(chosen || joint) && i !== joint && !(chosen && chosen in i.uses)}
+              onClick={() => !dragged.current && goIdea(i.name)}
+              onKeyDown={(e) => {
+                if (e.key !== "Enter" && e.key !== " ") return;
+                e.preventDefault();
+                goIdea(i.name);
+              }}
+            >
+              <path d="M0-17 17 0 0 17-17 0Z" />
+              <text y="24">{i.name}</text>
+            </g>
+          ))}
         </g>
       </svg>
 
@@ -231,9 +301,7 @@ export function Atlas({
           <option value="">Choose a place</option>
           {territories.map((t) => (
             <optgroup key={t.name} label={t.name}>
-              {Object.keys(places)
-                .filter((slug) => places[slug].in === t.name)
-                .map((slug) => (
+              {slugsIn(t.name).map((slug) => (
                   <option key={slug} value={slug}>
                     {lessonOf(slug).title}
                   </option>
@@ -276,14 +344,32 @@ export function Atlas({
         {chosen && (
           <button onClick={() => go(chosen)} aria-current={!idea || undefined}>{lessonOf(chosen).title}</button>
         )}
-        {idea && <span aria-current="location">{idea}</span>}
+        {(idea || joint) && <span aria-current="location">{idea ?? joint!.name}</span>}
       </nav>
 
-      {lesson && Cover ? (
+      {joint ? (
+        <aside className={styles.card} data-ui aria-label="Chosen place">
+          <button className={styles.close} aria-label="Close" onClick={() => remember(domain ? { land: domain } : {})}>×</button>
+          <p className={styles.region}>Shared idea</p>
+          <h2>{joint.name}</h2>
+          <p>{joint.about}</p>
+          <h3>Where you meet it</h3>
+          <ul>
+            {Object.entries(joint.uses).map(([slug, how]) => (
+              <li key={slug}>
+                <button onClick={() => go(slug)}>
+                  <strong>{lessonOf(slug).title}</strong>
+                </button>
+                <p>{how}</p>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      ) : lesson && Cover ? (
         <aside className={styles.card} data-ui aria-label="Chosen place">
           <button className={styles.close} aria-label="Close" onClick={() => remember({ land: domain! })}>×</button>
           <p className={styles.region} style={{ color: inkOf(chosen!) }}>
-            {idea ? `An idea in ${places[chosen!].in}` : places[chosen!].in}
+            {idea ? `A detail of ${lesson.title}` : `${regionOf(chosen!).name} · ${lesson.domain}`}
           </p>
           {idea && (
             <div className={styles.idea}>
@@ -303,6 +389,18 @@ export function Atlas({
           <Link className={styles.enter} href={lessonHref(chosen!)}>
             Enter the exhibition <span aria-hidden="true">→</span>
           </Link>
+          {sharedBy(chosen!).length > 0 && (
+            <section>
+              <h3>Ideas it shares</h3>
+              <div className={styles.chips}>
+                {sharedBy(chosen!).map((i) => (
+                  <button key={i.name} onClick={() => goIdea(i.name)}>
+                    {i.name}
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
           {(
             [
               ["It builds on", near.filter((l) => l.to === chosen)],
@@ -335,22 +433,41 @@ export function Atlas({
           <p className={styles.region}>Territory</p>
           <h2>{domain}</h2>
           <p>{territories.find((t) => t.name === domain)!.about}</p>
-          <ul>
-            {Object.keys(places)
-              .filter((slug) => places[slug].in === domain)
-              .map((slug) => (
-                <li key={slug}>
-                  <button onClick={() => go(slug)}>
-                    <strong>{lessonOf(slug).title}</strong>
-                  </button>
-                  <p>{lessonOf(slug).summary}</p>
-                </li>
+          <h3>Ideas found here</h3>
+          <div className={styles.chips}>
+            {ideas
+              .filter((i) => Object.keys(i.uses).some((slug) => regionOf(slug).name === domain))
+              .map((i) => (
+                <button key={i.name} onClick={() => goIdea(i.name)}>
+                  {i.name}
+                </button>
               ))}
-          </ul>
+          </div>
+          {territories
+            .find((t) => t.name === domain)!
+            .subjects.map((subject) => (
+              <section key={subject}>
+                <h3>
+                  <Link href={`/library?domain=${encodeURIComponent(subject)}`}>{subject}</Link>
+                </h3>
+                <ul>
+                  {slugsIn(domain)
+                    .filter((slug) => lessonOf(slug).domain === subject)
+                    .map((slug) => (
+                      <li key={slug}>
+                        <button onClick={() => go(slug)}>
+                          <strong>{lessonOf(slug).title}</strong>
+                        </button>
+                        <p>{lessonOf(slug).summary}</p>
+                      </li>
+                    ))}
+                </ul>
+              </section>
+            ))}
         </aside>
       ) : (
         <p className={styles.hint}>
-          Drag to travel. Pick a territory, then a place, then an idea.
+          Drag to travel. Pick a territory, then an idea, then an exhibition.
         </p>
       )}
     </section>

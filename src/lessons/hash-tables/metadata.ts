@@ -10,5 +10,5 @@ export const metadata: LessonMetadata = {
   concepts: ["Buckets", "Collisions", "Load factor"],
   color: "#524ba0",
   wall: "Jump straight to a bucket, until two keys collide.",
-  atlas: { in: "Structures", x: 1790, y: 380 },
+  atlas: { x: 1790, y: 380 },
 };

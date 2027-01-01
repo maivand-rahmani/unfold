@@ -10,5 +10,5 @@ export const metadata: LessonMetadata = {
   concepts: ["Compilation", "Bytecode", "Runtime"],
   color: "#83553a",
   wall: "Follow one line of source down to a stack machine.",
-  atlas: { in: "The machine", x: 330, y: 1020 },
+  atlas: { x: 330, y: 1020 },
 };

@@ -10,5 +10,5 @@ export const metadata: LessonMetadata = {
   concepts: ["Automation", "Stored programs", "Transistors"],
   color: "#a14c33",
   wall: "Two centuries of switching, from punched cards to learning.",
-  atlas: { in: "Origins", x: 330, y: 310 },
+  atlas: { x: 330, y: 310 },
 };

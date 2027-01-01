@@ -22,7 +22,7 @@ src/
 
 Layers are created when something needs them, so there is no `shared/animation` yet. Camera framing and labels stay inside the lessons that use them until a second one needs the same thing.
 
-**Adding a lesson** takes a folder in `src/lessons/<slug>` and one line in `src/lessons/registry.json`. The folder holds `metadata.ts` (the typed catalog entry, with difficulty, wall label and Atlas place), `cover.tsx` (cover, its proportion and its Atlas landmark) and `index.tsx` (the public entry), plus whatever else the lesson needs, normally `model.ts` and `understand.tsx`. `npm run register`, which runs before dev, build and test, writes the imports into `src/content/generated/`. Journeys, Atlas links and a place on the home page are curation and stay optional. Each lesson is downloaded only when it is opened.
+**Adding a lesson** takes a folder in `src/lessons/<slug>` and one line in `src/lessons/registry.json`. The folder holds `metadata.ts` (the typed catalog entry, with difficulty, wall label and Atlas position), `cover.tsx` (cover, its proportion and its Atlas landmark) and `index.tsx` (the public entry), plus whatever else the lesson needs, normally `model.ts` and `understand.tsx`. `npm run register`, which runs before dev, build and test, writes the imports into `src/content/generated/`. Journeys, Atlas links and a place on the home page are curation and stay optional. Each lesson is downloaded only when it is opened.
 
 The other 13 lessons are prototypes: they use one player from `src/features/trace-playback` and do not yet meet [lesson creative direction](creative-direction.md).
 

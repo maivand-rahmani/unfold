@@ -10,5 +10,5 @@ export const metadata: LessonMetadata = {
   concepts: ["Hierarchy", "Binary search trees", "Traversal"],
   color: "#496849",
   wall: "Same five keys, two shapes, very different searches.",
-  atlas: { in: "Structures", x: 1320, y: 610 },
+  atlas: { x: 1320, y: 610 },
 };
