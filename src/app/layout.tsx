@@ -3,6 +3,7 @@ import "@fontsource/instrument-serif/400.css";
 import "@fontsource/instrument-serif/400-italic.css";
 import "@fontsource-variable/inter";
 import "./globals.css";
+import { DEFAULT_LOCALE, directionOf } from "@/shared/config/locales";
 
 export const metadata: Metadata = {
   title: {
@@ -17,7 +18,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang={DEFAULT_LOCALE} dir={directionOf(DEFAULT_LOCALE)}>
       <body>{children}</body>
     </html>
   );

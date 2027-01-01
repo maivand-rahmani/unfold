@@ -31,7 +31,7 @@ npm run dev
 
 Open the development server on port 3000. Home, Atlas, Journeys, Library, and Search share one catalog. Collection 01 includes all 15 exhibitions listed in the [collection guide](docs/collection.md). Each includes a guided Watch mode, an adjustable Explore mode, and a technical Understand section.
 
-The homepage opens with the Living Sculpture, a code-drawn artwork about finding one record among many, above the Exhibition Wall with a cover for every lesson. Database Indexing and Inside a CPU have their own exhibitions. The other 13 lessons are prototypes.
+The homepage opens with the Living Sculpture, a code-drawn artwork about finding one record among many, above a selection of exhibitions on the Exhibition Wall. Database Indexing and Inside a CPU have their own exhibitions. The other 13 lessons are prototypes.
 
 Run `npm test` to check the computational models and `npm run build` for a production build. For desktop and mobile browser checks, install Playwright Chromium with `npx playwright install chromium`, then run `npm run test:e2e` after the build. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to use an installed Chromium binary.
 

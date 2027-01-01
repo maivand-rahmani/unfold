@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { DURATION, filmState, makeFilm, shotAt, startOf } from "./film";
 import { useWrap } from "./use-wrap";
 import { Stage } from "./stage";
+import { useFrameLoop } from "../../shared/animation/use-frame-loop";
 import styles from "./lesson.module.css";
 
 export function Watch() {
@@ -19,19 +20,9 @@ export function Watch() {
     setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }, []);
 
-  useEffect(() => {
-    if (!running) return;
-    let frame = 0;
-    let previous = performance.now();
-    const tick = (now: number) => {
-      const delta = Math.min((now - previous) / 1000, 0.1);
-      previous = now;
-      setTime((value) => Math.min(DURATION, value + delta));
-      frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [running]);
+  useFrameLoop(running, (delta) =>
+    setTime((value) => Math.min(DURATION, value + delta)),
+  );
 
   // Seeking while paused shows the finished composition of a shot.
   const settled = startOf(n) + shot.seconds - 0.01;

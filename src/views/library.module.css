@@ -85,8 +85,8 @@
   height: 25px;
   overflow: hidden;
   white-space: nowrap;
-  border-left: 2px solid currentColor;
-  padding-left: 7px;
+  border-inline-start: 2px solid currentColor;
+  padding-inline-start: 7px;
   font-size: 11px;
   color: #7be0c3;
 }

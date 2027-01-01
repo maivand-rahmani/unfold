@@ -1,4 +1,5 @@
 "use client";
+import { recall, remember } from "../../shared/lib/visit";
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { Board, plans } from "./board";
@@ -10,7 +11,7 @@ const Scene = dynamic(() => import("./scene"), {
   loading: () => <div className={styles.scene} aria-busy="true" />,
 });
 
-const KEY = "unfold:cpu-view";
+const KEY = "cpu-view";
 
 /** The machine in 3D, or as a flat diagram where asked for or where 3D can't run. */
 export function Stage(props: {
@@ -27,7 +28,7 @@ export function Stage(props: {
   useEffect(() => {
     const able = Boolean(document.createElement("canvas").getContext("webgl2"));
     setCapable(able);
-    setView(able && sessionStorage.getItem(KEY) !== "Flat" ? "3D" : "Flat");
+    setView(able && recall(KEY) !== "Flat" ? "3D" : "Flat");
   }, []);
 
   return (
@@ -40,7 +41,7 @@ export function Stage(props: {
               aria-pressed={view === name}
               onClick={() => {
                 setView(name);
-                sessionStorage.setItem(KEY, name);
+                remember(KEY, name);
               }}
             >
               {name}

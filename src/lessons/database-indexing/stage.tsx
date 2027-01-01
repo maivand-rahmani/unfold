@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useElementSize } from "../../shared/visual/use-element-size";
 import { keysUnder, type Node } from "./model";
 import {
   NODE_HEIGHT,
@@ -38,13 +38,7 @@ export function Stage({
   onPick?: (node: Node) => void;
 }) {
   const { camera, path, query, ruledOut } = state;
-  const svg = useRef<SVGSVGElement>(null);
-  const [box, setBox] = useState<{ width: number; height: number }>();
-  useEffect(() => {
-    const watch = new ResizeObserver(([entry]) => setBox(entry.contentRect));
-    watch.observe(svg.current!);
-    return () => watch.disconnect();
-  }, []);
+  const [svg, box] = useElementSize<SVGSVGElement>();
   // Screen pixels per map unit. When keys would be too small to read, only the
   // pages on the path keep them, drawn larger; the rest show the tree's shape.
   const scale = box

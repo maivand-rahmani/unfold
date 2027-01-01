@@ -1,6 +1,9 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { messagesFor } from "@/shared/config/messages";
+
+const t = messagesFor();
 
 export function Wordmark() {
   return (
@@ -22,9 +25,9 @@ export function MuseumNav() {
       <Wordmark />
       <nav aria-label="Museum">
         {[
-          ["Atlas", "/atlas"],
-          ["Journeys", "/journeys"],
-          ["Library", "/library"],
+          [t.atlas, "/atlas"],
+          [t.journeys, "/journeys"],
+          [t.library, "/library"],
         ].map(([label, href]) => (
           <Link
             key={href}
@@ -41,7 +44,7 @@ export function MuseumNav() {
         aria-current={path === "/search" ? "page" : undefined}
       >
         <span className="search-icon" aria-hidden="true" />
-        Search
+        {t.search}
       </Link>
     </header>
   );
