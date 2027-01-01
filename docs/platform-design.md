@@ -76,7 +76,7 @@ These references demonstrate principles, not interfaces to reproduce:
 
 ## Implementation approach
 
-Use this document to guide creative exploration, not as a rigid visual specification. Begin with the actual Home and discovery pages, experiment with a strong visual idea, and extract reusable typography, navigation, layout and useful controls as they become apparent. Work with real lesson covers and metadata. No final logo, typeface, palette, grid, animation library or component inventory is prescribed by this direction.
+The spaces, behaviours and qualities described here are required. The visual choices that express them are open to creative exploration. Begin with the actual Home and discovery pages, experiment with a strong visual idea, and extract reusable typography, navigation, layout and useful controls as they become apparent. Work with real lesson covers and metadata. No final logo, typeface, palette, grid, animation library or component inventory is prescribed by this direction.
 
 Make the experience responsive, accessible and usable without forcing every device to render sophisticated effects. Preserve coherent identity as content grows, while allowing each website surface its own composition. Do not let the work turn into an endless design-system project.
 

@@ -1,6 +1,17 @@
 # Lesson creative direction — cinematic computation
 
-This document concerns the educational experiences inside lessons, not the visual design system of the discovery website. Its techniques are creative inspiration, not rules that every lesson must follow.
+This document concerns the educational experiences inside lessons, not the visual design system of the discovery website. Its techniques are creative inspiration: no lesson has to use a particular one. The requirements below are not optional.
+
+## What every lesson must do
+
+- Make the graphics themselves explain the concept, with an original look of its own. A shared template with different data is a prototype, not a finished exhibition.
+- Offer meaningful learning through watching, exploring and understanding, arranged however suits the concept.
+- Cite credible sources and say where the model simplifies reality.
+- Work on a phone with readable labels, respect reduced motion, and keep a clear way back to Unfold.
+
+## 3D or 2D
+
+The owner wants more lessons to use 3D, **but only where it really helps the learner understand the concept.** Use 3D when depth, space or a change of viewpoint carries part of the explanation. Otherwise use 2D. Before building, say in the lesson's plan what 3D would show that a flat diagram cannot; if there is no answer, build it flat.
 
 Unfold should look like a collection of original, expertly directed short visual films that the audience can enter and manipulate. The scenes are made with code. They need not be photorealistic, expensive or technically extravagant.
 

@@ -4,15 +4,17 @@ Keep the initial codebase small, modular and easy to extend. The most important 
 
 ## Current implementation
 
+This section describes the code as it is. It is not direction: where it differs from the rest of this document or another one, the code is what has to change.
+
 The app uses Next.js App Router, React, TypeScript, and CSS. `src/content/catalog.ts` holds discovery metadata and curated lesson IDs. `src/app/lessons/[slug]/registry.ts` maps lesson IDs to their entry points. A new exhibit adds catalog metadata and a public entry point from its own `src/lessons/<slug>` directory.
 
 Home is composed in `src/views/home.tsx` from two widgets. `src/widgets/living-sculpture` draws the entrance artwork on a 2D canvas as a pure function of time (`draw.ts`), with React handling only playback and labels. `src/widgets/exhibition-wall` holds the hang and one SVG cover per lesson (`covers.tsx`); a new lesson needs a cover there and a place in a room, or it will not appear on the wall.
 
 The discovery pages live in `src/views/`, each with its own CSS module so they can look different. The Atlas (`src/views/atlas/`) is one SVG world with its own camera; territories, land shapes, positions and explained links come from `src/content/atlas.ts`, and each exhibition has a landmark in `glyphs.tsx`. Search is a pure function in `src/features/search.ts` over catalog metadata, with a small list of extra words per idea. The Library, Atlas and wall share the SVG covers and their proportions from `covers.tsx`. A new lesson also needs a place on the Atlas.
 
-Database Indexing provides its own page, film, experiment, explanation, and styles. Other current exhibitions use reusable trace playback from `src/shared/exhibition.tsx` and supply their own computational or editorial frames. Lesson models keep their inputs and outputs independent of the UI.
+Database Indexing and Inside a CPU provide their own pages, experiments, explanations and styles. The other 13 are prototypes: they use one trace playback view from `src/shared/exhibition.tsx` and do not yet meet [lesson creative direction](creative-direction.md). Lesson models keep their inputs and outputs independent of the UI.
 
-## Technical options for future development
+## Suggested technical base
 
 - Next.js App Router, React and TypeScript for the web application and routing.
 - Hybrid Feature-Sliced Design (FSD) for the platform, with self-contained lesson modules alongside it.
