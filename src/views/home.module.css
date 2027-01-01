@@ -65,6 +65,122 @@
 .feature:hover {
   color: var(--rust);
 }
+.journeys,
+.atlas {
+  max-width: 1600px;
+  margin: auto;
+  padding: clamp(64px, 9vw, 140px) clamp(20px, 5vw, 78px) 0;
+}
+.journeys header,
+.atlas header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  margin-bottom: clamp(28px, 4vw, 56px);
+}
+.journeys h2,
+.atlas h2 {
+  font: 400 clamp(46px, 7vw, 108px) / 0.92 var(--serif);
+  letter-spacing: -0.025em;
+}
+.journeys h2 em,
+.atlas h2 em {
+  color: #c23a14;
+}
+.journeys header p,
+.atlas header p {
+  max-width: 320px;
+  color: var(--muted);
+}
+.journeys ol,
+.journeys ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.journeys ol > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 16px 48px;
+  align-items: center;
+  border-block-start: 1px solid var(--ink);
+  padding-block: 26px;
+}
+.journeys h3 {
+  font: 400 clamp(25px, 2.8vw, 42px) / 1.08 var(--serif);
+}
+.journeys h3 a:hover {
+  color: var(--rust);
+}
+/* The route: each stop is a point on one line, in reading order. */
+.journeys ul {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.journeys ul li {
+  flex: 1 1 110px;
+  position: relative;
+  border-block-start: 2px solid #c23a14;
+}
+.journeys ul li::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -6px;
+  inset-inline-start: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #c23a14;
+}
+.journeys ul a {
+  display: block;
+  min-height: 44px;
+  padding: 12px 12px 4px 0;
+  padding-inline: 0 12px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+.journeys ul a:hover {
+  color: var(--rust);
+}
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #d9e3e2;
+}
+.lands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+.lands a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font: 400 22px var(--serif);
+}
+.lands i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+.lands a:hover {
+  color: var(--rust);
+}
+@media (max-width: 800px) {
+  .journeys ol > li {
+    grid-template-columns: 1fr;
+  }
+}
+
 .onward {
   max-width: 1600px;
   margin: auto;

@@ -1,44 +1,25 @@
-/**
- * The Living Sculpture: 128 records and the binary index that finds one of them.
- * Everything here is a pure function of time, so any moment can be drawn still.
- */
-export const RECORDS = 128;
-export const DEPTH = Math.log2(RECORDS);
-
-export const STAGES = [
-  { name: "Scatter", end: 2.2 },
-  { name: "Sort", end: 4.3 },
-  { name: "Index", end: 6 },
-  { name: "Find", end: 9 },
-] as const;
-export const DURATION = STAGES[STAGES.length - 1].end;
+/** The flat drawing of the sculpture, for devices that can't draw it in space. */
+import {
+  DEPTH,
+  RECORDS,
+  choicesMade,
+  clamp,
+  ease,
+  mix,
+  nodeAngle,
+  nodeRange,
+  noise,
+  scanOrder,
+  scanned,
+  slotAngle,
+  slotLength,
+} from "./model";
 
 const INK = "23, 20, 15";
 const SIGNAL = "214, 60, 23";
 const SIZE = 1000;
 const LEAF_RADIUS = DEPTH * 48;
 const RIM = LEAF_RADIUS + 10;
-
-export const recordNumber = (slot: number) => 1009 + slot * 7;
-
-const clamp = (value: number) => Math.min(1, Math.max(0, value));
-const ease = (value: number) => {
-  const t = clamp(value);
-  return t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
-};
-const mix = (from: number, to: number, amount: number) =>
-  from + (to - from) * amount;
-
-/** Deterministic noise, so the disorder looks the same on every visit. */
-const noise = (seed: number) => {
-  const value = Math.sin(seed * 127.1 + 311.7) * 43758.5453;
-  return value - Math.floor(value);
-};
-
-/** Slot 0 sits just right of twelve o'clock and keys rise clockwise. */
-const slotAngle = (slot: number) =>
-  -Math.PI / 2 + 0.09 + ((slot + 0.5) / RECORDS) * (Math.PI * 2 - 0.18);
-const slotLength = (slot: number) => 26 + (slot / (RECORDS - 1)) * 100;
 
 const scattered = Array.from({ length: RECORDS }, (_, slot) => {
   const radius = Math.sqrt(noise(slot + 1)) * 440;
@@ -50,36 +31,10 @@ const scattered = Array.from({ length: RECORDS }, (_, slot) => {
   };
 });
 
-/** The order in which an unindexed search happens to visit records. */
-const scanOrder = Array.from(
-  { length: RECORDS },
-  (_, step) => (step * 53 + 17) % RECORDS,
-);
-const scanned = (time: number) => Math.floor(clamp(time / 2.2) * 19) + 1;
-
-const nodeRange = (level: number, index: number) => {
-  const width = RECORDS >> level;
-  return { first: index * width, last: (index + 1) * width - 1 };
-};
-const nodeAngle = (level: number, index: number) => {
-  const { first, last } = nodeRange(level, index);
-  return (slotAngle(first) + slotAngle(last)) / 2;
-};
 const polar = (radius: number, angle: number): [number, number] => [
   Math.cos(angle) * radius,
   Math.sin(angle) * radius,
 ];
-
-/** How many halvings the search has completed at this moment. */
-export const choicesMade = (time: number) =>
-  Math.floor(clamp((time - 6.2) / 2.4) * DEPTH + 1e-6);
-
-export const candidatesLeft = (time: number) => RECORDS >> choicesMade(time);
-
-export const stageAt = (time: number) => {
-  const index = STAGES.findIndex((stage) => time <= stage.end + 1e-6);
-  return index === -1 ? STAGES.length - 1 : index;
-};
 
 export function slotAtPoint(x: number, y: number) {
   const radius = Math.hypot(x, y);
