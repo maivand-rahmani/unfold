@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { keysUnder, type Node } from "./model";
 import {
   NODE_HEIGHT,
@@ -37,6 +38,20 @@ export function Stage({
   onPick?: (node: Node) => void;
 }) {
   const { camera, path, query, ruledOut } = state;
+  const svg = useRef<SVGSVGElement>(null);
+  const [box, setBox] = useState<{ width: number; height: number }>();
+  useEffect(() => {
+    const watch = new ResizeObserver(([entry]) => setBox(entry.contentRect));
+    watch.observe(svg.current!);
+    return () => watch.disconnect();
+  }, []);
+  // Screen pixels per map unit. When keys would be too small to read, only the
+  // pages on the path keep them, drawn larger; the rest show the tree's shape.
+  const scale = box
+    ? Math.min(box.width / camera.w, box.height / camera.h)
+    : 1;
+  const small = scale < 0.65;
+  const magnify = small ? Math.min(3, 0.75 / scale) : 1;
   const gone = new Set<number>();
   const faded = new Set<string>();
   const fade = (node: Node) => {
@@ -56,6 +71,7 @@ export function Stage({
 
   return (
     <svg
+      ref={svg}
       className={styles.stage}
       viewBox={`${camera.x} ${camera.y} ${camera.w} ${camera.h}`}
       role="img"
@@ -78,13 +94,24 @@ export function Stage({
             );
           }),
         )}
-        {plan.rows.flat().map((node) => {
+        {[...plan.rows.flat()]
+          // Pages on the path are drawn last, so a magnified one stays on top.
+          .sort((a, b) => Number(path.includes(a.id)) - Number(path.includes(b.id)))
+          .map((node) => {
           const { x, y } = plan.nodes.get(node.id)!;
+          const read = path.includes(node.id);
+          const grow = read ? magnify : 1;
+          const half = (NODE_WIDTH / 2) * grow;
+          // A magnified page near an edge is nudged back into the picture.
+          const centre =
+            grow > 1
+              ? Math.min(Math.max(x, camera.x + half), camera.x + camera.w - half)
+              : x;
           const isLeaf = !node.children.length;
           return (
             <g
               key={node.id}
-              transform={`translate(${x - NODE_WIDTH / 2} ${y})`}
+              transform={`translate(${centre - half} ${y}) scale(${grow})`}
               opacity={faded.has(node.id) ? 0.16 : 1}
               data-read={path.includes(node.id)}
               data-fresh={state.fresh?.has(node.id)}
@@ -96,7 +123,7 @@ export function Stage({
               {[1, 2, 3].map((n) => (
                 <path key={n} d={`M${n * SLOT} 0v${NODE_HEIGHT}`} />
               ))}
-              {node.keys.map((key, i) => (
+              {(!small || read) && node.keys.map((key, i) => (
                 <text
                   key={key}
                   x={i * SLOT + SLOT / 2}
@@ -124,7 +151,7 @@ export function Stage({
           data-read={n < state.scanned || (found && n === page)}
         >
           <rect width={p.w} height={PAGE_HEIGHT} rx="3" />
-          {p.keys.map((key, row) => (
+          {!small && p.keys.map((key, row) => (
             <text
               key={key}
               x={p.w / 2}
