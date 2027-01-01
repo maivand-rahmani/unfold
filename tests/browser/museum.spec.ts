@@ -65,9 +65,7 @@ test("every exhibition opens and supports its own working exploration", async ({
     .evaluateAll((links) => links.map((link) => link.getAttribute("href")!));
   expect(targets.length).toBe(15);
   for (const href of targets) {
-    // The CPU opens on its new opening, with the full lesson behind it.
-    if (href.endsWith("/cpu")) await earlierCpu(page);
-    else await page.goto(href);
+    await page.goto(href);
     await expect(page.locator("main h1")).toBeVisible();
     await page.getByRole("button", { name: "Explore", exact: true }).click();
     await expect(page.locator("main select").first()).toBeVisible();
@@ -176,58 +174,44 @@ test("the film plays forward on its own", async ({ page }) => {
   });
 });
 
-/** The earlier version sits behind the new opening until that is approved. */
-async function earlierCpu(page: Page) {
-  await page.goto("/lessons/cpu");
-  await page.getByRole("button", { name: "Do its job yourself" }).click();
-  for (const name of [/Bread/, /Milk/, /Total/, /^Stop$/]) {
-    const target = page.getByRole("button", { name });
-    await expect(target).toBeEnabled();
-    await target.click();
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  }
-  const next = page.getByRole("button", { name: /Next name|What are these|Now watch/ });
-  for (let i = 0; i < 6; i++) await next.click();
-  await page.getByRole("button", { name: "Raise the price" }).click();
-  await page.getByRole("button", { name: "Let the CPU run it" }).click();
-  await expect(page.getByRole("button", { name: /Total/ })).toContainText("6", { timeout: 10000 });
-  await page.getByRole("button", { name: "Open the earlier version of this lesson" }).click();
-}
-
-test("the CPU runs, is edited and takes a learner's move", async ({ page }) => {
-  await earlierCpu(page);
-  await page.getByRole("button", { name: "Skip to the end" }).click();
-  await expect(page.getByRole("status")).toContainText("Byte 14 holds 12");
-  await page.getByRole("button", { name: "Explore", exact: true }).click();
-  await page.getByLabel("Byte", { exact: true }).selectOption("12");
-  await page.getByLabel("New value").fill("5");
-  await page.getByRole("button", { name: "Write" }).click();
-  await page.getByLabel("Byte", { exact: true }).selectOption("13");
-  await page.getByLabel("New value").fill("6");
-  await page.getByRole("button", { name: "Write" }).click();
-  await page.getByRole("button", { name: "Run to the end" }).click();
-  await expect(page.getByText("finish at 30. Done.")).toBeVisible();
-  await page.getByRole("button", { name: "Restart" }).click();
-  await page.getByRole("button", { name: "Be the control unit" }).click();
-  await page.getByRole("button", { name: "PC sends an address to memory" }).click();
-  await expect(page.getByRole("status")).toContainText("program counter holds 0");
-});
-
-test("the CPU is drawn in 3D, turns by keyboard and has a flat view", async ({
+test("the CPU story starts by hand, reaches 8 and hands over to the laboratory", async ({
   page,
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await earlierCpu(page);
-  const scene = page.getByRole("group", { name: /in three dimensions/ });
-  await expect(scene.locator("canvas")).toBeVisible();
-  await page.getByRole("button", { name: "One move" }).click();
-  await scene.press("ArrowLeft");
-  await page.getByRole("button", { name: "Reset view" }).click();
-  await page.getByRole("button", { name: "Flat", exact: true }).click();
-  await expect(scene).toHaveCount(0);
-  await expect(page.getByRole("group", { name: /^Processor and memory\./ })).toBeVisible();
+  await page.goto("/lessons/cpu");
+  const next = page.getByRole("button", { name: "Next", exact: true });
+  await expect(next).toBeDisabled();
+  for (const name of [/box 14/, /box 15/, /adding machine/, /box 13/, /^Stop$/])
+    await page.getByRole("button", { name }).click();
+  await next.click();
+  await expect(page.locator("canvas")).toBeVisible();
+  await page.getByRole("combobox").selectOption({ label: "One instruction's life" });
+  await expect(page.getByRole("heading", { name: "Fetch: ask for the line" })).toBeVisible();
+  await page.getByRole("button", { name: "Take this into the laboratory" }).click();
+  await expect(page.getByText("The program counter holds 0")).toBeVisible();
+  await page.getByRole("button", { name: "Run to the end" }).click();
+  await expect(page.getByRole("img", { name: /box 13 holds 8/ })).toBeVisible();
   expect(errors).toEqual([]);
+});
+
+test("the CPU laboratory translates a sum, shows an early clock and checks a program", async ({
+  page,
+}) => {
+  await page.goto("/lessons/cpu");
+  await page.getByRole("button", { name: "Explore", exact: true }).click();
+  await page.getByLabel("Or write a sum").fill("9 - 4");
+  await page.getByRole("button", { name: "Translate" }).click();
+  await page.getByRole("button", { name: "Run to the end" }).click();
+  await expect(page.getByRole("img", { name: /box 13 holds 5/ })).toBeVisible();
+  await page.getByRole("button", { name: "Check my program" }).click();
+  await expect(page.getByText("Not yet.")).toBeVisible();
+  await page.getByRole("button", { name: "The adder" }).click();
+  await page.getByRole("slider").fill("4");
+  await expect(page.getByText("Too early: the output reads 7, not 8.")).toBeVisible();
+  await page.getByRole("button", { name: "Switches" }).click();
+  await page.getByRole("button", { name: "Input B is 1" }).click();
+  await expect(page.getByText("reaches power: 1")).toBeVisible();
 });
 
 test("the Atlas zooms, pans by drag and keyboard, and keeps the chosen place", async ({

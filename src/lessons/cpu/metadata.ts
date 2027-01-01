@@ -6,9 +6,9 @@ export const metadata: LessonMetadata = {
   domain: "Hardware and foundations",
   difficulty: "Introductory",
   summary:
-    "Follow a small program through fetch, decode, and execute.",
-  concepts: ["Registers", "Instructions", "Program counter"],
+    "Follow 5 + 3 from a line of code down to four transistors, and back.",
+  concepts: ["Registers", "Instructions", "Program counter", "Logic gates"],
   color: "#466462",
-  wall: "Fetch, decode, execute, one instruction at a time.",
+  wall: "How a piece of silicon turns instructions into computation.",
   atlas: { x: 420, y: 720 },
 };

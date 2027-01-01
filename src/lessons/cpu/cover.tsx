@@ -1,44 +1,23 @@
 import { Art, count, mono } from "../../shared/visual/cover-art";
 
-/** Fetch, decode, execute: one instruction going round, and the clock under it. */
+/** Four depths of one machine, each inside the last, and the sum they compute. */
 export function Cover() {
   return (
-    <Art ground="#0d1830" viewBox="0 0 600 600" fontFamily={mono}>
-      <circle cx="300" cy="270" r="172" fill="none" stroke="#2b426f" strokeWidth="46" />
-      <circle
-        cx="300"
-        cy="270"
-        r="172"
-        fill="none"
-        stroke="#7fe3ff"
-        strokeWidth="46"
-        strokeDasharray="340 741"
-        transform="rotate(-90 300 270)"
-      />
+    <Art ground="#0d0e12" viewBox="0 0 600 600" fontFamily={mono}>
       {[
-        ["FETCH", 300, 98],
-        ["DECODE", 449, 356],
-        ["EXECUTE", 151, 356],
-      ].map(([name, x, y], index) => (
-        <g key={name} transform={`translate(${x} ${y})`}>
-          <rect x="-66" y="-25" width="132" height="50" fill={index === 1 ? "#7fe3ff" : "#f1f5ff"} />
-          <text y="7" textAnchor="middle" fontSize="20" fill="#0d1830">
-            {name}
-          </text>
-        </g>
+        [40, 520, "#3a3e4a"],
+        [120, 360, "#5ee0d6"],
+        [190, 220, "#b79cff"],
+        [250, 100, "#ffb547"],
+      ].map(([at, side, color]) => (
+        <rect key={at} x={at} y={at} width={side} height={side} fill="none" stroke={String(color)} strokeWidth="6" />
       ))}
-      <text x="300" y="262" textAnchor="middle" fontSize="34" fill="#f1f5ff">
-        ADD 3
+      <text x="300" y="312" textAnchor="middle" fontSize="34" fill="#ffb547">
+        5+3
       </text>
-      <text x="300" y="302" textAnchor="middle" fontSize="19" fill="#7fe3ff">
-        acc 4 → 7
-      </text>
-      <path
-        d={`M30 545${count(9).map(() => "h30v-48h30v48").join("")}`}
-        fill="none"
-        stroke="#7fe3ff"
-        strokeWidth="4"
-      />
+      {[...count(12)].map((i) => (
+        <rect key={i} x={58 + i * 43} y="566" width="18" height="22" fill="#c8a45a" />
+      ))}
     </Art>
   );
 }

@@ -1,34 +1,39 @@
 "use client";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { ModeTabs, type Mode } from "../../shared/ui/mode-tabs";
 import { ReturnLink } from "../../shared/ui/return-link";
 import { Explore } from "./explore";
-import { Opening } from "./opening";
+import type { Start } from "./script";
 import { Understand } from "./understand";
 import { Watch } from "./watch";
 import styles from "./lesson.module.css";
 
-const views = { watch: Watch, explore: Explore, understand: Understand };
-
 export default function InsideACpu() {
-  // The opening is being rebuilt. The lesson it will replace stays reachable.
-  const [earlier, setEarlier] = useState(false);
   const [mode, setMode] = useState<Mode>("watch");
-  const View = views[mode];
-  if (!earlier) return <Opening onEarlier={() => setEarlier(true)} />;
+  // Held here, so that leaving Watch and coming back keeps your place.
+  const [index, setIndex] = useState(0);
+  const [start, setStart] = useState<Start>({ lab: "machine" });
+  const go = useCallback((n: number) => setIndex(n), []);
+
   return (
     <main className={styles.lesson}>
       <header className={styles.top}>
         <ReturnLink />
-        <ModeTabs mode={mode} onChange={setMode} />
-      </header>
-      <div className={styles.content}>
         <h1>Inside a CPU</h1>
-        <p className={styles.subtitle}>
-          Three moves, repeated without end: fetch, decode, execute.
-        </p>
-        <View />
-      </div>
+        <ModeTabs className={styles.modes} mode={mode} onChange={setMode} />
+      </header>
+      {mode === "watch" && (
+        <Watch
+          index={index}
+          setIndex={go}
+          onExplore={(next) => {
+            setStart(next);
+            setMode("explore");
+          }}
+        />
+      )}
+      {mode === "explore" && <Explore start={start} />}
+      {mode === "understand" && <Understand />}
     </main>
   );
 }
