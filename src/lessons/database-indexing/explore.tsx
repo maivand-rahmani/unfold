@@ -12,6 +12,7 @@ import {
 } from "./model";
 import { frame, layout, whole } from "./layout";
 import { Stage } from "./stage";
+import { useWrap } from "./use-wrap";
 import styles from "./lesson.module.css";
 
 /** The key range that each child of a branch page is responsible for. */
@@ -40,7 +41,8 @@ export function Explore() {
 
   const keys = useMemo(() => [...records(size), ...added], [size, added]);
   const index = useMemo(() => createIndex(keys), [keys]);
-  const plan = useMemo(() => layout(index, keys), [index, keys]);
+  const wrap = useWrap();
+  const plan = useMemo(() => layout(index, keys, wrap), [index, keys, wrap]);
   const { steps, found } = lookup(index.root, query);
   const shown = steps.slice(0, depth);
   const here = shown.at(-1)!.node;

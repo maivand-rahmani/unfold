@@ -1,6 +1,7 @@
 "use client";
-import { useEffect, useState } from "react";
-import { DURATION, filmState, plan, shotAt, shots, startOf } from "./film";
+import { useEffect, useMemo, useState } from "react";
+import { DURATION, filmState, makeFilm, shotAt, startOf } from "./film";
+import { useWrap } from "./use-wrap";
 import { Stage } from "./stage";
 import styles from "./lesson.module.css";
 
@@ -8,6 +9,8 @@ export function Watch() {
   const [time, setTime] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [reduced, setReduced] = useState(false);
+  const wrap = useWrap();
+  const { plan, shots } = useMemo(() => makeFilm(wrap), [wrap]);
   const n = shotAt(time);
   const shot = shots[n];
   const running = playing && time < DURATION;
@@ -32,7 +35,7 @@ export function Watch() {
 
   // Seeking while paused shows the finished composition of a shot.
   const settled = startOf(n) + shot.seconds - 0.01;
-  const state = filmState(running && !reduced ? time : settled);
+  const state = filmState(shots, running && !reduced ? time : settled);
   const seek = (next: number) => {
     setPlaying(false);
     setTime(startOf(next));

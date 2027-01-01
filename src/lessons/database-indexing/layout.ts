@@ -12,7 +12,8 @@ const LEVEL_GAP = 108;
 export type Place = { x: number; y: number };
 export type Rect = { x: number; y: number; w: number; h: number };
 
-export function layout(index: Index, keys: number[]) {
+/** `wrap` is how many table pages fit in a row; a phone needs the table folded. */
+export function layout(index: Index, keys: number[], wrap?: number) {
   const rows = levels(index.root);
   const leaves = rows.at(-1)!;
   const width = leaves.length * (NODE_WIDTH + LEAF_GAP) - LEAF_GAP;
@@ -32,14 +33,17 @@ export function layout(index: Index, keys: number[]) {
   }
   const tableTop = (rows.length - 1) * LEVEL_GAP + 120;
   const pages = tablePages(keys);
-  const step = width / pages.length;
+  const columns = Math.min(wrap ?? pages.length, pages.length);
+  const step = wrap ? PAGE_WIDTH + 8 : width / pages.length;
+  const left = (width - step * columns) / 2;
   const table = pages.map((page, i) => ({
     keys: page,
-    x: step * (i + 0.5) - PAGE_WIDTH / 2,
-    y: tableTop,
+    x: left + step * ((i % columns) + 0.5) - PAGE_WIDTH / 2,
+    y: tableTop + Math.floor(i / columns) * (PAGE_HEIGHT + 10),
     w: Math.min(PAGE_WIDTH, step - 6),
   }));
-  return { rows, nodes, table, width, height: tableTop + PAGE_HEIGHT };
+  const height = table.at(-1)!.y + PAGE_HEIGHT;
+  return { rows, nodes, table, width, height };
 }
 
 export type Layout = ReturnType<typeof layout>;
