@@ -8,19 +8,19 @@ import {
   STAGES,
   candidatesLeft,
   choicesMade,
-  drawSculpture,
   recordNumber,
-  slotAtPoint,
   stageAt,
-} from "./draw";
+} from "./model";
+import { drawSculpture, slotAtPoint } from "./draw";
+import type { SculptureScene } from "./scene";
 import styles from "./sculpture.module.css";
 
 const FIRST_TARGET = 87;
 
 const captions = [
   `${RECORDS} records in no particular order. To find one, you check them one at a time.`,
-  "Sorted by key, smallest to largest. Order is what makes a shortcut possible.",
-  "An index notes where each half begins, then each quarter, all the way down.",
+  "Sorted by key, each one standing as tall as its key. Order makes a shortcut possible.",
+  "An index hangs above: where each half begins, then each quarter, all the way down.",
   `Each choice sets half of what is left aside. ${DEPTH} choices reach any one of ${RECORDS} records.`,
 ];
 
@@ -33,6 +33,12 @@ export function LivingSculpture() {
     target: FIRST_TARGET,
   });
   const redraw = useRef<() => void>(() => {});
+  // How a tap or click becomes a record, for whichever drawing is showing.
+  const pick = useRef<(x: number, y: number) => number | null>(() => null);
+  const orbit = useRef(0);
+  const drag = useRef<{ x: number; from: number; moved: boolean } | null>(null);
+  // Unknown until mounted: only the browser can say whether it draws in 3D.
+  const [space, setSpace] = useState<boolean | null>(null);
   const [playing, setPlaying] = useState(false);
   const [view, setView] = useState({
     stage: 0,
@@ -59,22 +65,17 @@ export function LivingSculpture() {
   }
 
   useEffect(() => {
-    const element = canvas.current!;
-    const context = element.getContext("2d")!;
-    redraw.current = () => {
-      const { time, target } = playback.current;
-      drawSculpture(context, element.width, time, target);
-    };
-    const resize = new ResizeObserver(([entry]) => {
-      const ratio = Math.min(window.devicePixelRatio, 2);
-      element.width = element.height = Math.round(
-        entry.contentRect.width * ratio,
-      );
-      redraw.current();
-    });
-    resize.observe(element);
+    setSpace(Boolean(document.createElement("canvas").getContext("webgl2")));
+  }, []);
 
+  useEffect(() => {
+    if (space === null) return;
+    const element = canvas.current!;
     const still = matchMedia("(prefers-reduced-motion: reduce)");
+    let scene: SculptureScene | null = null;
+    let resize: ResizeObserver | null = null;
+    let gone = false;
+
     const apply = () => {
       if (still.matches) {
         playback.current.time = DURATION;
@@ -83,13 +84,50 @@ export function LivingSculpture() {
         sync();
       } else setPlaying(true);
     };
-    apply();
-    still.addEventListener("change", apply);
-    return () => {
-      resize.disconnect();
-      still.removeEventListener("change", apply);
+
+    const start = async () => {
+      if (space) {
+        const { createSculptureScene } = await import("./scene");
+        if (gone) return;
+        scene = createSculptureScene(element);
+        redraw.current = () => {
+          const { time, target } = playback.current;
+          scene!.draw(time, target, orbit.current);
+        };
+        pick.current = (x, y) => scene!.pick(x * 2 - 1, 1 - y * 2);
+      } else {
+        const context = element.getContext("2d")!;
+        redraw.current = () => {
+          const { time, target } = playback.current;
+          drawSculpture(context, element.width, time, target);
+        };
+        pick.current = (x, y) =>
+          slotAtPoint((x - 0.5) * 1000, (y - 0.5) * 1000);
+      }
+      resize = new ResizeObserver(([entry]) => {
+        const { width, height } = entry.contentRect;
+        const ratio = Math.min(window.devicePixelRatio, 2);
+        if (scene) scene.resize(width, height, ratio);
+        else element.width = element.height = Math.round(width * ratio);
+        redraw.current();
+      });
+      resize.observe(element);
+      apply();
+      still.addEventListener("change", apply);
     };
-  }, []);
+    start().catch(() => {
+      // The scene could not be built here: fall back to the flat drawing.
+      if (!gone) setSpace(false);
+    });
+
+    return () => {
+      gone = true;
+      redraw.current = () => {};
+      resize?.disconnect();
+      still.removeEventListener("change", apply);
+      scene?.dispose();
+    };
+  }, [space]);
 
   useEffect(() => {
     if (!playing) return;
@@ -133,21 +171,55 @@ export function LivingSculpture() {
     run(0, DURATION);
   }
 
+  function turn(by: number) {
+    orbit.current += by;
+    redraw.current();
+  }
+
   const found = view.stage === 3 && view.made === DEPTH;
 
   return (
     <figure className={styles.sculpture}>
       <div className={styles.plate}>
         <canvas
+          // A canvas keeps its first kind of context, so each drawing has its own.
+          key={String(space)}
           ref={canvas}
-          className={styles.canvas}
-          role="img"
-          aria-label={`A circle of ${RECORDS} records. ${captions[view.stage]}`}
-          onClick={(event) => {
+          className={space ? styles.space : styles.canvas}
+          role="group"
+          tabIndex={0}
+          aria-label={`${RECORDS} records${space ? " in three dimensions" : ""}. ${captions[view.stage]}${space ? " Arrow keys turn the view." : ""}`}
+          onKeyDown={(event) => {
+            if (!space) return;
+            if (event.key === "ArrowLeft") turn(-0.2);
+            else if (event.key === "ArrowRight") turn(0.2);
+            else return;
+            event.preventDefault();
+          }}
+          onPointerDown={(event) => {
+            drag.current = {
+              x: event.clientX,
+              from: orbit.current,
+              moved: false,
+            };
+            event.currentTarget.setPointerCapture(event.pointerId);
+          }}
+          onPointerMove={(event) => {
+            const held = drag.current;
+            if (!held || !space) return;
+            const across = event.clientX - held.x;
+            if (Math.abs(across) > 6) held.moved = true;
+            if (held.moved) turn(held.from - across / 150 - orbit.current);
+          }}
+          onPointerCancel={() => (drag.current = null)}
+          onPointerUp={(event) => {
+            const moved = drag.current?.moved;
+            drag.current = null;
+            if (moved) return;
             const box = event.currentTarget.getBoundingClientRect();
-            const slot = slotAtPoint(
-              ((event.clientX - box.left) / box.width - 0.5) * 1000,
-              ((event.clientY - box.top) / box.height - 0.5) * 1000,
+            const slot = pick.current(
+              (event.clientX - box.left) / box.width,
+              (event.clientY - box.top) / box.height,
             );
             if (slot !== null) find(slot);
           }}

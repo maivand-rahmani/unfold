@@ -103,18 +103,52 @@ test("with reduced motion the sculpture stands still and steps by keyboard", asy
   await expect(page.getByTestId("readout")).toContainText("1037");
 });
 
-test("the wall hangs every exhibition and the page never scrolls sideways", async ({
+test("the homepage shows a selection, then Journeys and the Atlas", async ({
   page,
 }) => {
   await page.goto("/");
-  const wall = page.locator("#exhibitions a[href^='/lessons/']");
-  await expect(wall).toHaveCount(15);
+  await expect(
+    page.locator("#exhibitions a[href^='/lessons/']"),
+  ).toHaveCount(6);
+  await expect(page.locator("a[href^='/journeys#']")).toHaveCount(4);
+  await expect(page.locator("a[href^='/atlas?land=']")).toHaveCount(5);
   for (const width of [320, page.viewportSize()!.width]) {
     await page.setViewportSize({ width, height: 700 });
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
   }
+});
+
+test("the sculpture is drawn in 3D and turns by keyboard", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const sculpture = page.getByRole("group", {
+    name: /records in three dimensions/,
+  });
+  await expect(sculpture).toBeVisible();
+  const before = await sculpture.screenshot();
+  await sculpture.press("ArrowLeft");
+  expect((await sculpture.screenshot()).equals(before)).toBe(false);
+  expect(errors).toEqual([]);
+});
+
+test("without WebGL the sculpture is still drawn, flat", async ({ page }) => {
+  await page.addInitScript(() => {
+    const real = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (
+      this: HTMLCanvasElement,
+      kind: string,
+    ) {
+      return kind.startsWith("webgl") ? null : real.call(this, kind as "2d");
+    } as typeof real;
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Find", exact: true }).click();
+  await expect(page.getByTestId("readout")).toContainText("1618");
+  await expect(page.getByRole("group", { name: /^128 records\./ })).toBeVisible();
 });
 
 test("a learner predicts the path and sees why a wrong branch is wrong", async ({

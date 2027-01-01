@@ -3,33 +3,8 @@ import { lessons, lessonHref } from "@/content/catalog";
 import { covers } from "./covers";
 import styles from "./wall.module.css";
 
-/** The hang: which works share a room, in the order a visitor meets them. */
-const rooms = [
-  {
-    id: "information",
-    title: "The architecture of information",
-    question: "How do we arrange things so we can find them again?",
-    works: ["sorting", "recursion", "trees", "hash-tables"],
-  },
-  {
-    id: "machine",
-    title: "Inside the machine",
-    question: "What happens between a line of code and a running program?",
-    works: ["cpu", "memory", "programs", "operating-systems"],
-  },
-  {
-    id: "distance",
-    title: "Across the distance",
-    question: "What changes when the work is spread over many places?",
-    works: ["internet", "git", "distributed-systems"],
-  },
-  {
-    id: "intelligence",
-    title: "From computers to intelligence",
-    question: "How did machines go from following instructions to learning?",
-    works: ["history", "neural-networks", "transformer"],
-  },
-];
+/** A selection, in the order a visitor meets it. The Library holds the rest. */
+const selection = ["cpu", "internet", "memory", "sorting", "transformer"];
 
 function Work({ slug, featured }: { slug: string; featured?: boolean }) {
   const lesson = lessons.find((entry) => entry.slug === slug);
@@ -64,28 +39,21 @@ export function ExhibitionWall() {
             The Exhibition <em>Wall</em>
           </h2>
           <p>
-            Fifteen ideas, each with its own room to explain itself. Start
-            anywhere.
+            A few to begin with. Each one explains itself in its own way.
           </p>
         </header>
         <Work slug="database-indexing" featured />
-        {rooms.map((room) => (
-          <section
-            key={room.id}
-            className={styles.room}
-            aria-labelledby={`room-${room.id}`}
-          >
-            <header className={styles.roomSign}>
-              <h3 id={`room-${room.id}`}>{room.title}</h3>
-              <p>{room.question}</p>
-            </header>
-            <div className={`${styles.hang} ${styles[room.id]}`}>
-              {room.works.map((slug) => (
-                <Work key={slug} slug={slug} />
-              ))}
-            </div>
-          </section>
-        ))}
+        <div className={styles.hang}>
+          {selection.map((slug) => (
+            <Work key={slug} slug={slug} />
+          ))}
+        </div>
+        <p className={styles.all}>
+          <Link href="/library">
+            All {lessons.length} exhibitions are in the Library{" "}
+            <span aria-hidden="true">→</span>
+          </Link>
+        </p>
       </div>
     </section>
   );
