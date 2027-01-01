@@ -66,7 +66,8 @@ test("every exhibition opens and supports its own working exploration", async ({
     await expect(page.locator("main h1")).toBeVisible();
     await page.getByRole("button", { name: "Explore", exact: true }).click();
     await expect(page.locator("main select").first()).toBeVisible();
-    if (!href.endsWith("database-indexing")) {
+    // These two have their own controls.
+    if (!/database-indexing|cpu$/.test(href)) {
       const next = page.getByRole("button", { name: "Next", exact: true });
       if (await next.isEnabled()) await next.click();
     }
@@ -134,4 +135,23 @@ test("the film plays forward on its own", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "The scan" })).toBeVisible({
     timeout: 9000,
   });
+});
+
+test("the CPU runs, is edited and takes a learner's move", async ({ page }) => {
+  await page.goto("/lessons/cpu");
+  await page.getByRole("button", { name: "Skip to the end" }).click();
+  await expect(page.getByRole("status")).toContainText("Byte 14 holds 12");
+  await page.getByRole("button", { name: "Explore", exact: true }).click();
+  await page.getByLabel("Byte", { exact: true }).selectOption("12");
+  await page.getByLabel("New value").fill("5");
+  await page.getByRole("button", { name: "Write" }).click();
+  await page.getByLabel("Byte", { exact: true }).selectOption("13");
+  await page.getByLabel("New value").fill("6");
+  await page.getByRole("button", { name: "Write" }).click();
+  await page.getByRole("button", { name: "Run to the end" }).click();
+  await expect(page.getByText("finish at 30. Done.")).toBeVisible();
+  await page.getByRole("button", { name: "Restart" }).click();
+  await page.getByRole("button", { name: "Be the control unit" }).click();
+  await page.getByRole("button", { name: "PC sends an address to memory" }).click();
+  await expect(page.getByRole("status")).toContainText("program counter holds 0");
 });

@@ -1,0 +1,253 @@
+/* A lit instrument panel in the dark. Amber means "read as an instruction",
+   ice blue means "read as data". */
+.lesson {
+  --ice: #7fe3ff;
+  --amber: #ffc65c;
+  --dim: #2c4170;
+  min-height: 100vh;
+  background: #0b1226;
+  color: #e6efff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px clamp(14px, 4vw, 48px);
+  border-bottom: 1px solid var(--dim);
+  font-size: 12px;
+}
+.lesson button,
+.lesson select,
+.lesson input {
+  min-height: 42px;
+  padding: 0 14px;
+  background: #121d3a;
+  border: 1px solid var(--dim);
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+}
+.lesson button[aria-pressed="true"] {
+  background: var(--ice);
+  color: #06101f;
+}
+.lesson button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.content {
+  max-width: 1100px;
+  margin: auto;
+  padding: 28px clamp(14px, 4vw, 40px) 64px;
+}
+.content h1 {
+  font: 700 clamp(34px, 7vw, 76px) / 1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+}
+.subtitle {
+  margin: 10px 0 22px;
+  color: #a9bbe0;
+}
+.headline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 10px;
+}
+.counter b {
+  font-size: 44px;
+  line-height: 1;
+  color: var(--ice);
+}
+.phases {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+}
+.phases li {
+  padding: 6px 12px;
+  border: 1px solid var(--dim);
+}
+.phases li[aria-current] {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #1a1000;
+}
+.board {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+}
+.board.tall {
+  display: none;
+}
+.board text {
+  fill: currentColor;
+  text-anchor: middle;
+}
+.board .name {
+  text-anchor: start;
+  font-size: 11px;
+  fill: #8ea3d0;
+}
+.board .value {
+  font-size: 28px;
+}
+.board .small {
+  font-size: 12px;
+  fill: #a9bbe0;
+}
+.part rect,
+.cell rect {
+  fill: #121d3a;
+  stroke: var(--dim);
+  stroke-width: 1.5;
+}
+.part[data-active="true"] rect {
+  stroke: var(--ice);
+  stroke-width: 3;
+}
+.cell[data-next="true"] rect {
+  stroke: var(--amber);
+  stroke-width: 3;
+}
+.cell[data-active="true"] rect {
+  fill: #1e3163;
+}
+.cell[data-selected="true"] rect {
+  stroke-dasharray: 6 3;
+  stroke: #fff;
+  stroke-width: 2;
+}
+.cell[role="button"] {
+  cursor: pointer;
+}
+.cell:focus-visible rect {
+  stroke: #fff;
+  stroke-width: 4;
+}
+.board .opcode {
+  fill: var(--amber);
+}
+.board .operand {
+  fill: var(--ice);
+}
+.wire {
+  fill: none;
+  stroke: var(--ice);
+  stroke-width: 3;
+  stroke-dasharray: 3 6;
+  opacity: 0.7;
+}
+.token rect {
+  fill: var(--ice);
+}
+.board .token text {
+  fill: #06101f;
+  font-size: 18px;
+  font-weight: 700;
+}
+.caption {
+  min-height: 3.4em;
+  max-width: 720px;
+  margin-top: 16px;
+  font: 16px / 1.55 var(--sans);
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+}
+.controls label,
+.editor label,
+.editor span {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+}
+.choices {
+  display: grid;
+  gap: 8px;
+  max-width: 520px;
+  margin-top: 8px;
+}
+.editor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--dim);
+}
+.editor input {
+  width: 96px;
+}
+.editor p {
+  flex-basis: 100%;
+  font: 14px / 1.5 var(--sans);
+}
+.editor code {
+  color: var(--amber);
+}
+.challenges {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  margin: 22px 0 0;
+  list-style: none;
+  font: 14px / 1.5 var(--sans);
+}
+.challenges li {
+  border-inline-start: 3px solid var(--dim);
+  padding-inline-start: 12px;
+}
+.challenges li[data-done="true"] {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+.article {
+  max-width: 720px;
+  font: 16px / 1.65 var(--sans);
+}
+.article h2 {
+  margin: 30px 0 8px;
+  font: 700 22px / 1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.article table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.article th,
+.article td {
+  padding: 8px 10px 8px 0;
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid var(--dim);
+}
+.article a {
+  color: var(--ice);
+  text-decoration: underline;
+}
+@media (max-width: 700px) {
+  .board.wide {
+    display: none;
+  }
+  .board.tall {
+    display: block;
+    max-width: 440px;
+    margin-inline: auto;
+  }
+}
