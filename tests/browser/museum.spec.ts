@@ -7,10 +7,8 @@ test("the museum connects Atlas, indexed search, gallery, journeys, and the flag
   await expect(
     page.getByRole("heading", { name: /Unfold the invisible/i }),
   ).toBeVisible();
-  await page.getByRole("button", { name: "Tree", exact: true }).click();
-  await expect(
-    page.getByRole("button", { name: "Tree", exact: true }),
-  ).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Find", exact: true }).click();
+  await expect(page.getByTestId("readout")).toContainText("1618");
   await page.getByRole("link", { name: "Explore the Atlas" }).click();
   await page.getByRole("button", { name: "Databases" }).click();
   await page.getByRole("button", { name: "B+ trees" }).click();
@@ -73,14 +71,7 @@ test("every exhibition opens and supports its own working exploration", async ({
   }
 });
 
-test("linked concepts open the matching search and keyboard changes the sculpture form", async ({
-  page,
-}) => {
-  await page.goto("/");
-  const memory = page.getByRole("button", { name: "Memory", exact: true });
-  await memory.focus();
-  await page.keyboard.press("Enter");
-  await expect(memory).toHaveAttribute("aria-pressed", "true");
+test("linked concepts open the matching search", async ({ page }) => {
   await page.goto("/lessons/transformer");
   await page.getByRole("link", { name: "Softmax", exact: true }).click();
   await expect(page.getByRole("searchbox")).toHaveValue("Softmax");
@@ -89,25 +80,33 @@ test("linked concepts open the matching search and keyboard changes the sculptur
   ).toBeVisible();
 });
 
-test("the sculpture leads into the exhibition it is showing", async ({
-  page,
-}) => {
-  await page.goto("/");
-  await page.getByRole("button", { name: "Tree", exact: true }).click();
-  await page.getByRole("link", { name: "Enter Trees" }).click();
-  await expect(page).toHaveURL(/\/lessons\/trees$/);
-});
-
-test("reduced motion keeps a still sculpture with no playback control", async ({
+test("with reduced motion the sculpture stands still and steps by keyboard", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.getByRole("button", { name: "Pause" })).toHaveCount(0);
-  await page.getByRole("button", { name: "Network", exact: true }).click();
-  await expect(
-    page.getByRole("link", { name: "Enter How the Internet Works" }),
-  ).toBeVisible();
+  await expect(page.getByTestId("readout")).toContainText("1618");
+  await expect(page.getByRole("button", { name: "Replay" })).toBeVisible();
+  const scatter = page.getByRole("button", { name: "Scatter", exact: true });
+  await scatter.focus();
+  await page.keyboard.press("Enter");
+  await expect(scatter).toHaveAttribute("aria-current", "step");
+  await page.getByRole("button", { name: "Find another record" }).press("Enter");
+  await expect(page.getByTestId("readout")).toContainText("1037");
+});
+
+test("the wall hangs every exhibition and the page never scrolls sideways", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const wall = page.locator("#exhibitions a[href^='/lessons/']");
+  await expect(wall).toHaveCount(15);
+  for (const width of [320, page.viewportSize()!.width]) {
+    await page.setViewportSize({ width, height: 700 });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+  }
 });
 
 test("a learner predicts the path and sees why a wrong branch is wrong", async ({
