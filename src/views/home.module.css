@@ -1,0 +1,134 @@
+.entrance {
+  max-width: 1600px;
+  margin: auto;
+  padding: 24px clamp(20px, 5vw, 78px);
+  /* Leaves the top of the Exhibition Wall showing, as a way down. */
+  min-height: calc(100svh - 77px - 110px);
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-areas:
+    "words art"
+    "doors art";
+  grid-template-rows: auto auto;
+  align-content: center;
+  column-gap: clamp(20px, 3vw, 56px);
+  align-items: center;
+}
+.words {
+  grid-area: words;
+  align-self: end;
+  position: relative;
+  z-index: 1;
+}
+.kicker {
+  font-size: 13px;
+  font-weight: 600;
+}
+.words h1 {
+  font: 400 clamp(72px, 10.6vw, 172px) / 0.84 var(--serif);
+  letter-spacing: -0.04em;
+  margin: 24px 0 28px;
+}
+.words h1 em {
+  display: block;
+  color: #c23a14;
+}
+.lede {
+  max-width: 340px;
+  font-size: 17px;
+  color: var(--muted);
+}
+.art {
+  grid-area: art;
+  min-width: 0;
+}
+.doors {
+  grid-area: doors;
+  align-self: start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 30px;
+}
+.feature {
+  display: flex;
+  flex-direction: column;
+  font: 400 24px / 1.1 var(--serif);
+  min-height: 44px;
+  justify-content: center;
+}
+.feature span {
+  font: 600 11px var(--sans);
+  color: var(--muted);
+}
+.feature:hover {
+  color: var(--rust);
+}
+.onward {
+  max-width: 1600px;
+  margin: auto;
+  padding: clamp(56px, 8vw, 120px) clamp(20px, 5vw, 78px);
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+.onward h2 {
+  max-width: 800px;
+  font: 400 clamp(42px, 5.6vw, 84px) / 0.98 var(--serif);
+  letter-spacing: -0.02em;
+}
+.onward em {
+  color: #c23a14;
+}
+.onward div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* One column: the artwork sits between the headline and the doors. */
+@media (max-width: 800px) {
+  .entrance {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding-block: 20px 40px;
+    min-height: 0;
+  }
+  .words {
+    align-self: auto;
+  }
+  .kicker {
+    font-size: 12px;
+  }
+  .words h1 {
+    font-size: clamp(58px, 16.4vw, 112px);
+    margin: 6px 0 0;
+  }
+  /* The artwork comes straight after the headline; the sentence follows it. */
+  .words {
+    display: contents;
+  }
+  .kicker {
+    order: 0;
+  }
+  .words h1 {
+    order: 1;
+  }
+  .art {
+    order: 2;
+  }
+  .lede {
+    order: 3;
+    font-size: 14px;
+    max-width: none;
+    margin-top: 14px;
+  }
+  .doors {
+    order: 4;
+    margin-top: 16px;
+  }
+}
