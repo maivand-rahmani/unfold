@@ -35,6 +35,8 @@ The homepage opens with the Living Sculpture, a code-drawn artwork about finding
 
 Run `npm test` to check the computational models and `npm run build` for a production build. For desktop and mobile browser checks, install Playwright Chromium with `npx playwright install chromium`, then run `npm run test:e2e` after the build. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to use an installed Chromium binary.
 
+A new lesson is a folder in `src/lessons` and one line in `src/lessons/registry.json`. See [architecture](docs/architecture.md).
+
 The application uses local content and requires no service credentials.
 
 ## Author

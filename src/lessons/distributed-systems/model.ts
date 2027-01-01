@@ -4,7 +4,7 @@ import {
   scene,
   type Exhibition,
   type Frame,
-} from "../../shared/exhibition-model.ts";
+} from "../../shared/lib/trace.ts";
 
 export const exhibit: Exhibition = {
   visual: "network",
@@ -67,14 +67,4 @@ export const exhibit: Exhibition = {
       );
     return frames;
   },
-  notes: [
-    [
-      "A write policy",
-      "A majority of three replicas requires two acknowledgments. Slow replicas matter only if faster available replicas cannot form the quorum.",
-    ],
-    [
-      "Limits of this experiment",
-      "This model has one coordinator, one write, and no competing versions. A write quorum alone is no guarantee of linearizability. Real designs also define read policies, version ordering, retry behavior, and failure handling.",
-    ],
-  ],
 };

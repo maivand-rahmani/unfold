@@ -16,8 +16,6 @@ export type Exhibition = {
     "timeline" | "machine" | "stack" | "bars" | "tree" | "network" | "matrix";
   controls: Control[];
   frames: (inputs: number[]) => Frame[];
-  notes: [string, string][];
-  source?: [string, string];
 };
 
 export function scene(

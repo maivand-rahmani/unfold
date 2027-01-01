@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { journeys, lessons } from "../src/content/catalog.ts";
 import { links, places } from "../src/content/atlas.ts";
-import { search } from "../src/features/search.ts";
+import { search } from "../src/features/search/index.ts";
 
 test("searching memory finds ideas that do not carry the word", () => {
   const names = search("memory").ideas.map((idea) => idea.name);

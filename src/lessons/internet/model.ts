@@ -2,7 +2,7 @@ import {
   choices,
   scene,
   type Exhibition,
-} from "../../shared/exhibition-model.ts";
+} from "../../shared/lib/trace.ts";
 
 export const exhibit: Exhibition = {
   visual: "network",
@@ -58,18 +58,4 @@ export const exhibit: Exhibition = {
       ),
     ];
   },
-  notes: [
-    [
-      "Naming, transport, and application",
-      "DNS supplies addresses. IP routes packets. TCP provides reliable ordered bytes for this HTTP/2 example, while TLS protects and authenticates the connection. HTTP gives the message its meaning.",
-    ],
-    [
-      "Common alternate paths",
-      "A cached answer may eliminate a DNS request. Connection reuse may eliminate a new handshake. HTTP/3 uses QUIC over UDP, and applications can issue many requests to assemble one page.",
-    ],
-  ],
-  source: [
-    "MDN HTTP overview",
-    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
-  ],
 };

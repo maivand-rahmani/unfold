@@ -1,5 +1,6 @@
 /** Search over ideas, exhibitions and journeys, using only catalog metadata. */
-import { journeys, lessons } from "../content/catalog.ts";
+import { journeys, lessons } from "../../content/catalog.ts";
+import { ideasOf } from "../../entities/concept.ts";
 
 /** Words a visitor might type that an idea's own name does not contain. */
 const also: Record<string, string> = {
@@ -26,14 +27,18 @@ const matcher = (query: string) => {
   };
 };
 
-export const ideas = lessons
-  .flatMap((lesson) => lesson.concepts.map((name) => ({ name, lesson })))
-  .sort((a, b) => a.name.localeCompare(b.name, "en"));
+export const ideas = ideasOf(lessons);
 
 export function search(query: string) {
   const matches = matcher(query);
   const exhibitions = lessons.filter((lesson) =>
-    matches(lesson.title, lesson.summary, lesson.domain, ...lesson.concepts),
+    matches(
+      lesson.title,
+      lesson.summary,
+      lesson.domain,
+      ...lesson.concepts,
+      ...(lesson.tags ?? []),
+    ),
   );
   const found = ideas.filter(({ name }) => matches(name, also[name] ?? ""));
   const reached = new Set(exhibitions.map((lesson) => lesson.slug));

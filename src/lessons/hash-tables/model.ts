@@ -3,7 +3,7 @@ import {
   choices,
   scene,
   type Exhibition,
-} from "../../shared/exhibition-model.ts";
+} from "../../shared/lib/trace.ts";
 
 export const exhibit: Exhibition = {
   visual: "matrix",
@@ -34,14 +34,4 @@ export const exhibit: Exhibition = {
       }),
     ];
   },
-  notes: [
-    [
-      "Buckets and equality",
-      "A hash chooses a bucket. Different keys can choose the same bucket, so a lookup still tests key equality within the selected chain.",
-    ],
-    [
-      "Capacity and distribution",
-      "Load factor is entries divided by buckets. A larger table can help, but poor distribution can still create long chains. The integer remainder is deliberately simple to make collisions easy to inspect.",
-    ],
-  ],
 };

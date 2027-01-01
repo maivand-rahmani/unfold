@@ -3,7 +3,7 @@ import {
   numbers,
   scene,
   type Exhibition,
-} from "../../shared/exhibition-model.ts";
+} from "../../shared/lib/trace.ts";
 
 export function predict(x: number, y: number, weight: number) {
   const hidden = [Math.max(0, x * weight + y - 1), Math.max(0, y - x)];
@@ -54,14 +54,4 @@ export const exhibit: Exhibition = {
       ),
     ];
   },
-  notes: [
-    [
-      "Weights and activation",
-      "A layer forms weighted combinations of its input, then applies a function such as ReLU. Nonlinear activation lets stacked layers represent functions beyond a single linear combination.",
-    ],
-    [
-      "Prediction and training",
-      "This experiment runs inference with hand-set weights. In training, a loss measures prediction error and an optimizer can update weights using derivatives. A sigmoid output here is a score; calibration would require evidence from labeled data.",
-    ],
-  ],
 };

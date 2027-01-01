@@ -1,7 +1,7 @@
 // Rules from the docs that a machine can check. See the table in AGENTS.md.
 // A failure means the lesson or the code is wrong, not the rule.
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 
@@ -44,3 +44,30 @@ for (const slug of slugs) {
     }
   });
 }
+
+test("lessons are only loaded through their generated lazy entry", () => {
+  for (const path of filesIn("src").filter((p) => /\.tsx?$/.test(p))) {
+    if (path.startsWith("src/lessons") || path.startsWith("src/content/generated")) continue;
+    assert.doesNotMatch(
+      readFileSync(path, "utf8"),
+      /["'](@\/|(\.\.\/)+)lessons\/[\w-]+["']/,
+      `${path} imports a lesson directly. docs/architecture.md: load heavy lesson code only when needed.`,
+    );
+  }
+});
+
+// Platform layers, highest first. A layer may import only from layers below it.
+const layers = ["app", "views", "widgets", "features", "entities", "shared"];
+
+test("lower layers do not import higher ones", () => {
+  for (const [index, layer] of layers.entries()) {
+    if (!existsSync(join("src", layer))) continue;
+    const higher = layers.slice(0, index);
+    for (const path of filesIn(join("src", layer)).filter((p) => /\.tsx?$/.test(p)))
+      for (const [, from] of readFileSync(path, "utf8").matchAll(/(?:from|import\()\s*["']([^"']+)["']/g))
+        assert.ok(
+          !higher.some((name) => new RegExp(`^(@/|(\\.\\./)+)${name}/`).test(from)),
+          `${path} imports ${from}. docs/architecture.md: lower layers never import platform composition above them.`,
+        );
+  }
+});
