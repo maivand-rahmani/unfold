@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { Board, plans } from "./board";
+import { Stage } from "./stage";
 import {
   bits,
   boot,
@@ -99,18 +99,13 @@ export function Explore() {
           Be the control unit
         </button>
       </div>
-      {(["wide", "tall"] as const).map((shape) => (
-        <Board
-          key={shape}
-          className={styles[shape]}
-          plan={plans[shape]}
-          machine={step && progress < 1 ? before : machine}
-          step={step}
-          progress={progress}
-          selected={selected}
-          onSelect={select}
-        />
-      ))}
+      <Stage
+        machine={step && progress < 1 ? before : machine}
+        step={step}
+        progress={progress}
+        selected={selected}
+        onSelect={select}
+      />
       <p className={styles.caption} role="status">
         {feedback ||
           (endless

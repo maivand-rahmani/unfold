@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Board, plans } from "./board";
+import { Stage } from "./stage";
 import { boot, programs, run } from "./model";
 import { useTravel } from "./use-travel";
 import styles from "./lesson.module.css";
@@ -56,16 +56,11 @@ export function Watch() {
           ))}
         </ol>
       </div>
-      {(["wide", "tall"] as const).map((shape) => (
-        <Board
-          key={shape}
-          className={styles[shape]}
-          plan={plans[shape]}
-          machine={shown}
-          step={step}
-          progress={progress}
-        />
-      ))}
+      <Stage
+        machine={shown}
+        step={step}
+        progress={progress}
+      />
       <p className={styles.caption} role="status" aria-live={fast ? "off" : "polite"}>
         {machine.halted && !running
           ? `Halted. Byte 14 holds ${machine.memory[14]}: 3 × 4, worked out by adding, subtracting and jumping back.`

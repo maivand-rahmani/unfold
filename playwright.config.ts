@@ -5,7 +5,11 @@ export default defineConfig({
   testDir: "./tests/browser",
   use: {
     baseURL: "http://127.0.0.1:3100",
-    launchOptions: chromium ? { executablePath: chromium } : undefined,
+    launchOptions: {
+      executablePath: chromium || undefined,
+      // Draw WebGL in software, so the 3D lesson is tested without a GPU.
+      args: ["--enable-unsafe-swiftshader"],
+    },
   },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },

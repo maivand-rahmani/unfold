@@ -241,7 +241,50 @@
   color: var(--ice);
   text-decoration: underline;
 }
+.views {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+.lesson .views button {
+  min-height: 34px;
+  font-size: 12px;
+}
+.scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  max-height: 78vh;
+  margin-top: 6px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.scene:active {
+  cursor: grabbing;
+}
+.scene:focus-visible {
+  outline: 2px solid var(--ice);
+}
+.hint {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 34px;
+  font: 13px / 1.4 var(--sans);
+  color: #8ea3d0;
+}
+.lesson .hint button {
+  min-height: 34px;
+  font-size: 12px;
+}
 @media (max-width: 700px) {
+  .scene {
+    aspect-ratio: 3 / 5;
+    max-height: none;
+  }
   .board.wide {
     display: none;
   }

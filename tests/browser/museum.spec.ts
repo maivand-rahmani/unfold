@@ -156,6 +156,23 @@ test("the CPU runs, is edited and takes a learner's move", async ({ page }) => {
   await expect(page.getByRole("status")).toContainText("program counter holds 0");
 });
 
+test("the CPU is drawn in 3D, turns by keyboard and has a flat view", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("/lessons/cpu");
+  const scene = page.getByRole("group", { name: /in three dimensions/ });
+  await expect(scene.locator("canvas")).toBeVisible();
+  await page.getByRole("button", { name: "One move" }).click();
+  await scene.press("ArrowLeft");
+  await page.getByRole("button", { name: "Reset view" }).click();
+  await page.getByRole("button", { name: "Flat", exact: true }).click();
+  await expect(scene).toHaveCount(0);
+  await expect(page.getByRole("group", { name: /^Processor and memory\./ })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test("the Atlas zooms, pans by drag and keyboard, and keeps the chosen place", async ({
   page,
 }) => {
