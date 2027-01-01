@@ -1,0 +1,124 @@
+/* Exhibition programmes: one full spread and one colour for each question. */
+.head {
+  padding: 48px clamp(20px, 5vw, 78px) 36px;
+}
+.head h1 {
+  font: italic 400 clamp(72px, 12vw, 170px) / 0.85 var(--serif);
+}
+.head p {
+  margin-top: 16px;
+}
+.head nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0 24px;
+  margin-top: 28px;
+}
+.head a {
+  border-top: 2px solid var(--ink);
+  padding: 10px 0 14px;
+  font: 400 22px / 1.15 var(--serif);
+}
+.journey {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  color: #fff8ee;
+  background: var(--ground);
+}
+.journey:nth-of-type(1) {
+  --ground: #163d3a;
+}
+.journey:nth-of-type(2) {
+  --ground: #4a1f40;
+}
+.journey:nth-of-type(3) {
+  --ground: #7a2a18;
+}
+.journey:nth-of-type(4) {
+  --ground: #1d3566;
+}
+.cover,
+.route {
+  padding: clamp(32px, 5vw, 78px);
+}
+.cover {
+  align-self: start;
+  position: sticky;
+  top: 0;
+}
+.cover svg {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  margin-bottom: 24px;
+}
+.cover h2 {
+  font: 400 clamp(38px, 5vw, 72px) / 0.95 var(--serif);
+}
+.cover p {
+  margin-top: 12px;
+  opacity: 0.85;
+}
+.route > p {
+  font: 400 26px / 1.25 var(--serif);
+  max-width: 460px;
+}
+.route ol {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  counter-reset: stop;
+}
+.route li {
+  counter-increment: stop;
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 0 0 34px 54px;
+}
+.route li:before {
+  content: counter(stop);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  font-size: 13px;
+}
+.route li:not(:last-child):after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 36px;
+  bottom: 4px;
+  border-left: 1.5px dashed currentColor;
+}
+.route li > span {
+  font-size: 13px;
+  opacity: 0.82;
+  max-width: 420px;
+}
+.route a {
+  font: 400 clamp(28px, 3vw, 40px) / 1.1 var(--serif);
+  min-height: 44px;
+}
+.route a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+@media (max-width: 760px) {
+  .journey {
+    grid-template-columns: 1fr;
+  }
+  .cover {
+    position: static;
+    padding-bottom: 0;
+  }
+  .cover svg {
+    max-height: 220px;
+  }
+}

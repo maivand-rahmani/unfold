@@ -1,0 +1,130 @@
+"use client";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { useEffect } from "react";
+import { lessons, lessonHref } from "@/content/catalog";
+import { covers, proportions } from "@/widgets/exhibition-wall/covers";
+import styles from "./library.module.css";
+
+const domains = [...new Set(lessons.map((lesson) => lesson.domain))];
+const KEY = "unfold:library";
+
+export function LibraryFromUrl() {
+  const params = useSearchParams();
+  const query = params.toString();
+
+  // A lesson links back to /library, so the last filters are restored here.
+  useEffect(() => {
+    if (query) return;
+    try {
+      const saved = sessionStorage.getItem(KEY);
+      if (saved) window.history.replaceState(null, "", `/library?${saved}`);
+    } catch {
+      // Storage can be blocked. The unfiltered Library still works.
+    }
+  }, []);
+
+  return (
+    <Library
+      view={params.get("view") === "index" ? "Index" : "Gallery"}
+      domain={params.get("domain") ?? ""}
+    />
+  );
+}
+
+export function Library({
+  view,
+  domain,
+}: {
+  view: "Gallery" | "Index";
+  domain: string;
+}) {
+  const set = (nextView: string, nextDomain: string) => {
+    const params = new URLSearchParams({ view: nextView.toLowerCase() });
+    if (nextDomain) params.set("domain", nextDomain);
+    try {
+      sessionStorage.setItem(KEY, params.toString());
+    } catch {
+      // See above.
+    }
+    window.history.replaceState(null, "", `/library?${params}`);
+  };
+  const entries = lessons
+    .map((lesson, n) => ({ ...lesson, number: String(n + 1).padStart(2, "0") }))
+    .filter((lesson) => !domain || lesson.domain === domain);
+
+  return (
+    <section className={styles.library}>
+      <header className={styles.head}>
+        <h1>Library</h1>
+        <p>
+          {entries.length} of {lessons.length} volumes in Collection 01
+        </p>
+      </header>
+      <div className={styles.controls}>
+        <div role="group" aria-label="Library view">
+          {["Gallery", "Index"].map((option) => (
+            <button
+              key={option}
+              aria-pressed={view === option}
+              onClick={() => set(option, domain)}
+            >
+              {option}
+            </button>
+          ))}
+        </div>
+        <div>
+          <label htmlFor="library-domain">Domain</label>
+          <select
+            id="library-domain"
+            value={domain}
+            onChange={(e) => set(view, e.target.value)}
+          >
+            <option value="">All domains</option>
+            {domains.map((item) => (
+              <option key={item}>{item}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+      {view === "Gallery" ? (
+        <ul className={styles.shelf}>
+          {entries.map((lesson) => {
+            const Cover = covers[lesson.slug];
+            return (
+              <li key={lesson.slug} data-wide={proportions[lesson.slug] > 2}>
+                <Link href={lessonHref(lesson.slug)}>
+                  <span
+                    className={styles.volume}
+                    style={{ aspectRatio: proportions[lesson.slug] }}
+                  >
+                    <Cover />
+                  </span>
+                  <span className={styles.spine}>
+                    <small>
+                      {lesson.number} · {lesson.domain}
+                    </small>
+                    <strong>{lesson.title}</strong>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <ol className={styles.catalogue}>
+          {entries.map((lesson) => (
+            <li key={lesson.slug}>
+              <Link href={lessonHref(lesson.slug)}>
+                <span>{lesson.number}</span>
+                <strong>{lesson.title}</strong>
+                <span>{lesson.domain}</span>
+                <span>{lesson.concepts.join(", ")}</span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
+  );
+}

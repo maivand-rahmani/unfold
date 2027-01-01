@@ -589,3 +589,22 @@ export const covers: Record<string, () => ReactNode> = {
   "neural-networks": NeuralNetworks,
   transformer: Transformer,
 };
+
+/** Each drawing's own proportions (width / height), so it can be hung uncropped. */
+export const proportions: Record<string, number> = {
+  "database-indexing": 800 / 560,
+  sorting: 700 / 500,
+  recursion: 400 / 500,
+  trees: 1,
+  "hash-tables": 700 / 500,
+  cpu: 1,
+  memory: 360 / 600,
+  programs: 400 / 520,
+  "operating-systems": 1200 / 380,
+  internet: 800 / 500,
+  git: 400 / 600,
+  "distributed-systems": 600 / 500,
+  history: 1200 / 420,
+  "neural-networks": 1,
+  transformer: 1,
+};

@@ -8,6 +8,8 @@ The app uses Next.js App Router, React, TypeScript, and CSS. `src/content/catalo
 
 Home is composed in `src/views/home.tsx` from two widgets. `src/widgets/living-sculpture` draws the entrance artwork on a 2D canvas as a pure function of time (`draw.ts`), with React handling only playback and labels. `src/widgets/exhibition-wall` holds the hang and one SVG cover per lesson (`covers.tsx`); a new lesson needs a cover there and a place in a room, or it will not appear on the wall.
 
+The discovery pages live in `src/views/`, each with its own CSS module so they can look different. The Atlas reads territories, positions and explained links from `src/content/atlas.ts`. Search is a pure function in `src/features/search.ts` over catalog metadata, with a small list of extra words per idea. The Library, Atlas and wall share the SVG covers and their proportions from `covers.tsx`. A new lesson also needs a place on the Atlas.
+
 Database Indexing provides its own page, film, experiment, explanation, and styles. Other current exhibitions use reusable trace playback from `src/shared/exhibition.tsx` and supply their own computational or editorial frames. Lesson models keep their inputs and outputs independent of the UI.
 
 ## Technical options for future development

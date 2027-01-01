@@ -10,14 +10,14 @@ test("the museum connects Atlas, indexed search, gallery, journeys, and the flag
   await page.getByRole("button", { name: "Find", exact: true }).click();
   await expect(page.getByTestId("readout")).toContainText("1618");
   await page.getByRole("link", { name: "Explore the Atlas" }).click();
-  await page.getByRole("button", { name: "Databases" }).click();
-  await page.getByRole("button", { name: "B+ trees" }).click();
-  await expect(
-    page.getByRole("link", { name: /Database Indexing/ }),
-  ).toBeVisible();
+  await page.getByRole("button", { name: "Database Indexing", exact: true }).click();
+  await expect(page).toHaveURL(/at=database-indexing/);
+  await expect(page.getByText("B+ trees are the usual structure")).toBeVisible();
   await page.getByRole("link", { name: "Search", exact: true }).click();
   await page.getByRole("searchbox").fill("B+ trees");
-  await expect(page.getByRole("status")).toHaveText("1 result");
+  await expect(
+    page.getByRole("link", { name: /B\+ trees in Database Indexing/ }),
+  ).toBeVisible();
   await page.getByRole("link", { name: "Library", exact: true }).click();
   await page.getByRole("button", { name: "Index", exact: true }).click();
   await page.getByLabel("Domain", { exact: true }).selectOption("Databases");
@@ -28,7 +28,10 @@ test("the museum connects Atlas, indexed search, gallery, journeys, and the flag
   await expect(
     page.getByRole("heading", { name: "The Architecture of Information" }),
   ).toBeVisible();
-  await page.getByRole("link", { name: /Database Indexing/ }).click();
+  await page
+    .locator("#architecture-of-information")
+    .getByRole("link", { name: /Database Indexing/ })
+    .click();
   await page.getByRole("button", { name: "The cost" }).click();
   await expect(page.getByRole("status")).toContainText("12 page reads");
   await page.getByRole("button", { name: "Explore", exact: true }).click();
@@ -44,6 +47,10 @@ test("the museum connects Atlas, indexed search, gallery, journeys, and the flag
   await expect(
     page.getByRole("heading", { name: "Library", exact: true }),
   ).toBeVisible();
+  // The way back from an exhibition keeps the reader's filters.
+  await expect(page.getByLabel("Domain", { exact: true })).toHaveValue(
+    "Databases",
+  );
 });
 
 test("every exhibition opens and supports its own working exploration", async ({
@@ -76,7 +83,7 @@ test("linked concepts open the matching search", async ({ page }) => {
   await page.getByRole("link", { name: "Softmax", exact: true }).click();
   await expect(page.getByRole("searchbox")).toHaveValue("Softmax");
   await expect(
-    page.getByRole("link", { name: /Inside a Transformer/ }),
+    page.getByRole("link", { name: /Softmax in Inside a Transformer/ }),
   ).toBeVisible();
 });
 

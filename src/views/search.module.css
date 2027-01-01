@@ -1,0 +1,77 @@
+/* The back pages of a book: one large field over an alphabetical index. */
+.search {
+  background: #fffdf8;
+  padding: 44px clamp(20px, 8vw, 140px) 80px;
+  min-height: 80vh;
+}
+.search h1 {
+  font-size: 13px;
+  font-weight: 650;
+}
+.search input {
+  width: 100%;
+  border: 0;
+  border-bottom: 3px solid var(--ink);
+  background: transparent;
+  font: 400 clamp(40px, 8vw, 104px) / 1.2 var(--serif);
+  padding: 4px 0;
+  border-radius: 0;
+}
+.count {
+  min-height: 2em;
+  padding-top: 8px;
+  color: var(--muted);
+}
+.results section {
+  display: grid;
+  margin-top: 24px;
+}
+.results h2 {
+  font: italic 400 28px / 1.2 var(--serif);
+  color: var(--rust);
+}
+.results a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 4px 24px;
+  align-items: baseline;
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+.results a:hover strong {
+  color: var(--rust);
+}
+.results strong {
+  font: 400 28px / 1.1 var(--serif);
+}
+.results span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.index {
+  columns: 4 200px;
+  column-gap: 40px;
+  margin-top: 20px;
+}
+.index section {
+  break-inside: avoid;
+  margin-bottom: 20px;
+}
+.index h2 {
+  font: 400 44px / 1 var(--serif);
+  color: var(--rust);
+  border-bottom: 1px solid var(--line);
+}
+.index a {
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+}
+.index a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 680px) {
+  .results a {
+    grid-template-columns: 1fr;
+  }
+}
