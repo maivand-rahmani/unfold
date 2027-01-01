@@ -6,7 +6,7 @@ Keep the initial codebase small, modular and easy to extend. The most important 
 
 This section describes the code as it is. It is not direction: where it differs from the rest of this document or another one, the code is what has to change.
 
-The app uses Next.js App Router, React, TypeScript and CSS modules, with Three.js and React Three Fiber in the one lesson that is 3D. Explanations are typed content components.
+The app uses Next.js App Router, React, TypeScript and CSS modules, with Three.js for the entrance sculpture and React Three Fiber for the one lesson that is 3D. Explanations are typed content components.
 
 ```text
 src/
