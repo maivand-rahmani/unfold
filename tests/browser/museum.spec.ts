@@ -20,7 +20,7 @@ test("the museum connects Atlas, indexed search, gallery, journeys, and the flag
   ).toBeVisible();
   await page.getByRole("link", { name: "Library", exact: true }).click();
   await page.getByRole("button", { name: "Index", exact: true }).click();
-  await page.getByLabel("Domain", { exact: true }).selectOption("Databases");
+  await page.getByLabel("Subject", { exact: true }).selectOption("Databases");
   await expect(
     page.getByRole("link", { name: /Database Indexing/ }),
   ).toBeVisible();
@@ -48,7 +48,7 @@ test("the museum connects Atlas, indexed search, gallery, journeys, and the flag
     page.getByRole("heading", { name: "Library", exact: true }),
   ).toBeVisible();
   // The way back from an exhibition keeps the reader's filters.
-  await expect(page.getByLabel("Domain", { exact: true })).toHaveValue(
+  await expect(page.getByLabel("Subject", { exact: true })).toHaveValue(
     "Databases",
   );
 });
@@ -218,7 +218,12 @@ test("the Atlas goes from a territory to an exhibition to an idea and back", asy
   await page.getByLabel("Travel to").focus();
   await page.getByRole("button", { name: "Zoom in" }).click();
   await page.getByRole("button", { name: "Idea: Traversal" }).press("Enter");
-  await expect(card).toContainText("An idea in Structures");
+  await expect(card).toContainText("A detail of Trees");
+  await trail.getByRole("button", { name: "All computing" }).click();
+  await page.getByRole("button", { name: "Shared idea: Keeping order" }).press("Enter");
+  await expect(card).toContainText("Where you meet it");
+  await card.getByRole("button", { name: "Trees", exact: true }).click();
+  await expect(card).toContainText("Ideas it shares");
   await trail.getByRole("button", { name: "Structures" }).click();
   await expect(page).toHaveURL(/land=Structures/);
   await trail.getByRole("button", { name: "All computing" }).click();

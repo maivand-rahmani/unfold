@@ -22,7 +22,7 @@ export const lessons = [
   entry(
     "cpu",
     "Inside a CPU",
-    "Computer architecture",
+    "Hardware and foundations",
     "#466462",
     "Follow a small program through fetch, decode, and execute.",
     ["Registers", "Instructions", "Program counter"],
@@ -30,7 +30,7 @@ export const lessons = [
   entry(
     "memory",
     "How Memory Works",
-    "Fundamentals",
+    "Hardware and foundations",
     "#66507a",
     "Allocate bytes and see what an address actually points to.",
     ["Addresses", "RAM", "Stack and heap"],
@@ -103,7 +103,7 @@ export const lessons = [
   entry(
     "distributed-systems",
     "How Distributed Systems Work",
-    "System architecture",
+    "Distributed systems",
     "#43645a",
     "Change replica latency and availability to observe when a quorum acknowledges a write.",
     ["Replication", "Quorum", "Availability"],

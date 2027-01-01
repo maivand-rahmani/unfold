@@ -217,6 +217,60 @@
   fill: #b53a17;
   text-decoration: underline;
 }
+.spokes path {
+  fill: none;
+  stroke: #fff3d6;
+  stroke-width: 1.5px;
+  stroke-opacity: 0.35;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+.spokes path[data-lit="true"] {
+  stroke: #ff6a3d;
+  stroke-width: 3px;
+  stroke-opacity: 1;
+}
+.spokes path[data-dim="true"] {
+  stroke-opacity: 0.08;
+}
+.joint {
+  cursor: pointer;
+}
+.joint path {
+  fill: #16242a;
+  stroke: #fff3d6;
+  stroke-width: 3;
+}
+.joint text {
+  font: italic calc(14px / var(--k)) var(--serif);
+  text-anchor: middle;
+  dominant-baseline: hanging;
+  paint-order: stroke;
+  stroke: #fff8e8;
+  stroke-width: calc(4px / var(--k));
+  fill: #16242a;
+}
+.joint[aria-pressed="true"] path,
+.joint:hover path,
+.joint:focus-visible path {
+  fill: #ff6a3d;
+}
+.joint[data-dim="true"] {
+  opacity: 0.25;
+}
+.atlas[data-level="far"] .joint text {
+  display: none;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.card .chips button {
+  padding: 5px 10px;
+  border: 1px solid currentColor;
+  border-radius: 20px;
+}
 .tools {
   position: absolute;
   left: clamp(12px, 3vw, 40px);
