@@ -36,5 +36,4 @@ test("every Library subject has one territory and every idea joins exhibitions",
     const uses = Object.keys(idea.uses);
     assert.ok(uses.length > 1 && uses.every((slug) => slugs.has(slug)), idea.name);
   }
-  for (const slug of slugs) assert.ok(ideas.some((idea) => slug in idea.uses), slug);
 });

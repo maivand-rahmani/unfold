@@ -69,6 +69,9 @@ export function Atlas({
   const level = k < 0.3 ? "far" : k < 0.95 ? "mid" : "near";
   const narrow = size.w < 720;
 
+  /** How far to shift the camera so the card does not cover its subject. */
+  const beside = () => (narrow ? 0 : document.documentElement.dir === "rtl" ? -170 : 170);
+
   const remember = (params: Record<string, string> = {}) => {
     const query = new URLSearchParams(params).toString();
     window.history.replaceState(null, "", query ? `/atlas?${query}` : "/atlas");
@@ -80,7 +83,7 @@ export function Atlas({
     // Leave room for the card: to the right on a desk, below on a phone.
     fly({
       k: zoom,
-      x: places[slug].x + (narrow ? 0 : 170 / zoom),
+      x: places[slug].x + beside() / zoom,
       y: places[slug].y + (narrow ? (size.h * 0.2) / zoom : 0),
     });
   };
@@ -99,7 +102,7 @@ export function Atlas({
     );
     fly({
       k: zoom,
-      x: (Math.max(...xs) + Math.min(...xs)) / 2 + (narrow ? 0 : 170 / zoom),
+      x: (Math.max(...xs) + Math.min(...xs)) / 2 + beside() / zoom,
       y: (Math.max(...ys) + Math.min(...ys)) / 2 + (narrow ? (size.h * 0.2) / zoom : 0),
     });
   };
@@ -111,7 +114,7 @@ export function Atlas({
     const zoom = Math.min(0.9, room.w / box.w, room.h / box.h);
     fly({
       k: zoom,
-      x: box.x + (narrow ? 0 : 170 / zoom),
+      x: box.x + beside() / zoom,
       y: box.y + (narrow ? (size.h * 0.2) / zoom : 0),
     });
   };
