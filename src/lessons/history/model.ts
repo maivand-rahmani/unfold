@@ -2,7 +2,7 @@ import {
   choices,
   scene,
   type Exhibition,
-} from "../../shared/exhibition-model.ts";
+} from "../../shared/lib/trace.ts";
 
 const artifacts = [
   [
@@ -66,22 +66,4 @@ export const exhibit: Exhibition = {
       ),
     );
   },
-  notes: [
-    [
-      "Mechanisms and instructions",
-      "Mechanical automation predates electronic computing. An important change was the ability to store and replace instructions in the same kind of memory used for data.",
-    ],
-    [
-      "Integration changes scale",
-      "Transistors and integrated circuits eventually let engineers put more switching elements in a smaller space with lower power demands than vacuum-tube machines.",
-    ],
-    [
-      "A selected timeline",
-      "These artifacts illustrate distinct changes. They are a curated sample of a worldwide history with many parallel developments.",
-    ],
-  ],
-  source: [
-    "Computer History Museum timeline",
-    "https://www.computerhistory.org/timeline/",
-  ],
 };

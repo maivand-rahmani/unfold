@@ -2,7 +2,7 @@ import {
   choices,
   scene,
   type Exhibition,
-} from "../../shared/exhibition-model.ts";
+} from "../../shared/lib/trace.ts";
 
 export function mergeLine(base: string, ours: string, theirs: string) {
   if (ours === theirs) return ours;
@@ -55,18 +55,4 @@ export const exhibit: Exhibition = {
       ),
     ];
   },
-  notes: [
-    [
-      "Commits and branches",
-      "A Git commit references a snapshot tree and zero or more parents. A branch is a movable reference to a commit.",
-    ],
-    [
-      "Three-way merge",
-      "When reconciling divergent changes, Git can compare the current branch, the incoming branch, and a common ancestor. This experiment compares two fixed line slots. Git’s full merge handles changes across files and surrounding context.",
-    ],
-  ],
-  source: [
-    "Pro Git on branching and merging",
-    "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging",
-  ],
 };

@@ -2,7 +2,7 @@ import {
   choices,
   scene,
   type Exhibition,
-} from "../../shared/exhibition-model.ts";
+} from "../../shared/lib/trace.ts";
 
 const tokens = ["river", "bank", "water"];
 const vectors = [
@@ -75,15 +75,4 @@ export const exhibit: Exhibition = {
       ),
     ];
   },
-  notes: [
-    [
-      "Query, key, and value",
-      "A dot product measures compatibility between this position’s query and each key. Scaling by the square root of key dimension helps control score magnitude. The normalized scores weight value vectors.",
-    ],
-    [
-      "From one head to a transformer",
-      "The experiment uses the same fixed vectors as queries, keys, and values. Real models learn distinct projections, use multiple heads, include positional information, and combine attention with feedforward layers and other operations.",
-    ],
-  ],
-  source: ["Attention Is All You Need", "https://arxiv.org/abs/1706.03762"],
 };

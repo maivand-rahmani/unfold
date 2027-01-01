@@ -1,10 +1,10 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { LessonMetadata } from "@/entities/lesson";
-import type { Exhibition, Frame } from "./exhibition-model";
-import styles from "./exhibition.module.css";
+import type { Exhibition, Frame } from "@/shared/lib/trace";
+import styles from "./trace-playback.module.css";
 
 function Scene({ frame, visual }: { frame: Frame; visual: string }) {
   return (
@@ -33,12 +33,15 @@ function Scene({ frame, visual }: { frame: Frame; visual: string }) {
   );
 }
 
-export function ExhibitionView({
+/** Watch and Explore for a lesson whose model emits frames. */
+export function TracePlayer({
   lesson,
   exhibit,
+  understand,
 }: {
   lesson: LessonMetadata;
   exhibit: Exhibition;
+  understand: ReactNode;
 }) {
   const [mode, setMode] = useState("Watch");
   const [step, setStep] = useState(0);
@@ -91,15 +94,7 @@ export function ExhibitionView({
         </nav>
         {mode === "Understand" ? (
           <article className={styles.article}>
-            {exhibit.notes.map(([heading, detail]) => (
-              <section key={heading}>
-                <h2>{heading}</h2>
-                <p>{detail}</p>
-              </section>
-            ))}
-            {exhibit.source && (
-              <a href={exhibit.source[1]}>{exhibit.source[0]} ↗</a>
-            )}
+            {understand}
           </article>
         ) : (
           <>

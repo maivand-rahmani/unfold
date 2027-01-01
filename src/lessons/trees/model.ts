@@ -4,7 +4,7 @@ import {
   scene,
   type Exhibition,
   type Frame,
-} from "../../shared/exhibition-model.ts";
+} from "../../shared/lib/trace.ts";
 
 type Node = { key: number; left?: Node; right?: Node };
 
@@ -74,14 +74,4 @@ export const exhibit: Exhibition = {
     );
     return frames;
   },
-  notes: [
-    [
-      "The search invariant",
-      "Every key in a left subtree is smaller than its parent and every right key is larger in this unique-key model. A comparison can discard an entire subtree.",
-    ],
-    [
-      "Shape determines cost",
-      "Search takes time proportional to the path length. Sorted insertion can produce a chain. Self-balancing trees maintain height bounds.",
-    ],
-  ],
 };

@@ -3,7 +3,7 @@ import {
   scene,
   type Exhibition,
   type Frame,
-} from "../../shared/exhibition-model.ts";
+} from "../../shared/lib/trace.ts";
 
 export const exhibit: Exhibition = {
   visual: "timeline",
@@ -46,14 +46,4 @@ export const exhibit: Exhibition = {
     }
     return frames;
   },
-  notes: [
-    [
-      "Round robin",
-      "Run the first ready process for up to one quantum. When its time expires and it still needs CPU time, put it at the back of the queue.",
-    ],
-    [
-      "What changes with the quantum",
-      "Short slices give other ready work an earlier turn but increase opportunities for context-switch overhead. This single-core model assumes all jobs arrive at time zero with fixed CPU bursts and no I/O or switching costs.",
-    ],
-  ],
 };

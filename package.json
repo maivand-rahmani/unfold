@@ -3,6 +3,11 @@
   "version": "1.0.0",
   "description": "An interactive museum of computer science",
   "scripts": {
+    "register": "node scripts/register-lessons.mjs",
+    "predev": "npm run register",
+    "prebuild": "npm run register",
+    "pretest": "npm run register",
+    "pretypecheck": "npm run register",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

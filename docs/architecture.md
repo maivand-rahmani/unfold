@@ -6,13 +6,25 @@ Keep the initial codebase small, modular and easy to extend. The most important 
 
 This section describes the code as it is. It is not direction: where it differs from the rest of this document or another one, the code is what has to change.
 
-The app uses Next.js App Router, React, TypeScript, and CSS. `src/content/catalog.ts` holds discovery metadata and curated lesson IDs. `src/app/lessons/[slug]/registry.ts` maps lesson IDs to their entry points. A new exhibit adds catalog metadata and a public entry point from its own `src/lessons/<slug>` directory.
+The app uses Next.js App Router, React, TypeScript and CSS modules, with Three.js and React Three Fiber in the one lesson that is 3D. Explanations are typed content components.
 
-Home is composed in `src/views/home.tsx` from two widgets. `src/widgets/living-sculpture` draws the entrance artwork on a 2D canvas as a pure function of time (`draw.ts`), with React handling only playback and labels. `src/widgets/exhibition-wall` holds the hang and one SVG cover per lesson (`covers.tsx`); a new lesson needs a cover there and a place in a room, or it will not appear on the wall.
+```text
+src/
+  app/          routes; lesson-view.tsx opens a lesson through its lazy entry
+  views/        Home, Atlas, Journeys, Library, Search
+  widgets/      museum navigation, Exhibition Wall, Living Sculpture
+  features/     search, trace playback
+  entities/     lesson, journey and concept contracts
+  shared/       lib (trace frames), visual (cover drawing)
+  content/      catalog, Journeys, Atlas relationships, generated registration
+  lessons/      one folder per exhibition, plus registry.json
+```
 
-The discovery pages live in `src/views/`, each with its own CSS module so they can look different. The Atlas (`src/views/atlas/`) is one SVG world with its own camera; territories, land shapes, positions and explained links come from `src/content/atlas.ts`, and each exhibition has a landmark in `glyphs.tsx`. Search is a pure function in `src/features/search.ts` over catalog metadata, with a small list of extra words per idea. The Library, Atlas and wall share the SVG covers and their proportions from `covers.tsx`. A new lesson also needs a place on the Atlas.
+Layers are created when something needs them, so there is no `shared/animation` yet. Camera framing and labels stay inside the lessons that use them until a second one needs the same thing.
 
-Database Indexing and Inside a CPU provide their own pages, experiments, explanations and styles. The other 13 are prototypes: they use one trace playback view from `src/shared/exhibition.tsx` and do not yet meet [lesson creative direction](creative-direction.md). Lesson models keep their inputs and outputs independent of the UI.
+**Adding a lesson** takes a folder in `src/lessons/<slug>` and one line in `src/lessons/registry.json`. The folder holds `metadata.ts` (the typed catalog entry, with difficulty, wall label and Atlas position), `cover.tsx` (cover, its proportion and its Atlas landmark) and `index.tsx` (the public entry), plus whatever else the lesson needs, normally `model.ts` and `understand.tsx`. `npm run register`, which runs before dev, build and test, writes the imports into `src/content/generated/`. Journeys, Atlas links and a place on the home page are curation and stay optional. Each lesson is downloaded only when it is opened.
+
+The other 13 lessons are prototypes: they use one player from `src/features/trace-playback` and do not yet meet [lesson creative direction](creative-direction.md).
 
 ## Suggested technical base
 

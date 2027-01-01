@@ -3,7 +3,7 @@ import {
   scene,
   type Exhibition,
   type Frame,
-} from "../../shared/exhibition-model.ts";
+} from "../../shared/lib/trace.ts";
 
 export const exhibit: Exhibition = {
   visual: "stack",
@@ -41,14 +41,4 @@ export const exhibit: Exhibition = {
     factorial(n);
     return frames;
   },
-  notes: [
-    [
-      "A smaller subproblem",
-      "For nonnegative integers, n! = n × (n−1)! when n is positive, and 0! = 1. Subtracting one on each call eventually reaches the base case.",
-    ],
-    [
-      "Suspended calls",
-      "A call frame retains the value of n while the next call runs. Returning resumes the caller with a value. Even terminating recursion can exceed a real runtime’s stack limit for a large input.",
-    ],
-  ],
 };

@@ -3,7 +3,7 @@ import {
   numbers,
   scene,
   type Exhibition,
-} from "../../shared/exhibition-model.ts";
+} from "../../shared/lib/trace.ts";
 
 export const exhibit: Exhibition = {
   visual: "stack",
@@ -55,14 +55,4 @@ export const exhibit: Exhibition = {
       ),
     ];
   },
-  notes: [
-    [
-      "One possible execution path",
-      "A compiler translates source into another representation. Bytecode is an instruction stream for a virtual machine. Other compilers emit native code, and some runtimes combine interpretation with just-in-time compilation.",
-    ],
-    [
-      "An operand stack",
-      "A stack-based binary instruction consumes the top two operands and pushes one result. Operand order matters for subtraction and division.",
-    ],
-  ],
 };

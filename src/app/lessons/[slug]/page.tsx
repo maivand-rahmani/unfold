@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import { lessons } from "@/content/catalog";
-import DatabaseIndexing from "@/lessons/database-indexing";
-import { exhibits } from "./registry";
+import { LessonView } from "./lesson-view";
 
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
@@ -18,9 +17,5 @@ export default async function LessonPage({ params }: Props) {
   const { slug } = await params;
   const lesson = lessons.find((entry) => entry.slug === slug);
   if (!lesson) notFound();
-  if (slug === "database-indexing") return <DatabaseIndexing />;
-  const load = exhibits[slug];
-  if (!load) notFound();
-  const { default: Lesson } = await load();
-  return <Lesson lesson={lesson} />;
+  return <LessonView lesson={lesson} />;
 }

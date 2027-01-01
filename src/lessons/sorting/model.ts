@@ -3,7 +3,7 @@ import {
   scene,
   type Exhibition,
   type Frame,
-} from "../../shared/exhibition-model.ts";
+} from "../../shared/lib/trace.ts";
 
 export function sortTrace(input: number[], insertion: boolean) {
   const values = [...input];
@@ -68,18 +68,4 @@ export const exhibit: Exhibition = {
       Boolean(algorithm),
     ).frames;
   },
-  notes: [
-    [
-      "Bubble sort",
-      "Sweep across neighboring pairs. Each pass moves the largest remaining value to the right edge. An empty pass proves the input is sorted.",
-    ],
-    [
-      "Insertion sort",
-      "Grow a sorted prefix. In this variant, insert the next value into the prefix by swapping left while it is smaller than its predecessor.",
-    ],
-    [
-      "Costs",
-      "Both versions can take quadratic work on reverse-sorted input. They swap only strictly inverted pairs, preserving the original order of equal keys.",
-    ],
-  ],
 };

@@ -139,7 +139,9 @@ export function Library({
               <Link href={lessonHref(lesson.slug)}>
                 <code>{lesson.address}</code>
                 <strong>{lesson.title}</strong>
-                <span>{lesson.domain}</span>
+                <span>
+                  {lesson.domain}, {lesson.difficulty.toLowerCase()}
+                </span>
                 <span>{lesson.concepts.join(", ")}</span>
               </Link>
             </li>

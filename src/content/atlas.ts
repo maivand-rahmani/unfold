@@ -2,6 +2,8 @@
  * The world behind the Atlas, in map units (2400 × 1600). Every link reads
  * "from, because, to".
  */
+import { lessons } from "./catalog.ts";
+
 export const WORLD = { width: 2400, height: 1600 };
 
 export const territories = [
@@ -36,23 +38,10 @@ export const isles: {
   { in: "Intelligence", x: 2120, y: 1135, rx: 230, ry: 350, seed: 2 },
 ];
 
-export const places: Record<string, { x: number; y: number }> = {
-  history: { x: 330, y: 310 },
-  cpu: { x: 420, y: 720 },
-  memory: { x: 700, y: 820 },
-  programs: { x: 330, y: 1020 },
-  "operating-systems": { x: 640, y: 1130 },
-  recursion: { x: 1080, y: 500 },
-  sorting: { x: 1410, y: 290 },
-  trees: { x: 1320, y: 610 },
-  "hash-tables": { x: 1790, y: 380 },
-  "database-indexing": { x: 1680, y: 660 },
-  internet: { x: 1080, y: 1300 },
-  git: { x: 1390, y: 1050 },
-  "distributed-systems": { x: 1715, y: 1290 },
-  "neural-networks": { x: 2120, y: 990 },
-  transformer: { x: 2130, y: 1300 },
-};
+/** Where each exhibition stands. Every lesson declares its own place. */
+export const places: Record<string, { x: number; y: number }> = Object.fromEntries(
+  lessons.map((lesson) => [lesson.slug, lesson.atlas]),
+);
 
 export const links = [
   { from: "history", to: "cpu", why: "Stored-program machines are the ancestors of today's processors." },

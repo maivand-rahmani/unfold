@@ -2,7 +2,7 @@ import {
   numbers,
   scene,
   type Exhibition,
-} from "../../shared/exhibition-model.ts";
+} from "../../shared/lib/trace.ts";
 
 export const exhibit: Exhibition = {
   visual: "matrix",
@@ -50,14 +50,4 @@ export const exhibit: Exhibition = {
       ),
     ];
   },
-  notes: [
-    [
-      "Addresses and values",
-      "An address identifies a byte location. Multi-byte values occupy multiple adjacent locations. Real processes usually use virtual addresses mapped to physical memory.",
-    ],
-    [
-      "Lifetime",
-      "A stack frame commonly follows a call’s lifetime. Heap allocations are released explicitly or by a runtime. This diagram models occupancy only and combines stack and heap into one tiny address space.",
-    ],
-  ],
 };
