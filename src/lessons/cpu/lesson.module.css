@@ -529,6 +529,11 @@
     max-inline-size: 76px;
   }
 }
+/* Beside the processor, a box of memory is wide enough for one line. */
+.world[data-wide="true"] .label[data-kind="byte"] {
+  max-inline-size: none;
+  white-space: nowrap;
+}
 @media (max-width: 860px) {
   .watch,
   .lab {

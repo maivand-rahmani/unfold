@@ -5,7 +5,7 @@
  * Amber is data, violet is instructions, cyan is control.
  */
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useRef, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { Vector3 } from "three";
 import { FULL_ADDER, nandSwitches, binary, type Bit, type Wires } from "./sim/logic";
 import { assembly, type Micro, type Place, type State } from "./sim/machine";
@@ -39,7 +39,10 @@ export type View = {
 type Vec = [number, number, number];
 export type Label = { id: string; text: string; sub?: string; at: Vec; tone?: "data" | "instruction" | "control" | "quiet" };
 
-/* Where everything is. The die sits behind, memory in front: tall, like a phone. */
+/*
+ * Where everything is. On a tall screen memory lies in front of the die, on a
+ * wide one it stands beside it, so the machine fills whichever shape it is given.
+ */
 const DIE = { x: 0, z: -9 };
 const PARTS: Record<Exclude<Part, "memory">, { x: number; z: number; w: number; d: number }> = {
   control: { x: -4.6, z: -14.2, w: 7.6, d: 5 },
@@ -49,7 +52,14 @@ const PARTS: Record<Exclude<Part, "memory">, { x: number; z: number; w: number; 
   b: { x: 4.6, z: -8.2, w: 7.6, d: 2.8 },
   alu: { x: 0, z: -3.4, w: 16.8, d: 4.4 },
 };
-const cellAt = (n: number) => ({ x: -6.75 + (n % 4) * 4.5, z: 5.2 + Math.floor(n / 4) * 3.4 });
+/** Wide screens list memory downwards in two columns; tall ones in four rows. */
+const cellAt = (n: number, wide: boolean) =>
+  wide
+    ? { x: 14.6 + Math.floor(n / 8) * 4.6, z: -17.6 + (n % 8) * 2.45 }
+    : { x: -6.75 + (n % 4) * 4.5, z: 5.2 + Math.floor(n / 4) * 3.4 };
+const cellSize = (wide: boolean): [number, number] => (wide ? [4.1, 2.1] : [4.1, 2.9]);
+/* The channel the bus runs along, between the die's rows and out to memory. */
+const BUS = { x: 11.1, z: -10.35 };
 const columnX = (n: number) => 7 - n * 2;
 const ALU_Z = PARTS.alu.z;
 
@@ -77,6 +87,14 @@ export const SHOTS: Record<Level | "memory" | "pipeline", { centre: (column: num
   memory: { centre: () => [0, 0, 9], w: 19, d: 22, tilt: 1.15, turn: 0 },
   pipeline: { centre: () => [-4.5, 1, -13.5], w: 8.6, d: 9, tilt: 1.15, turn: 0.12 },
   modern: { centre: () => [0, 0, -5], w: 21, d: 30, tilt: 1.05, turn: 0.2 },
+};
+
+const ACROSS: Vec = [6.6, 0, -9];
+const WIDE_SHOTS: Partial<typeof SHOTS> = {
+  board: { centre: () => ACROSS, w: 35, d: 22, tilt: 1, turn: 0.14 },
+  core: { centre: () => ACROSS, w: 33.5, d: 21, tilt: 1.22, turn: 0 },
+  memory: { centre: () => [14.6, 0, -9], w: 14, d: 21, tilt: 1.15, turn: 0 },
+  modern: { centre: () => ACROSS, w: 35, d: 22, tilt: 1.1, turn: 0.1 },
 };
 
 function Block({ at, size, color = STONE, glow = 0, opacity = 1 }: { at: Vec; size: Vec; color?: string; glow?: number; opacity?: number }) {
@@ -115,9 +133,9 @@ function Wire({ from, to, color, width, glow = 0.7, via = "z" }: { from: Vec; to
   );
 }
 
-const placeAt = (place: Place, address: number | null): Vec => {
+const placeAt = (place: Place, address: number | null, wide: boolean): Vec => {
   if (place === "memory") {
-    const { x, z } = cellAt(address ?? 0);
+    const { x, z } = cellAt(address ?? 0, wide);
     return [x, 1.1, z];
   }
   const { x, z } = PARTS[place];
@@ -125,15 +143,18 @@ const placeAt = (place: Place, address: number | null): Vec => {
 };
 
 /** The way a value goes: through the gap in the middle, which is the bus. */
-function route(micro: Micro): Vec[] {
-  const from = placeAt(micro.from, micro.address);
-  const to = placeAt(micro.to, micro.address);
+function route(micro: Micro, wide: boolean): Vec[] {
+  const from = placeAt(micro.from, micro.address, wide);
+  const to = placeAt(micro.to, micro.address, wide);
   if (micro.from === micro.to) return [from, to];
-  const outside = micro.from === "memory" || micro.to === "memory";
-  const points: Vec[] = outside
-    ? [from, [from[0], 1.4, 2], [0, 1.4, 2], [0, 1.4, to[2]], to]
-    : [from, [0, 1.4, from[2]], [0, 1.4, to[2]], to];
-  return micro.to === "memory" ? [from, [0, 1.4, from[2]], [0, 1.4, 2], [to[0], 1.4, 2], to] : points;
+  if (micro.from !== "memory" && micro.to !== "memory")
+    return [from, [0, 1.4, from[2]], [0, 1.4, to[2]], to];
+  // From the core out to memory; reversed when the value is coming in.
+  const [core, cell] = micro.to === "memory" ? [from, to] : [to, from];
+  const out: Vec[] = wide
+    ? [core, [0, 1.4, core[2]], [0, 1.4, BUS.z], [BUS.x, 1.4, BUS.z], [BUS.x, 1.4, cell[2]], cell]
+    : [core, [0, 1.4, core[2]], [0, 1.4, 2], [cell[0], 1.4, 2], cell];
+  return micro.to === "memory" ? out : out.reverse();
 }
 
 function along(points: Vec[], progress: number): Vec {
@@ -156,14 +177,14 @@ const moving = (view: View) => view.micro && view.micro.from !== view.micro.to &
 /** A value is not there until it has arrived. */
 const shown = (view: View) => (view.micro && (view.progress ?? 1) < 1 ? view.micro.before : view.state);
 
-export function labels(view: View): Label[] {
+export function labels(view: View, wide = false): Label[] {
   const { level } = view;
   const column = view.column ?? 0;
   const state = shown(view);
   const out: Label[] = [];
   if (level === "board") {
     out.push({ id: "cpu", text: "CPU", sub: "does the work", at: [DIE.x, 2, DIE.z], tone: "control" });
-    out.push({ id: "ram", text: "Memory", sub: "holds numbers", at: [0, 1.5, 11], tone: "data" });
+    out.push({ id: "ram", text: "Memory", sub: "holds numbers", at: wide ? [16.9, 1.5, -9] : [0, 1.5, 11], tone: "data" });
   }
   if (level === "core") {
     const values: Record<Exclude<Part, "memory">, [string, string?, Label["tone"]?]> = {
@@ -179,7 +200,7 @@ export function labels(view: View): Label[] {
       if (known(view, part)) out.push({ id: part, text, sub, tone, at: [PARTS[part].x, 1, PARTS[part].z] });
     }
     state.memory.forEach((value, n) => {
-      const { x, z } = cellAt(n);
+      const { x, z } = cellAt(n, wide);
       // The program is whatever comes before the first empty byte, plus that HALT.
       const code = n <= state.memory.indexOf(0);
       out.push({
@@ -196,7 +217,7 @@ export function labels(view: View): Label[] {
         id: "token",
         text: kind === "instruction" ? binary(value!) : String(value),
         tone: kind === "address" ? "instruction" : kind,
-        at: along(route(view.micro!), view.progress ?? 1),
+        at: along(route(view.micro!, wide), view.progress ?? 1),
       });
     }
   }
@@ -249,23 +270,23 @@ export function labels(view: View): Label[] {
       [-13.5, -4.5].forEach((z, j) => out.push({ id: `core${i}${j}`, text: `Core ${i * 2 + j + 1}`, sub: "own cache", at: [x, 2, z], tone: "control" })),
     );
     out.push({ id: "shared", text: "Shared cache", at: [0, 2, -9], tone: "data" });
-    out.push({ id: "far", text: "Memory", sub: "far away", at: [0, 1.5, 9], tone: "quiet" });
+    out.push({ id: "far", text: "Memory", sub: "far away", at: wide ? [16.9, 1.5, -9] : [0, 1.5, 9], tone: "quiet" });
   }
   return out;
 }
 
-function Board({ view }: { view: View }) {
+function Board({ view, wide }: { view: View; wide: boolean }) {
   const { level, micro } = view;
   const state = shown(view);
   const inside = level !== "board";
   const deep = level === "adder" || level === "transistor";
   const lit = (part: Place) => micro && (micro.from === part || micro.to === part);
-  const path = micro && micro.from !== micro.to ? route(micro) : null;
+  const path = micro && micro.from !== micro.to ? route(micro, wide) : null;
   const token = path && moving(view) ? along(path, view.progress ?? 1) : null;
   const tone = micro ? COLOR[micro.kind] : COLOR.data;
   return (
     <>
-      <Block at={[0, -0.9, 0]} size={[24, 0.6, 42]} color="#15171d" />
+      <Block at={wide ? [6.6, -0.9, -9] : [0, -0.9, 0]} size={wide ? [37, 0.6, 24] : [24, 0.6, 42]} color="#15171d" />
       {/* The processor's package and the silicon in it. */}
       <Block at={[DIE.x, -0.3, DIE.z]} size={[19.6, 0.6, 19.6]} color="#1d2029" />
       <Block at={[DIE.x, 0.1, DIE.z]} size={[18, 0.2, 18]} color="#242833" />
@@ -273,7 +294,13 @@ function Board({ view }: { view: View }) {
         <>
           <Block at={[DIE.x, 0.9, DIE.z]} size={[18.4, 1.4, 18.4]} color="#8d929e" />
           {Array.from({ length: 12 }, (_, i) => (
-            <Block key={i} at={[-8.8 + i * 1.6, -0.35, DIE.z + 10.3]} size={[0.5, 0.25, 1.2]} color="#c8a45a" />
+            // The pins face the memory.
+            <Block
+              key={i}
+              at={wide ? [10.3, -0.35, DIE.z - 8.8 + i * 1.6] : [-8.8 + i * 1.6, -0.35, DIE.z + 10.3]}
+              size={wide ? [1.2, 0.25, 0.5] : [0.5, 0.25, 1.2]}
+              color="#c8a45a"
+            />
           ))}
         </>
       )}
@@ -301,7 +328,7 @@ function Board({ view }: { view: View }) {
                 <Wire
                   key={part}
                   from={[PARTS.control.x, 0.86, PARTS.control.z]}
-                  to={part === "memory" ? [-8.6, 0.86, 3] : [PARTS[part].x - PARTS[part].w / 2 + 0.4, 0.86, PARTS[part].z]}
+                  to={part === "memory" ? (wide ? [9.4, 0.86, BUS.z] : [-8.6, 0.86, 3]) : [PARTS[part].x - PARTS[part].w / 2 + 0.4, 0.86, PARTS[part].z]}
                   color={COLOR.control}
                   width={0.16}
                 />
@@ -312,20 +339,21 @@ function Board({ view }: { view: View }) {
       {/* Memory is outside the processor, joined by the bus. */}
       {known(view, "memory") && (
         <>
-          <Block at={[0, -0.25, 10.3]} size={[19.6, 0.5, 14.6]} color="#1b2a24" />
-          <Block at={[0, -0.1, 1.6]} size={[1.4, 0.2, 3.6]} color="#5a5f6b" />
+          <Block at={wide ? [16.9, -0.25, -9] : [0, -0.25, 10.3]} size={wide ? [10.2, 0.5, 19.9] : [19.6, 0.5, 14.6]} color="#1b2a24" />
+          <Block at={wide ? [10.8, -0.1, BUS.z] : [0, -0.1, 1.6]} size={wide ? [2.2, 0.2, 1.4] : [1.4, 0.2, 3.6]} color="#5a5f6b" />
           {state.memory.map((_, n) => {
-            const { x, z } = cellAt(n);
+            const { x, z } = cellAt(n, wide);
+            const [w, d] = cellSize(wide);
             const busy = micro?.address === n;
             return (
-              <Block key={n} at={[x, 0.3, z]} size={[4.1, 0.6, 2.9]} color={busy ? "#5a4a30" : RAISED} glow={busy ? 0.3 : 0} />
+              <Block key={n} at={[x, 0.3, z]} size={[w, 0.6, d]} color={busy ? "#5a4a30" : RAISED} glow={busy ? 0.3 : 0} />
             );
           })}
         </>
       )}
       {level === "core" && path && moving(view) &&
         path.slice(1).map((end, i) => <Wire key={i} from={path[i]} to={end} color={tone} width={0.18} />)}
-      {level === "core" && token && <Block at={[token[0], token[1] + 0.25, token[2]]} size={[3.4, 0.4, 1.5]} color={tone} glow={0.8} />}
+      {level === "core" && token && <Block at={[token[0], token[1] + 0.25, token[2]]} size={[3.4, 0.4, wide ? 1.2 : 1.5]} color={tone} glow={0.8} />}
     </>
   );
 }
@@ -470,10 +498,11 @@ function Modern({ focus }: { focus: View["focus"] }) {
 /* ---------- Camera and text ---------- */
 
 /** Flies to the current level's shot and keeps the page text on its objects. */
-function Camera({ view, overlay, list }: { view: View; overlay: RefObject<Map<string, HTMLElement>>; list: Label[] }) {
+function Camera({ view, wide, overlay, list }: { view: View; wide: boolean; overlay: RefObject<Map<string, HTMLElement>>; list: Label[] }) {
   const { camera, size, invalidate } = useThree();
   const now = useRef<number[] | null>(null);
-  const shot = SHOTS[view.focus === "memory" || view.focus === "pipeline" ? view.focus : view.level];
+  const key = view.focus === "memory" || view.focus === "pipeline" ? view.focus : view.level;
+  const shot = (wide && WIDE_SHOTS[key]) || SHOTS[key];
   const centre = shot.centre(view.column ?? 0);
   useEffect(() => invalidate());
 
@@ -515,26 +544,37 @@ function Camera({ view, overlay, list }: { view: View; overlay: RefObject<Map<st
 
 export default function Scene({ view, onSelectByte }: { view: View; onSelectByte?: (address: number) => void }) {
   const overlay = useRef(new Map<string, HTMLElement>());
-  const list = labels(view);
+  const world = useRef<HTMLDivElement>(null);
+  const [wide, setWide] = useState(false);
+  useLayoutEffect(() => {
+    const box = world.current!;
+    const measure = () => setWide(box.clientWidth > box.clientHeight * 1.15);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, []);
+  const list = labels(view, wide);
   const deep = view.level === "adder" || view.level === "transistor";
   return (
-    <div className={styles.world}>
+    <div className={styles.world} ref={world} data-wide={wide}>
       <Canvas flat dpr={[1, 2]} frameloop="demand" camera={{ fov: 30 }}>
         <color attach="background" args={["#0d0e12"]} />
         <hemisphereLight args={["#e8e4ff", "#0d0e12", 1.25]} />
         <directionalLight position={[-14, 22, 6]} intensity={1.9} />
-        <Camera view={view} overlay={overlay} list={list} />
-        <Board view={view} />
+        <Camera view={view} wide={wide} overlay={overlay} list={list} />
+        <Board view={view} wide={wide} />
         {(view.level === "alu" || deep) && <Adder view={view} />}
         {deep && <Gates view={view} />}
         {view.level === "transistor" && <Transistors view={view} />}
         {view.level === "modern" && <Modern focus={view.focus} />}
         {view.level === "core" && onSelectByte &&
           view.state.memory.map((_, n) => {
-            const { x, z } = cellAt(n);
+            const { x, z } = cellAt(n, wide);
+            const [w, d] = cellSize(wide);
             return (
               <mesh key={n} position={[x, 0.7, z]} onClick={(e) => e.delta < 6 && onSelectByte(n)} visible={false}>
-                <boxGeometry args={[4.1, 0.6, 2.9]} />
+                <boxGeometry args={[w, 0.6, d]} />
               </mesh>
             );
           })}
