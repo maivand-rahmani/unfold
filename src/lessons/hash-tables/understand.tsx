@@ -11,7 +11,7 @@ const code = `const place = (keys, size) => {
   return Math.max(...buckets.map((chain) => chain.length));
 };
 console.log(place([3, 7, 11, 4], 4)); // → 3
-console.log(place([3, 7, 11, 4], 5)); // → 2`;
+console.log(place([3, 7, 11, 4], 5)); // → 1`;
 
 export function Understand() {
   return (

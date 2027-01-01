@@ -1,9 +1,7 @@
 /** The technical explanation, kept apart from the model so it can be translated. */
-const diagram = `x ──×w──┐
-        ├─(−1)─ ReLU ─ A ─┐
-y ──×1──┘                 A − B ─ sigmoid
-x ──×−1─┬──────  ReLU ─ B ─┘
-y ──×1──┘`;
+const diagram = `x, y ─▶ A = relu(x·w + y − 1) ┐
+x, y ─▶ B = relu(y − x)       ┤
+      sigmoid(A − B) ◀────────┘`;
 
 const code = `const relu = (v) => Math.max(0, v);
 const sigmoid = (v) => 1 / (1 + Math.exp(-v));

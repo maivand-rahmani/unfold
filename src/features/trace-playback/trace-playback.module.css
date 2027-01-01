@@ -223,7 +223,10 @@
   }
 }
 .article figure {
-  margin-block: 14px;
+  margin: 14px 0;
+}
+.article p + p {
+  margin-top: 10px;
 }
 .article pre {
   overflow-x: auto;
@@ -238,4 +241,7 @@
 }
 .article ul {
   padding-inline-start: 18px;
+}
+.article figure pre {
+  font-size: clamp(10px, 2.7vw, 13px);
 }

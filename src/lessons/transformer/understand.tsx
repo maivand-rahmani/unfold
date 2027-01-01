@@ -1,8 +1,9 @@
 /** The technical explanation, kept apart from the model so it can be translated. */
-const diagram = `query ─┬─ · key(river) ─┐
-       ├─ · key(bank) ──┤ softmax → weights
-       └─ · key(water) ─┘      │
-     weights × values, added → output`;
+const diagram = `query · key(river) ┐
+query · key(bank)  ├─▶ softmax
+query · key(water) ┘      │
+              weights × values
+                  = output`;
 
 const code = `const keys = [[1, 0], [1, 1], [2, 0]];
 const query = [1, 1];

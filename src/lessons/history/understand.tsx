@@ -25,7 +25,7 @@ export function Understand() {
       <section>
         <h2>Smaller, then learned</h2>
         <p>Intel advertised the 4004 in 1971: a processor on one chip, with 2,250 transistors, doing up to 90,000 operations a second on four bits at a time.</p>
-        <p>By 2012 the change was in the software. AlexNet was not given rules for recognising pictures. Its weights were fitted to a large set of labelled examples.</p>
+        <p>By 2012 the change was in the software. The network now called AlexNet was not given rules for recognising pictures. It was trained on about 1.3 million labelled images in 1,000 classes, using graphics processors to do the arithmetic.</p>
       </section>
       <section>
         <h2>A stored program in five lines</h2>
@@ -41,6 +41,7 @@ export function Understand() {
         <ul>
           <li><a href="https://www.computerhistory.org/timeline/1948/">Computer History Museum: 1948 ↗</a></li>
           <li><a href="https://www.computerhistory.org/timeline/1971/">Computer History Museum: 1971 ↗</a></li>
+          <li><a href="https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html">Krizhevsky, Sutskever and Hinton: ImageNet classification with deep convolutional neural networks ↗</a></li>
           <li><a href="https://www.computerhistory.org/timeline/">Computer History Museum: timeline ↗</a></li>
         </ul>
       </section>

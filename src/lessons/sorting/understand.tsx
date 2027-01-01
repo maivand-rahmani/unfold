@@ -11,7 +11,7 @@ for (let end = 1; end < values.length; end++)
   for (let i = end; i > 0 && values[i - 1] > values[i]; i--, swaps++)
     [values[i - 1], values[i]] = [values[i], values[i - 1]];
 console.log(values.join(" ")); // → 1 2 3 4 5
-console.log(swaps); // → 6`;
+console.log(swaps); // → 7`;
 
 export function Understand() {
   return (
@@ -27,7 +27,7 @@ export function Understand() {
       </figure>
       <section>
         <h2>Counting the work</h2>
-        <p>A pair in the wrong order is an <strong>inversion</strong>. Each adjacent swap removes exactly one, so both methods make as many swaps as the input has inversions. The starting line above has 6.</p>
+        <p>A pair in the wrong order is an <strong>inversion</strong>. Each adjacent swap removes exactly one, so both methods make as many swaps as the input has inversions. The starting line above has 7.</p>
         <p>For insertion sort on n distinct values: sorted input costs n − 1 comparisons and no swaps. Random input averages about n²/4 of each. Reversed input costs about n²/2. Ten times more data can mean a hundred times more work.</p>
         <p>Neither method swaps equal values, so equal items keep their original order. That property is called <strong>stability</strong>.</p>
       </section>
