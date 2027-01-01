@@ -49,18 +49,23 @@ const boxOf = (plan: Plan, part: Part) =>
     ? cellBox(plan, Number(part.slice(4)))
     : plan.parts[part as keyof Plan["parts"]];
 
+/** Values leave a byte by the gutter beside it, so the wire never crosses other bytes. */
 function route(plan: Plan, from: Part, to: Part) {
-  const centre = (part: Part): [number, number] => {
-    const [x, y, w, h] = boxOf(plan, part);
-    return [x + w / 2, y + h / 2];
-  };
-  const a = centre(from);
-  const b = centre(to);
-  if (!from.startsWith("mem:") && !to.startsWith("mem:")) return [a, b];
   const { axis, at } = plan.lane;
-  return axis === "x"
-    ? [a, [at, a[1]], [at, b[1]], b]
-    : [a, [a[0], at], [b[0], at], b];
+  const { gap } = plan.memory;
+  const stub = (part: Part) => {
+    const [x, y, w, h] = boxOf(plan, part);
+    const centre = [x + w / 2, y + h / 2];
+    if (!part.startsWith("mem:")) return [centre];
+    const gutter =
+      axis === "x" ? [centre[0], y + h + gap / 2] : [x + w + gap / 2, centre[1]];
+    return [centre, gutter];
+  };
+  const a = stub(from);
+  const b = stub(to).reverse();
+  if (!from.startsWith("mem:") && !to.startsWith("mem:")) return [...a, ...b];
+  const onLane = ([x, y]: number[]) => (axis === "x" ? [at, y] : [x, at]);
+  return [...a, onLane(a.at(-1)!), onLane(b[0]), ...b];
 }
 
 function along(points: number[][], progress: number) {

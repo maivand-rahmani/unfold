@@ -115,7 +115,10 @@ export function Explore() {
         {feedback ||
           (endless
             ? `Still running after ${LIMIT} instructions. This program does not stop.`
-            : (step?.text ?? "Press Step, or pick a byte in memory and change it."))}
+            : (step?.text ??
+              (driving
+                ? "You decide each move. Choose what happens first."
+                : "Press Step, or pick a byte in memory and change it.")))}
       </p>
       {driving && next ? (
         <div className={styles.choices}>
