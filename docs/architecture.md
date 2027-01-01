@@ -6,7 +6,9 @@ Keep the initial codebase small, modular and easy to extend. The most important 
 
 The app uses Next.js App Router, React, TypeScript, and CSS. `src/content/catalog.ts` holds discovery metadata and curated lesson IDs. `src/app/lessons/[slug]/registry.ts` maps lesson IDs to their entry points. A new exhibit adds catalog metadata and a public entry point from its own `src/lessons/<slug>` directory.
 
-Database Indexing provides its own page, playback controls, visualization, and styles. Other current exhibitions use reusable trace playback from `src/shared/exhibition.tsx` and supply their own computational or editorial frames. Lesson models keep their inputs and outputs independent of the UI.
+Home is composed in `src/views/home.tsx` from two widgets. `src/widgets/living-sculpture` draws the entrance artwork on a 2D canvas as a pure function of time (`draw.ts`), with React handling only playback and labels. `src/widgets/exhibition-wall` holds the hang and one SVG cover per lesson (`covers.tsx`); a new lesson needs a cover there and a place in a room, or it will not appear on the wall.
+
+Database Indexing provides its own page, film, experiment, explanation, and styles. Other current exhibitions use reusable trace playback from `src/shared/exhibition.tsx` and supply their own computational or editorial frames. Lesson models keep their inputs and outputs independent of the UI.
 
 ## Technical options for future development
 

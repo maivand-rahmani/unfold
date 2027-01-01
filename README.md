@@ -8,6 +8,8 @@ The product is an explorable collection of original lessons, not a conventional 
 
 Working domain: `unfold.maivand.dev` (proposed; no deployment or DNS change yet).
 
+Hosting config: `vercel.json` tells Vercel to build this as a Next.js app.
+
 ## Start here
 
 - [Product vision](docs/vision.md) — what we are building and the learning experience.
@@ -28,6 +30,8 @@ npm run dev
 ```
 
 Open the development server on port 3000. Home, Atlas, Journeys, Library, and Search share one catalog. Collection 01 includes all 15 exhibitions listed in the [collection guide](docs/collection.md). Each includes a guided Watch mode, an adjustable Explore mode, and a technical Understand section.
+
+The homepage opens with the Living Sculpture, a code-drawn artwork about finding one record among many, above the Exhibition Wall with a cover for every lesson. Database Indexing is the first lesson rebuilt as its own exhibition.
 
 Run `npm test` to check the computational models and `npm run build` for a production build. For desktop and mobile browser checks, install Playwright Chromium with `npx playwright install chromium`, then run `npm run test:e2e` after the build. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to use an installed Chromium binary.
 
