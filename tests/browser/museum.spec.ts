@@ -155,3 +155,55 @@ test("the CPU runs, is edited and takes a learner's move", async ({ page }) => {
   await page.getByRole("button", { name: "PC sends an address to memory" }).click();
   await expect(page.getByRole("status")).toContainText("program counter holds 0");
 });
+
+test("the Atlas zooms, pans by drag and keyboard, and keeps the chosen place", async ({
+  page,
+}) => {
+  await page.goto("/atlas");
+  const atlas = page.getByRole("region", { name: "Atlas of computer science" });
+  const map = atlas.locator("svg").first();
+  const view = () => map.locator("g").first().getAttribute("transform");
+  await expect(atlas).toHaveAttribute("data-level", /far|mid/);
+  const start = await view();
+  await page.getByRole("button", { name: "Zoom in" }).click();
+  expect(await view()).not.toBe(start);
+  const zoomed = await view();
+  await map.focus();
+  await page.keyboard.press("ArrowRight");
+  expect(await view()).not.toBe(zoomed);
+  const panned = await view();
+  const box = (await map.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 - 120, box.y + box.height / 2 + 60, { steps: 5 });
+  await page.mouse.up();
+  expect(await view()).not.toBe(panned);
+  await page.getByLabel("Travel to").selectOption("git");
+  await expect(page).toHaveURL(/at=git/);
+  await page.reload();
+  await expect(page.getByRole("complementary", { name: "Chosen place" })).toContainText(
+    "Git: A Time Machine",
+  );
+  await expect(atlas).toHaveAttribute("data-level", /mid|near/);
+});
+
+test("the Atlas goes from a territory to an exhibition to an idea and back", async ({
+  page,
+}) => {
+  await page.goto("/atlas");
+  const card = page.getByRole("complementary", { name: "Chosen place" });
+  const trail = page.getByRole("navigation", { name: "Where you are on the map" });
+  await page.getByRole("button", { name: "Territory: Structures" }).click();
+  await expect(card).toContainText("Ways to arrange information");
+  await card.getByRole("button", { name: "Trees", exact: true }).click();
+  await expect(card).toContainText("It is used in");
+  await expect(page).toHaveURL(/at=trees/);
+  await page.getByLabel("Travel to").focus();
+  await page.getByRole("button", { name: "Zoom in" }).click();
+  await page.getByRole("button", { name: "Idea: Traversal" }).press("Enter");
+  await expect(card).toContainText("An idea in Structures");
+  await trail.getByRole("button", { name: "Structures" }).click();
+  await expect(page).toHaveURL(/land=Structures/);
+  await trail.getByRole("button", { name: "All computing" }).click();
+  await expect(card).toHaveCount(0);
+});

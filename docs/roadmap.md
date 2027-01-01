@@ -16,9 +16,9 @@ The prototype from `codex/unfold-first-pass` supplies the App Router routes, a c
 - **Exhibition Wall (section 3).** All 15 lessons hang in four rooms, each with its own drawn cover. Database Indexing is featured.
 - **Database Indexing (section 7).** A first flagship pass: a nine-shot film, path prediction, real page splits and a sourced explanation. Its row labels are very small in the opening shot on a phone.
 
-- **Discovery pages (sections 4 and 5).** The Atlas is a chart of five territories whose connections each say why. The Library shows the wall's covers on shelves, with a compact Index; filters stay in the address and survive a visit to an exhibition. Journeys has four questions, each with its own cover and a reason for every stop. Search lists ideas, exhibitions and Journeys, over an alphabetical index.
+- **Discovery pages (sections 4 and 5).** The Atlas is a 2D world of five territories that pans and zooms, going from territory to exhibition to idea, with connections that each say why. The Library shows the wall's covers on shelves, with a compact Index; filters stay in the address and survive a visit to an exhibition. Journeys has four questions, each with its own cover and a reason for every stop. Search lists ideas, exhibitions and Journeys, over an alphabetical index.
 
-Still open: independent exhibitions for the other 14 lessons, which share one cell-based view; reusable authoring tools drawn from a second flagship (section 6); and other languages (section 9). The Atlas has no zoom from domain to concept yet.
+Still open: independent exhibitions for the other 14 lessons, which share one cell-based view; reusable authoring tools drawn from a second flagship (section 6); and other languages (section 9).
 
 ## 1. Build the foundation through a real visitor journey
 

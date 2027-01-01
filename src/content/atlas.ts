@@ -1,35 +1,53 @@
 /**
- * The map behind the Atlas. Positions are percentages of the chart, with a
- * second set for tall screens. Every link reads "from, because, to".
+ * The world behind the Atlas, in map units (2400 × 1600). Every link reads
+ * "from, because, to".
  */
-export type Point = readonly [number, number];
+export const WORLD = { width: 2400, height: 1600 };
 
 export const territories = [
-  { name: "Origins", color: "#8a5a2b", label: [10, 9], tall: [27, 2.5] },
-  { name: "The machine", color: "#2f6468", label: [24, 35], tall: [50, 14.5] },
-  { name: "Structures", color: "#7a3d6a", label: [64, 13], tall: [50, 39.5] },
-  { name: "Across the distance", color: "#33568f", label: [55, 71], tall: [50, 69] },
-  { name: "Intelligence", color: "#a23f2a", label: [88, 62], tall: [50, 88.5] },
+  { name: "Origins", tint: "#e9c98f", ink: "#7a4f1d", label: [330, 175], about: "How calculating machines came to be." },
+  { name: "The machine", tint: "#bfdccb", ink: "#1f5a50", label: [515, 590], about: "What happens between a line of code and the hardware." },
+  { name: "Structures", tint: "#e8c6d2", ink: "#74294f", label: [1420, 190], about: "Ways to arrange information so it can be found again." },
+  { name: "Across the distance", tint: "#c3d3ee", ink: "#274a86", label: [1395, 1465], about: "Work and history spread across many places." },
+  { name: "Intelligence", tint: "#f1bfa8", ink: "#8f2f17", label: [2120, 865], about: "Machines that learn from data." },
 ] as const;
 
 type Territory = (typeof territories)[number]["name"];
 
-export const places: Record<string, { in: Territory; at: Point; tall: Point }> = {
-  history: { in: "Origins", at: [10, 17], tall: [27, 7] },
-  cpu: { in: "The machine", at: [14, 44], tall: [27, 19] },
-  memory: { in: "The machine", at: [33, 46], tall: [73, 23] },
-  programs: { in: "The machine", at: [12, 66], tall: [27, 28] },
-  "operating-systems": { in: "The machine", at: [30, 80], tall: [73, 33] },
-  recursion: { in: "Structures", at: [47, 24], tall: [27, 44] },
-  sorting: { in: "Structures", at: [66, 22], tall: [73, 48] },
-  trees: { in: "Structures", at: [55, 42], tall: [27, 53] },
-  "hash-tables": { in: "Structures", at: [83, 30], tall: [73, 58] },
-  "database-indexing": { in: "Structures", at: [73, 50], tall: [27, 63] },
-  internet: { in: "Across the distance", at: [48, 88], tall: [27, 73.5] },
-  git: { in: "Across the distance", at: [56, 61], tall: [73, 78] },
-  "distributed-systems": { in: "Across the distance", at: [72, 81], tall: [27, 83] },
-  "neural-networks": { in: "Intelligence", at: [90, 70], tall: [73, 92.5] },
-  transformer: { in: "Intelligence", at: [90, 88], tall: [27, 96.5] },
+/** Landmasses as rough ellipses. The seed gives each its own coastline. */
+export const isles: {
+  in: Territory;
+  x: number;
+  y: number;
+  rx: number;
+  ry: number;
+  seed: number;
+}[] = [
+  { in: "Origins", x: 330, y: 300, rx: 225, ry: 190, seed: 3 },
+  { in: "The machine", x: 515, y: 905, rx: 385, ry: 400, seed: 11 },
+  { in: "Structures", x: 1420, y: 500, rx: 590, ry: 370, seed: 5 },
+  { in: "Across the distance", x: 1080, y: 1300, rx: 190, ry: 165, seed: 21 },
+  { in: "Across the distance", x: 1390, y: 1045, rx: 180, ry: 150, seed: 8 },
+  { in: "Across the distance", x: 1715, y: 1290, rx: 200, ry: 165, seed: 17 },
+  { in: "Intelligence", x: 2120, y: 1135, rx: 230, ry: 350, seed: 2 },
+];
+
+export const places: Record<string, { in: Territory; x: number; y: number }> = {
+  history: { in: "Origins", x: 330, y: 310 },
+  cpu: { in: "The machine", x: 420, y: 720 },
+  memory: { in: "The machine", x: 700, y: 820 },
+  programs: { in: "The machine", x: 330, y: 1020 },
+  "operating-systems": { in: "The machine", x: 640, y: 1130 },
+  recursion: { in: "Structures", x: 1080, y: 500 },
+  sorting: { in: "Structures", x: 1410, y: 290 },
+  trees: { in: "Structures", x: 1320, y: 610 },
+  "hash-tables": { in: "Structures", x: 1790, y: 380 },
+  "database-indexing": { in: "Structures", x: 1680, y: 660 },
+  internet: { in: "Across the distance", x: 1080, y: 1300 },
+  git: { in: "Across the distance", x: 1390, y: 1050 },
+  "distributed-systems": { in: "Across the distance", x: 1715, y: 1290 },
+  "neural-networks": { in: "Intelligence", x: 2120, y: 990 },
+  transformer: { in: "Intelligence", x: 2130, y: 1300 },
 };
 
 export const links = [
