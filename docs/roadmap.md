@@ -4,15 +4,15 @@ Unfold is a digital museum of computer science. Visitors should remember both th
 
 **Start with the museum entrance and the architecture it needs.** Give the Living Sculpture, editorial composition and transition into a real exhibition a focused implementation pass. Then develop Database Indexing as the first flagship. A working route establishes access. A finished exhibition also needs original art direction, a meaningful experiment and a trustworthy explanation.
 
-Work can overlap. Use the phases below to choose a coherent piece of work and pursue it in depth. Keep planning and repeated checks short so the time saved goes into building, viewing and refining the experience.
+The phases say what has to be built. Their order can change; what each one asks for cannot be dropped without the owner's agreement. Work can overlap. Use the phases below to choose a coherent piece of work and pursue it in depth. Keep planning and repeated checks short so the time saved goes into building, viewing and refining the experience.
 
 ## Where things stand
 
-This describes the `claude/project-thread-hpuhyq` branch. `main` holds only documentation until that work is merged.
+This section records what is built. It is a status report: it never changes what the sections below ask for. `main` holds only documentation until the work is merged.
 
 The prototype from `codex/unfold-first-pass` supplies the App Router routes, a common catalog, lazy lesson entries, three Journeys and all 15 topics. On top of it:
 
-- **Entrance (section 3).** The Living Sculpture is a 2D canvas piece: 128 records are scanned, sorted into a ring, indexed as a binary tree and searched in seven halvings. Visitors can pick a record, step through the stages and see a still version with reduced motion.
+- **Entrance (section 3).** The Living Sculpture is a 2D canvas piece: 128 records are scanned, sorted into a ring, indexed as a binary tree and searched in seven halvings. Visitors can pick a record, step through the stages and see a still version with reduced motion. It does not yet have the light, material and camera work that section 3 and [platform design](platform-design.md) ask for.
 - **Exhibition Wall (section 3).** All 15 lessons hang in four rooms, each with its own drawn cover. Database Indexing is featured.
 - **Database Indexing (section 7).** A first flagship pass: a nine-shot film, path prediction, real page splits and a sourced explanation. Its row labels are very small in the opening shot on a phone.
 - **Inside a CPU (section 8).** Its own design: a 16-byte teaching machine in 3D, where every byte is eight pins that are up for 1 and down for 0, so the instruction and the number are visibly the same thing. A flat diagram remains for those who prefer it or whose browser cannot draw 3D. Watch speeds up the clock on a real program, Explore lets visitors rewrite bytes or act as the control unit, and Understand says what real processors do differently. Awaiting review before other lessons start.
@@ -36,11 +36,9 @@ Look at the rendered pages on desktop and a phone. Check what draws the eye firs
 
 ## 3. Direct the entrance as a signature work
 
-**The Living Sculpture** is a code-driven artwork with a reason behind each transformation. The current one shows why order and an index make a record findable. Keep individual elements recognizable through the movement, and keep each stage legible on a phone and still readable without motion.
+Build **The Living Sculpture** as a code-driven spatial artwork. One possible sequence follows a single set of elements as they form an ordered memory grid, branch into a tree, then become a network. Keep individual elements recognizable through the transformation. Compose the camera, light, materials, movement and pauses so each structure becomes legible. Three.js and React Three Fiber are natural starting points for this work.
 
-Further passes can deepen the material, light and camera work. Three.js and React Three Fiber are options if a spatial version earns its weight.
-
-Keep the relationship between the sculpture, headline, entry into the Atlas and **The Exhibition Wall** intact: varied scale, original covers, a direct path in for touch users and an exhibit that can be entered at once.
+Design the relationship between the sculpture, headline and entry into the Atlas. Continue into **The Exhibition Wall** with deliberately varied scale and original covers. Give touch users a direct path in, and compose a strong still frame for reduced motion or limited graphics support. A visitor can enter an exhibit immediately, even while the artwork loads.
 
 ## 4. Turn the Atlas into a landscape of knowledge
 
