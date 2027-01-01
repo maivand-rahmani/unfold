@@ -32,13 +32,19 @@ export const ideas = lessons
 
 export function search(query: string) {
   const matches = matcher(query);
+  const exhibitions = lessons.filter((lesson) =>
+    matches(lesson.title, lesson.summary, lesson.domain, ...lesson.concepts),
+  );
+  const found = ideas.filter(({ name }) => matches(name, also[name] ?? ""));
+  const reached = new Set(exhibitions.map((lesson) => lesson.slug));
   return {
-    ideas: ideas.filter(({ name }) => matches(name, also[name] ?? "")),
-    exhibitions: lessons.filter((lesson) =>
-      matches(lesson.title, lesson.summary, lesson.domain, ...lesson.concepts),
-    ),
-    journeys: journeys.filter((journey) =>
-      matches(journey.title, journey.question, journey.intro),
+    ideas: found,
+    exhibitions,
+    // A journey is related when its own words match or it passes a match.
+    journeys: journeys.filter(
+      (journey) =>
+        matches(journey.title, journey.question, journey.intro) ||
+        journey.lessons.some((slug) => reached.has(slug)),
     ),
   };
 }

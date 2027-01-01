@@ -41,10 +41,18 @@ export function Search({ initialQuery }: { initialQuery: string }) {
             <section>
               <h2>Ideas</h2>
               {results.ideas.map(({ name, lesson }) => (
-                <Link key={`${name}-${lesson.slug}`} href={lessonHref(lesson.slug)}>
-                  <strong>{name}</strong>
-                  <span>in {lesson.title}</span>
-                </Link>
+                <div key={`${name}-${lesson.slug}`} className={styles.idea}>
+                  <Link href={lessonHref(lesson.slug)}>
+                    <strong>{name}</strong>
+                    <span>in {lesson.title}</span>
+                  </Link>
+                  <Link
+                    href={`/atlas?at=${lesson.slug}&idea=${encodeURIComponent(name)}`}
+                    aria-label={`${name} on the map`}
+                  >
+                    On the map
+                  </Link>
+                </div>
               ))}
             </section>
           )}

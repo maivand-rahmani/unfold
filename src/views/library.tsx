@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, type CSSProperties } from "react";
 import { lessons, lessonHref } from "@/content/catalog";
 import { covers, proportions } from "@/widgets/exhibition-wall/covers";
 import styles from "./library.module.css";
@@ -49,16 +49,21 @@ export function Library({
     }
     window.history.replaceState(null, "", `/library?${params}`);
   };
-  const entries = lessons
-    .map((lesson, n) => ({ ...lesson, number: String(n + 1).padStart(2, "0") }))
-    .filter((lesson) => !domain || lesson.domain === domain);
+  // A lesson keeps its address whatever the filter, like a value in memory.
+  const all = lessons.map((lesson, n) => ({
+    ...lesson,
+    address: `0x${n.toString(16).toUpperCase().padStart(2, "0")}`,
+  }));
+  const held = (lesson: { domain: string }) => !domain || lesson.domain === domain;
+  const entries = all.filter(held);
 
   return (
     <section className={styles.library}>
       <header className={styles.head}>
         <h1>Library</h1>
         <p>
-          {entries.length} of {lessons.length} volumes in Collection 01
+          Collection 01, laid out like memory. {entries.length} of {lessons.length}{" "}
+          addresses in use.
         </p>
       </header>
       <div className={styles.controls}>
@@ -88,35 +93,44 @@ export function Library({
         </div>
       </div>
       {view === "Gallery" ? (
-        <ul className={styles.shelf}>
-          {entries.map((lesson) => {
+        <ul className={styles.memory}>
+          {all.map((lesson) => {
             const Cover = covers[lesson.slug];
+            const ratio = proportions[lesson.slug];
             return (
-              <li key={lesson.slug} data-wide={proportions[lesson.slug] > 2}>
-                <Link href={lessonHref(lesson.slug)}>
-                  <span
-                    className={styles.volume}
-                    style={{ aspectRatio: proportions[lesson.slug] }}
-                  >
-                    <Cover />
-                  </span>
-                  <span className={styles.spine}>
-                    <small>
-                      {lesson.number} · {lesson.domain}
-                    </small>
+              <li key={lesson.slug} style={{ "--ratio": ratio } as CSSProperties}>
+                {held(lesson) ? (
+                  <Link href={lessonHref(lesson.slug)}>
+                    <span className={styles.tag}>
+                      <code>{lesson.address}</code> {lesson.domain}
+                    </span>
+                    <span className={styles.block}>
+                      <Cover />
+                    </span>
                     <strong>{lesson.title}</strong>
-                  </span>
-                </Link>
+                  </Link>
+                ) : (
+                  // Filtering frees a block and leaves the others where they were.
+                  <div aria-hidden="true">
+                    <span className={styles.tag}>
+                      <code>{lesson.address}</code>
+                    </span>
+                    <span className={`${styles.block} ${styles.free}`}>free</span>
+                  </div>
+                )}
               </li>
             );
           })}
+          <li className={styles.rest} aria-hidden="true">
+            <span className={`${styles.block} ${styles.free}`}>unallocated</span>
+          </li>
         </ul>
       ) : (
         <ol className={styles.catalogue}>
           {entries.map((lesson) => (
             <li key={lesson.slug}>
               <Link href={lessonHref(lesson.slug)}>
-                <span>{lesson.number}</span>
+                <code>{lesson.address}</code>
                 <strong>{lesson.title}</strong>
                 <span>{lesson.domain}</span>
                 <span>{lesson.concepts.join(", ")}</span>

@@ -1,7 +1,7 @@
-/* A reading room: volumes face out on shelves, or sit in a card catalogue. */
+/* The collection as an address space: a memory map, or its symbol table. */
 .library {
-  background: #e9e0cc;
-  color: #2a2117;
+  background: #101614;
+  color: #eef3ea;
   padding: 44px clamp(20px, 5vw, 78px) 80px;
   min-height: 80vh;
 }
@@ -11,7 +11,7 @@
   justify-content: space-between;
   align-items: end;
   gap: 12px;
-  border-bottom: 6px solid #2a2117;
+  border-bottom: 6px solid #eef3ea;
   padding-bottom: 14px;
 }
 .head h1 {
@@ -29,80 +29,96 @@
   min-height: 44px;
   padding: 0 18px;
   background: transparent;
-  border: 1px solid #2a211766;
+  border: 1px solid #7be0c366;
+}
+.controls button,
+.controls select {
+  color: inherit;
+}
+.controls option {
+  color: #101614;
 }
 .controls button[aria-pressed="true"] {
-  background: #2a2117;
-  color: #f4eddc;
+  background: #7be0c3;
+  color: #101614;
 }
 .controls > div:last-child {
   display: flex;
   align-items: center;
   gap: 10px;
 }
-.shelf {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(210px, 44%), 1fr));
+/* Blocks of different widths fill each row completely, without cropping. */
+.memory {
+  --row: 230px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px 6px;
   list-style: none;
   padding: 0;
   margin: 0;
-  row-gap: 44px;
 }
-.shelf li {
-  /* Volumes of different shapes stand on one continuous board per row. */
-  padding: 0 clamp(8px, 1.6vw, 22px);
+.memory li {
+  flex: var(--ratio) 1 calc(var(--ratio) * var(--row));
+  max-width: calc(var(--ratio) * var(--row) * 1.5);
+  min-width: 0;
 }
-.shelf li[data-wide="true"] {
-  grid-column: span 2;
+.memory li.rest {
+  flex: 8 1 120px;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  padding-top: 25px;
 }
-.shelf li {
-  display: grid;
-  grid-row: span 2;
-  grid-template-rows: subgrid;
-  row-gap: 0;
+.rest .block {
+  flex: 1;
+  min-height: 90px;
 }
-.shelf a {
-  display: grid;
-  grid-row: span 2;
-  grid-template-rows: subgrid;
+.memory a,
+.memory li > div {
+  display: flex;
+  flex-direction: column;
 }
-.volume {
-  align-self: end;
-  width: 100%;
-  border-radius: 2px 6px 6px 2px;
+.tag {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  height: 25px;
   overflow: hidden;
-  box-shadow:
-    inset 7px 0 #00000030,
-    10px 12px 22px -12px #2a2117cc;
-  position: relative;
-  transition: transform 0.25s ease;
+  white-space: nowrap;
+  border-left: 2px solid currentColor;
+  padding-left: 7px;
+  font-size: 11px;
+  color: #7be0c3;
 }
-.volume:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  box-shadow: inset 9px 0 #00000033;
+.block {
+  display: block;
+  aspect-ratio: var(--ratio);
+  transition: transform 0.2s ease;
 }
-.volume svg {
+.block svg {
   display: block;
   width: 100%;
   height: 100%;
 }
-.shelf a:hover .volume,
-.shelf a:focus-visible .volume {
-  transform: translateY(-8px) rotate(-1deg);
+.free {
+  display: grid;
+  place-items: center;
+  border: 1px dashed #7be0c366;
+  background: repeating-linear-gradient(45deg, transparent 0 9px, #7be0c31f 9px 10px);
+  font: 12px ui-monospace, monospace;
+  color: #7be0c3;
 }
-.shelf small {
-  border-top: 5px solid #8a6a45;
-  margin: 0 calc(-1 * clamp(8px, 1.6vw, 22px));
-  padding: 10px clamp(8px, 1.6vw, 22px) 2px;
-  display: block;
-  font-size: 11px;
-  color: #6b5a45;
+.rest .block {
+  aspect-ratio: auto;
 }
-.shelf strong {
-  display: block;
-  font: 400 25px / 1.08 var(--serif);
+.memory a:hover .block,
+.memory a:focus-visible .block {
+  transform: translateY(-6px);
+  box-shadow: 0 0 0 3px #7be0c3;
+}
+.memory strong {
+  margin-top: 8px;
+  font: 400 22px / 1.1 var(--serif);
 }
 .catalogue {
   list-style: none;
@@ -111,22 +127,25 @@
 }
 .catalogue a {
   display: grid;
-  grid-template-columns: 3em minmax(0, 2fr) minmax(0, 1.2fr) minmax(0, 2fr);
+  grid-template-columns: 4em minmax(0, 2fr) minmax(0, 1.2fr) minmax(0, 2fr);
   gap: 6px 18px;
   align-items: baseline;
   padding: 13px 4px;
-  border-bottom: 1px solid #2a211740;
+  border-bottom: 1px solid #7be0c333;
   font-size: 13px;
 }
 .catalogue a:hover {
-  background: #f4eddc;
+  background: #1c2724;
 }
 .catalogue strong {
   font: 400 24px / 1.1 var(--serif);
 }
 @media (max-width: 680px) {
+  .memory {
+    --row: 150px;
+  }
   .catalogue a {
-    grid-template-columns: 3em minmax(0, 1fr);
+    grid-template-columns: 4em minmax(0, 1fr);
   }
   .catalogue a span:nth-child(n + 3) {
     grid-column: 2;

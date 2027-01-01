@@ -106,6 +106,22 @@
   font: 400 clamp(28px, 3vw, 40px) / 1.1 var(--serif);
   min-height: 44px;
 }
+/* Each stop shows a piece of its exhibition along the path. */
+.frame {
+  display: block;
+  height: 92px;
+  max-width: 100%;
+  margin: 6px 0 8px;
+  box-shadow: 0 12px 24px -12px #000;
+}
+.frame svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.route a {
+  display: block;
+}
 .route a:hover {
   text-decoration: underline;
   text-underline-offset: 5px;

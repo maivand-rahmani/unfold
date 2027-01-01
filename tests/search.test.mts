@@ -9,6 +9,10 @@ test("searching memory finds ideas that do not carry the word", () => {
   for (const name of ["Stack and heap", "Addresses", "Call stack"])
     assert.ok(names.includes(name), name);
   assert.deepEqual(search("  ").ideas, []);
+  assert.deepEqual(search("  ").journeys, []);
+  assert.ok(
+    search("trees").journeys.some((j) => j.slug === "architecture-of-information"),
+  );
 });
 
 test("the atlas and journeys only point at lessons that exist", () => {

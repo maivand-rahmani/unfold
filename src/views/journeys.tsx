@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { journeys, lessons, lessonHref } from "@/content/catalog";
+import { covers, proportions } from "@/widgets/exhibition-wall/covers";
 import styles from "./journeys.module.css";
 
 const count = (n: number) => Array.from({ length: n }, (_, i) => i);
@@ -78,15 +79,24 @@ export function Journeys() {
           <div className={styles.route}>
             <p>{journey.intro}</p>
             <ol>
-              {journey.stops.map(([slug, why]) => (
-                <li key={slug}>
-                  <span>{why}</span>
-                  <Link href={lessonHref(slug)}>
-                    {lessons.find((lesson) => lesson.slug === slug)!.title}{" "}
-                    <span aria-hidden="true">→</span>
-                  </Link>
-                </li>
-              ))}
+              {journey.stops.map(([slug, why]) => {
+                const Cover = covers[slug];
+                return (
+                  <li key={slug}>
+                    <span>{why}</span>
+                    <Link href={lessonHref(slug)}>
+                      <span
+                        className={styles.frame}
+                        style={{ aspectRatio: proportions[slug] }}
+                      >
+                        <Cover />
+                      </span>
+                      {lessons.find((lesson) => lesson.slug === slug)!.title}{" "}
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  </li>
+                );
+              })}
             </ol>
           </div>
         </article>

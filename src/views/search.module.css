@@ -38,6 +38,22 @@
   border-top: 1px solid var(--line);
   padding: 12px 0;
 }
+.idea {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+}
+.idea a:first-child {
+  flex: 1;
+  border: 0;
+}
+.idea a:last-child {
+  border: 0;
+  white-space: nowrap;
+  font-size: 13px;
+  text-decoration: underline;
+}
 .results a:hover strong {
   color: var(--rust);
 }
