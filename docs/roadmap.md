@@ -6,11 +6,17 @@ Unfold is a digital museum of computer science. Visitors should remember both th
 
 Work can overlap. Use the phases below to choose a coherent piece of work and pursue it in depth. Keep planning and repeated checks short so the time saved goes into building, viewing and refining the experience.
 
-## Where the prototype stands
+## Where things stand
 
-The initial `codex/unfold-first-pass` prototype established App Router routes, a common catalog, lazy lesson entries, three linked Journeys and access to all 15 topics. Database Indexing compares scans and tree lookups, including page reads, adjustable queries, table sizes and insertion. CPU and Sorting have working instructional models. The prototype reported passing production builds, model tests and desktop/mobile Chromium checks.
+This describes the `claude/project-thread-yr3kxh` branch. `main` holds only documentation until that work is merged.
 
-Preserve useful work. The three selectable canvas forms, domain filters, repeated cover motifs and shared cell-based exhibition view are starting points. The museum entrance, spatial Atlas, individually art-directed covers and independent exhibitions remain open design work. Treat this as a record of the prototype branch, not a claim about what is installed on every branch.
+The prototype from `codex/unfold-first-pass` supplies the App Router routes, a common catalog, lazy lesson entries, three Journeys and all 15 topics. On top of it:
+
+- **Entrance (section 3).** The Living Sculpture is a 2D canvas piece: 128 records are scanned, sorted into a ring, indexed as a binary tree and searched in seven halvings. Visitors can pick a record, step through the stages and see a still version with reduced motion.
+- **Exhibition Wall (section 3).** All 15 lessons hang in four rooms, each with its own drawn cover. Database Indexing is featured.
+- **Database Indexing (section 7).** A first flagship pass: a nine-shot film, path prediction, real page splits and a sourced explanation. Its row labels are very small in the opening shot on a phone.
+
+Still open: the spatial Atlas, the Library, Journeys and Search pages (the Library still uses the prototype's repeated cover motifs rather than the wall's covers), and independent exhibitions for the other 14 lessons, which share one cell-based view.
 
 ## 1. Build the foundation through a real visitor journey
 
@@ -28,9 +34,11 @@ Look at the rendered pages on desktop and a phone. Check what draws the eye firs
 
 ## 3. Direct the entrance as a signature work
 
-Build **The Living Sculpture** as a code-driven spatial artwork. One possible sequence follows a single set of elements as they form an ordered memory grid, branch into a tree, then become a network. Keep individual elements recognizable through the transformation. Compose the camera, light, materials, movement and pauses so each structure becomes legible. Three.js and React Three Fiber are natural starting points for this work.
+**The Living Sculpture** is a code-driven artwork with a reason behind each transformation. The current one shows why order and an index make a record findable. Keep individual elements recognizable through the movement, and keep each stage legible on a phone and still readable without motion.
 
-Design the relationship between the sculpture, headline and entry into the Atlas. Continue into **The Exhibition Wall** with deliberately varied scale and original covers. Give touch users a direct path in, and compose a strong still frame for reduced motion or limited graphics support. A visitor can enter an exhibit immediately, even while the artwork loads.
+Further passes can deepen the material, light and camera work. Three.js and React Three Fiber are options if a spatial version earns its weight.
+
+Keep the relationship between the sculpture, headline, entry into the Atlas and **The Exhibition Wall** intact: varied scale, original covers, a direct path in for touch users and an exhibit that can be entered at once.
 
 ## 4. Turn the Atlas into a landscape of knowledge
 
