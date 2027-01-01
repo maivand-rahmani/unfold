@@ -222,3 +222,20 @@
     flex-basis: 100%;
   }
 }
+.article figure {
+  margin-block: 14px;
+}
+.article pre {
+  overflow-x: auto;
+  padding: 14px;
+  border: 1px solid var(--rule);
+  font: 13px / 1.45 ui-monospace, Menlo, Consolas, monospace;
+}
+.article figcaption {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #5a5148;
+}
+.article ul {
+  padding-inline-start: 18px;
+}
