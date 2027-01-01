@@ -1,5 +1,13 @@
 import Link from "next/link";
-import { WORLD, isles, links, places, territories } from "@/content/atlas";
+import {
+  WORLD,
+  isles,
+  links,
+  places,
+  territories,
+  territoryOf,
+} from "@/content/atlas";
+import { lessons } from "@/content/catalog";
 import { coast, road } from "./atlas/geometry";
 import styles from "./home.module.css";
 
@@ -54,7 +62,11 @@ export function AtlasPreview() {
               cx={place.x}
               cy={place.y}
               r="24"
-              fill={land(place.in).ink}
+              fill={
+                territoryOf(
+                  lessons.find((lesson) => lesson.slug === slug)!.domain,
+                ).ink
+              }
               stroke="#efeae0"
               strokeWidth="8"
             />
