@@ -47,7 +47,7 @@ h3 {
 .skip {
   position: absolute;
   top: -100px;
-  left: 1rem;
+  inset-inline-start: 1rem;
   background: white;
   padding: 0.5rem;
   z-index: 5;
@@ -132,7 +132,7 @@ h3 {
   background: currentColor;
   transform: rotate(46deg);
   top: 11px;
-  left: 10px;
+  inset-inline-start: 10px;
 }
 .eyebrow {
   font-size: 10px;

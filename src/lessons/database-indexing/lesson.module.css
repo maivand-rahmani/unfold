@@ -155,7 +155,7 @@
 }
 .chapters i {
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: 17.5px;
   height: 5px;
   background: var(--mint);

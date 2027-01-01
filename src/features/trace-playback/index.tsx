@@ -4,7 +4,12 @@ import { useEffect, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import type { LessonMetadata } from "@/entities/lesson";
 import type { Exhibition, Frame } from "@/shared/lib/trace";
+import { fill, messagesFor } from "@/shared/config/messages";
+import { ModeTabs, type Mode } from "@/shared/ui/mode-tabs";
+import { ReturnLink } from "@/shared/ui/return-link";
 import styles from "./trace-playback.module.css";
+
+const t = messagesFor();
 
 function Scene({ frame, visual }: { frame: Frame; visual: string }) {
   return (
@@ -43,14 +48,14 @@ export function TracePlayer({
   exhibit: Exhibition;
   understand: ReactNode;
 }) {
-  const [mode, setMode] = useState("Watch");
+  const [mode, setMode] = useState<Mode>("watch");
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [inputs, setInputs] = useState(
     exhibit.controls.map((control) => control.initial),
   );
   const frames = exhibit.frames(
-    mode === "Watch"
+    mode === "watch"
       ? exhibit.controls.map((control) => control.initial)
       : inputs,
   );
@@ -71,34 +76,28 @@ export function TracePlayer({
       style={{ "--accent": lesson.color } as CSSProperties}
     >
       <header className={styles.header}>
-        <Link href="/library">← Unfold Library</Link>
+        <ReturnLink />
         <span>{lesson.domain}</span>
       </header>
       <div className={styles.body}>
         <h1>{lesson.title}</h1>
         <p className={styles.summary}>{lesson.summary}</p>
-        <nav className={styles.modes} aria-label="Learning modes">
-          {["Watch", "Explore", "Understand"].map((value) => (
-            <button
-              key={value}
-              aria-pressed={mode === value}
-              onClick={() => {
-                setMode(value);
-                setPlaying(false);
-                setStep(0);
-              }}
-            >
-              {value}
-            </button>
-          ))}
-        </nav>
-        {mode === "Understand" ? (
+        <ModeTabs
+          className={styles.modes}
+          mode={mode}
+          onChange={(value) => {
+            setMode(value);
+            setPlaying(false);
+            setStep(0);
+          }}
+        />
+        {mode === "understand" ? (
           <article className={styles.article}>
             {understand}
           </article>
         ) : (
           <>
-            {mode === "Explore" && (
+            {mode === "explore" && (
               <div className={styles.inputs}>
                 {exhibit.controls.map((control, index) => (
                   <label key={control.label}>
@@ -136,7 +135,7 @@ export function TracePlayer({
               <Scene frame={frame} visual={exhibit.visual} />
             </div>
             <div className={styles.player}>
-              {mode === "Watch" && (
+              {mode === "watch" && (
                 <button
                   onClick={() => {
                     if (!playing && current === frames.length - 1) setStep(0);
@@ -144,21 +143,21 @@ export function TracePlayer({
                   }}
                 >
                   {playing
-                    ? "Pause"
+                    ? t.pause
                     : current === frames.length - 1
-                      ? "Replay"
-                      : "Play"}
+                      ? t.replay
+                      : t.play}
                 </button>
               )}
               <button
                 disabled={current === 0}
                 onClick={() => setStep(current - 1)}
               >
-                Previous
+                {t.previous}
               </button>
               <label>
                 <span>
-                  Step {current + 1} of {frames.length}
+                  {fill(t.step, { n: current + 1, total: frames.length })}
                 </span>
                 <input
                   aria-label="Step"
@@ -173,13 +172,13 @@ export function TracePlayer({
                 disabled={current === frames.length - 1}
                 onClick={() => setStep(current + 1)}
               >
-                Next
+                {t.next}
               </button>
             </div>
           </>
         )}
         <aside className={styles.related}>
-          <span>In this exhibition</span>
+          <span>{t.inThisExhibition}</span>
           {lesson.concepts.map((concept) => (
             <Link
               key={concept}

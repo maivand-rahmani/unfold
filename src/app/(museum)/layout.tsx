@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import { messagesFor } from "@/shared/config/messages";
+import { PlaceTracker } from "@/widgets/place-tracker";
 import { MuseumNav, Wordmark } from "@/widgets/museum-nav";
 export default function MuseumLayout({
   children,
@@ -8,8 +11,11 @@ export default function MuseumLayout({
   return (
     <>
       <a className="skip" href="#main">
-        Skip to content
+        {messagesFor().skipToContent}
       </a>
+      <Suspense>
+        <PlaceTracker />
+      </Suspense>
       <MuseumNav />
       <main id="main">{children}</main>
       <footer className="museum-footer">

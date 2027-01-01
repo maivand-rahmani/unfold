@@ -12,15 +12,19 @@ The app uses Next.js App Router, React, TypeScript and CSS modules, with Three.j
 src/
   app/          routes; lesson-view.tsx opens a lesson through its lazy entry
   views/        Home, Atlas, Journeys, Library, Search
-  widgets/      museum navigation, Exhibition Wall, Living Sculpture
+  widgets/      museum navigation, place tracker, Exhibition Wall, Living Sculpture
   features/     search, trace playback
   entities/     lesson, journey and concept contracts
-  shared/       lib (trace frames), visual (cover drawing)
+  shared/       ui (mode tabs, return link), lib (trace frames, visit memory),
+                visual (cover drawing, element size), animation (frame loop),
+                config (locales, platform words)
   content/      catalog, Journeys, Atlas relationships, generated registration
   lessons/      one folder per exhibition, plus registry.json
 ```
 
-Layers are created when something needs them, so there is no `shared/animation` yet. Camera framing and labels stay inside the lessons that use them until a second one needs the same thing.
+Layers, slices and helpers are created when something needs them. Camera framing, labels and selection stay inside the lessons that use them until a second one needs the same thing. Leaving a lesson returns the visitor to the museum page and scroll position they came from.
+
+**Languages.** English is the only one written. Platform words are in `src/shared/config/messages.ts`, catalog entries accept `translations`, both fall back to English, the page direction follows the locale, and styles use logical properties. Home, Atlas and lesson text is not yet lifted out, and nothing selects a locale until there is a translation to show.
 
 **Adding a lesson** takes a folder in `src/lessons/<slug>` and one line in `src/lessons/registry.json`. The folder holds `metadata.ts` (the typed catalog entry, with difficulty, wall label and Atlas position), `cover.tsx` (cover, its proportion and its Atlas landmark) and `index.tsx` (the public entry), plus whatever else the lesson needs, normally `model.ts` and `understand.tsx`. `npm run register`, which runs before dev, build and test, writes the imports into `src/content/generated/`. Journeys, Atlas links and a place on the home page are curation and stay optional. Each lesson is downloaded only when it is opened.
 

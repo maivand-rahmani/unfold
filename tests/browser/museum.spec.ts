@@ -43,11 +43,14 @@ test("the museum connects Atlas, indexed search, gallery, journeys, and the flag
   await expect(page.getByText("Match found")).toBeVisible();
   await page.getByRole("button", { name: "Understand" }).click();
   await expect(page.getByText("CREATE UNIQUE INDEX", { exact: false })).toBeVisible();
-  await page.getByRole("link", { name: "Unfold Library" }).click();
+  // The way out leads back to where the visitor came in.
+  await page.getByRole("link", { name: "Journeys" }).click();
+  await expect(page).toHaveURL(/journeys/);
+  await page.getByRole("link", { name: "Library", exact: true }).click();
   await expect(
     page.getByRole("heading", { name: "Library", exact: true }),
   ).toBeVisible();
-  // The way back from an exhibition keeps the reader's filters.
+  // The Library keeps the reader's filters.
   await expect(page.getByLabel("Subject", { exact: true })).toHaveValue(
     "Databases",
   );
@@ -228,4 +231,41 @@ test("the Atlas goes from a territory to an exhibition to an idea and back", asy
   await expect(page).toHaveURL(/land=Structures/);
   await trail.getByRole("button", { name: "All computing" }).click();
   await expect(card).toHaveCount(0);
+});
+
+test("opening a lesson downloads no other lesson", async ({ page }) => {
+  const scripts: Promise<string>[] = [];
+  page.on("response", (response) => {
+    if (response.url().endsWith(".js")) scripts.push(response.text());
+  });
+  await page.goto("/lessons/trees", { waitUntil: "networkidle" });
+  const code = (await Promise.all(scripts)).join("");
+  for (const other of ["Modelled worst case", "Three moves, repeated", "Jacquard loom"])
+    expect(code).not.toContain(other);
+});
+
+test("leaving an exhibition returns to the same place in the museum", async ({ page }) => {
+  await page.goto("/atlas?at=trees");
+  await page.getByRole("link", { name: "Enter the exhibition" }).click();
+  await page.getByRole("link", { name: "Atlas" }).click();
+  await expect(page).toHaveURL(/atlas\?at=trees/);
+
+  await page.goto("/library?view=index");
+  await page.getByRole("link", { name: /Inside a Transformer/ }).scrollIntoViewIfNeeded();
+  const before = await page.evaluate(() => window.scrollY);
+  await page.getByRole("link", { name: /Inside a Transformer/ }).click();
+  await page.getByRole("link", { name: "Library" }).click();
+  await expect(page).toHaveURL(/view=index/);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThanOrEqual(before - 5);
+});
+
+test("the museum pages hold together right to left", async ({ page }) => {
+  for (const path of ["/journeys", "/library", "/search", "/lessons/trees"]) {
+    await page.goto(path);
+    await page.evaluate(() => (document.documentElement.dir = "rtl"));
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+      path,
+    ).toBeLessThanOrEqual(page.viewportSize()!.width);
+  }
 });

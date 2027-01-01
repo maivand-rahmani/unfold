@@ -79,7 +79,7 @@
 .route li:before {
   content: counter(stop);
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: 0;
   display: grid;
   place-items: center;
@@ -92,10 +92,10 @@
 .route li:not(:last-child):after {
   content: "";
   position: absolute;
-  left: 16px;
+  inset-inline-start: 16px;
   top: 36px;
   bottom: 4px;
-  border-left: 1.5px dashed currentColor;
+  border-inline-start: 1.5px dashed currentColor;
 }
 .route li > span {
   font-size: 13px;

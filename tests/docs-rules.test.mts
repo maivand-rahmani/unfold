@@ -71,3 +71,17 @@ test("lower layers do not import higher ones", () => {
         );
   }
 });
+
+test("styles follow the writing direction", () => {
+  const physical = /(margin|padding|border)-(left|right)|text-align:\s*(left|right)|^\s*(left|right):/;
+  const found = filesIn("src")
+    .filter((path) => path.endsWith(".css"))
+    .flatMap((path) =>
+      readFileSync(path, "utf8")
+        .split("\n")
+        .map((line, n) => [line, `${path}:${n + 1}`] as const)
+        .filter(([line]) => physical.test(line) && !line.includes("/* physical */"))
+        .map(([, where]) => where),
+    );
+  assert.deepEqual(found, [], "docs/vision.md: support right-to-left. Use logical properties, or mark a geometric position /* physical */.");
+});

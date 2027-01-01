@@ -4,10 +4,11 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, type CSSProperties } from "react";
 import { territories, territoryOf } from "@/content/atlas";
 import { lessons, lessonHref } from "@/content/catalog";
+import { recall, remember } from "@/shared/lib/visit";
 import { covers, proportions } from "@/widgets/exhibition-wall/covers";
 import styles from "./library.module.css";
 
-const KEY = "unfold:library";
+const KEY = "library";
 
 export function LibraryFromUrl() {
   const params = useSearchParams();
@@ -16,12 +17,8 @@ export function LibraryFromUrl() {
   // A lesson links back to /library, so the last filters are restored here.
   useEffect(() => {
     if (query) return;
-    try {
-      const saved = sessionStorage.getItem(KEY);
-      if (saved) window.history.replaceState(null, "", `/library?${saved}`);
-    } catch {
-      // Storage can be blocked. The unfiltered Library still works.
-    }
+    const saved = recall(KEY);
+    if (saved) window.history.replaceState(null, "", `/library?${saved}`);
   }, []);
 
   return (
@@ -42,11 +39,7 @@ export function Library({
   const set = (nextView: string, nextDomain: string) => {
     const params = new URLSearchParams({ view: nextView.toLowerCase() });
     if (nextDomain) params.set("domain", nextDomain);
-    try {
-      sessionStorage.setItem(KEY, params.toString());
-    } catch {
-      // See above.
-    }
+    remember(KEY, params.toString());
     window.history.replaceState(null, "", `/library?${params}`);
   };
   // A lesson keeps its address whatever the filter, like a value in memory.
