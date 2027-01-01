@@ -7,12 +7,18 @@
   max-width: max(330px, calc(100svh - 340px));
   margin-inline: auto;
 }
-.canvas {
+.canvas,
+.space {
   display: block;
   width: 100%;
   aspect-ratio: 1;
   cursor: crosshair;
   touch-action: manipulation;
+}
+/* A sideways drag turns the sculpture; an upward one still scrolls the page. */
+.space {
+  aspect-ratio: 1.08;
+  touch-action: pan-y;
 }
 .label {
   max-width: 560px;
